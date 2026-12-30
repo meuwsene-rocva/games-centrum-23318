@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <style>
 /* MBO College Centrum Huisstijl & Toegankelijke Basisopmaak (werkt volledig zonder CDN) */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+/* Lokale systeem-lettertypestapel: nul externe netwerkverzoeken */
 
 :root {
   --mcc-text: #36404D;
@@ -57,7 +57,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--mcc-text);
   background-color: var(--mcc-bg);
   line-height: 1.48;
@@ -1216,6 +1216,185 @@ body.embed-mode .site-header {
     padding: 12px;
   }
 }
+
+/* H87 Interactieve werkbank-componenten (tijdlijn, voorraad, doorsnede, verpakking, afhaalbon) */
+.mini-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .mini-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-kpi {
+  background-color: #F8FAFC;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mini-kpi strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--mcc-text);
+}
+
+.mini-kpi.is-ok {
+  background-color: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok-text);
+}
+
+.mini-kpi.is-ok strong { color: var(--tech-ok-text); }
+
+.mini-kpi.is-err {
+  background-color: var(--tech-err-bg);
+  border-color: var(--tech-err-border);
+  color: var(--tech-err-text);
+}
+
+.mini-kpi.is-err strong { color: var(--tech-err-text); }
+
+.tl-ctrl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tl-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.tl-ctrl-row.is-rush {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.tl-ctrl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.84rem;
+  flex: 1 1 170px;
+}
+
+.tl-ctrl-meta strong {
+  font-size: 0.87rem;
+  color: var(--mcc-text);
+}
+
+.tl-ctrl-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.layer-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .layer-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 9px;
+  border: 2px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--mcc-text);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.layer-btn small {
+  font-weight: 500;
+  color: var(--mcc-text-muted);
+  font-size: 0.75rem;
+}
+
+.layer-btn:hover {
+  border-color: var(--mcc-text);
+  background: #F8FAFC;
+}
+
+.layer-btn.is-picked {
+  border-color: var(--tech-info-border);
+  background: var(--tech-info-bg);
+  color: var(--tech-info-text);
+  box-shadow: inset 0 0 0 1px var(--tech-info-border);
+}
+
+.layer-btn.is-picked small {
+  color: var(--tech-info-text);
+}
+
+.lot-inspect-card {
+  border: 1px solid var(--mcc-border-strong);
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.lot-inspect-card strong {
+  color: var(--mcc-text);
+}
+
+.work-sheet {
+  background: #FFFDF7;
+  border: 1px solid #D6C282;
+  border-left: 4px solid #B45309;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 9px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.svg-stage svg {
+  max-height: 405px;
+}
+
 </style>
 </head>
 <body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
@@ -1239,7 +1418,7 @@ body.embed-mode .site-header {
 <section id="exercise-4" class="exercise-view" aria-labelledby="ex4-heading">
   <div class="hud-bar" role="region" aria-label="Voortgang en bediening Oefening 4">
     <div class="hud-metrics">
-      <span class="kd-tag">B1-K2-W1, W2, W4, W5 (p. 11–14)</span>
+      <span class="kd-tag">B1-K2-W1 t/m W5 (KD p. 11–13)</span>
       <div class="progress-group">
         <div class="progress-label-row">
           <span>Voortgang</span>
@@ -1249,227 +1428,173 @@ body.embed-mode .site-header {
           <div id="ex4-progress-fill" class="progress-fill" style="width: 0%;"></div>
         </div>
       </div>
+      <div class="stat-badge" aria-live="polite">Opdracht: <span id="ex4-var-badge">24 porties</span></div>
       <div class="stat-badge" aria-live="polite">Fouten: <span id="ex4-error-count">0</span></div>
     </div>
     <div class="button-row">
+      <button type="button" id="ex4-switch-var-btn" class="btn btn-secondary">↻ Andere porties</button>
       <button type="button" id="ex4-reset-btn" class="btn btn-secondary">↺ Opnieuw</button>
     </div>
   </div>
 
   <details class="case-drawer" id="ex4-case-drawer">
     <summary class="case-drawer-summary">
-      <span>📋 Opdracht-, Product- &amp; Calculatiekaart — Vernieuwde Yuzu-Framboos Tartelette</span>
+      <span>📋 Product- &amp; Calculatiekaart — Plantaardige Tartelette, Marge vs. Opslag &amp; Collega-overdracht</span>
       <span class="case-drawer-toggle-pill">Volledige kaart</span>
     </summary>
     <div class="case-drawer-body">
-      <span class="case-disclaimer">Fictieve casus- en rekenwaarden — gelden uitsluitend binnen deze praktijkcasus</span>
+      <span class="case-disclaimer">Fictieve calculatiewaarden en BTW-oefenpercentage uitsluitend binnen deze casus</span>
       <div class="case-grid">
         <div class="case-item">
-          <strong>Klantvraag (Hotel Het Grachtenhuis)</strong>
-          Vernieuwde tartelette met <strong>uitsluitend plantaardige receptingrediënten</strong> (vrij van zuivel, ei en dierlijke gelatine) in 3 texturen: brosse bodem, frisse gelei-inzet en luchtige toplaag.
+          <strong>Producteis (B1-K2-W1/W2)</strong>
+          Ontwikkel een <strong>100% plantaardige</strong>, strak snijdbare tartelette (geen dierlijk melkvet/ei). Elke laagkeuze werkt direct door in doorsnede, werkinstructie en grondstofkostprijs.
         </div>
         <div class="case-item">
-          <strong>Grondstofkaart Proefbakkerij</strong>
-          • <strong>Pectine NH</strong> (plantaardig, 1,5%): droog voormengen met suiker en 1 min doorkoken met zure puree (Yuzu Kochi &amp; framboos).<br>
-          • <strong>Plantaardige patisserievetstof (80% vet, cacaoboter/shea)</strong> voor brosse sablé-structuur.
+          <strong>Marge op netto verkoopprijs ≠ Opslag</strong>
+          <strong>Marge op netto verkoopprijs:</strong> `Netto prijs = Kostprijs ÷ (1 − marge)`.<br>
+          <em>Let op:</em> `Kostprijs × (1 + marge)` is <strong>opslag</strong> (levert een te lage verkoopprijs op!).
         </div>
         <div class="case-item">
-          <strong>Calculatiekaart (gegeven casuswaarden)</strong>
-          • Batchopbrengst na uitval: <strong>20 verkoopbare stuks</strong><br>
-          • Totale grondstofkosten batch: <strong>€ 32,00</strong><br>
-          • Gegeven <strong>brutowinstmarge op de netto verkoopprijs</strong>: <strong>60%</strong><br>
-          • Gegeven <strong>btw-oefenpercentage</strong>: <strong>9%</strong>
-        </div>
-        <div class="case-item">
-          <strong>Rekenregel Marge vs. Opslag</strong>
-          • <strong>Marge</strong> = % van de <em>netto verkoopprijs</em>: <code>Netto = Kostprijs / (1 − marge)</code>.<br>
-          • <strong>Opslag</strong> = % bovenop de <em>kostprijs</em>: <code>Kostprijs × (1 + opslag)</code>.
+          <strong>BTW-oefenpercentage &amp; Overdracht (W3/W5)</strong>
+          Consumentenprijs = `Netto verkoopprijs × (1 + BTW-oefen%)`. Gebruik het actuele BTW-oefenpercentage uit de opdrachtbalk en draag je exacte laaginstructie over aan je collega.
         </div>
       </div>
     </div>
   </details>
 
   <div class="card">
-    <h1 id="ex4-heading" class="card-title">Oefening 4: Vernieuwde Receptuur, Collega Instrueren &amp; Prijscalculatie</h1>
-    <p class="section-subtitle">Stel het plantaardige proefgebak samen, instrueer collega Sanne (B1-K2-W5) en bereken kost- en verkoopprijs (B1-K2-W4).</p>
+    <h1 id="ex4-heading" class="card-title">Oefening 4: Laagkeuze, Doorsnede, Werkinstructie &amp; Prijscalculatie</h1>
+    <p class="section-subtitle">Stel bodem, vulling en afwerking samen. Zie direct het effect op de doorsnede van het gebak, de collega-werkkaart en de prijscalculatie voor het gevraagde aantal porties.</p>
 
     <div class="step-tabs">
-      <span id="ex4-pill-1" class="step-pill is-active">1. Receptuur &amp; proefgebak</span>
-      <span id="ex4-pill-2" class="step-pill">2. Collega instrueren (W5)</span>
-      <span id="ex4-pill-3" class="step-pill">3. Kost- &amp; verkoopprijs (W4)</span>
+      <span id="ex4-pill-1" class="step-pill is-active">1. Laagkeuze &amp; doorsnede</span>
+      <span id="ex4-pill-2" class="step-pill">2. Collega-werkinstructie (W3/W5)</span>
+      <span id="ex4-pill-3" class="step-pill">3. Calculatie op porties</span>
     </div>
 
     <div class="workbench-grid">
+      <!-- Rijke SVG: Ambachtelijke dwarsdoorsnede van de tartelette + Live Werkinstructiekaart + Kostprijsstrip -->
       <div class="svg-stage">
-        <svg id="ex4-svg" viewBox="0 0 600 385" role="img" aria-labelledby="ex4-svg-title">
-          <title id="ex4-svg-title">Proefkeuken met meerlaagse tartelette-dwarsdoorsnede incl. live defectweergave, werkvloerkaart en spoiler-vrije prijsopbouwbalk</title>
+        <svg id="ex4-svg" viewBox="0 0 600 400" role="img" aria-labelledby="ex4-svg-title">
+          <title id="ex4-svg-title">Dwarsdoorsnede van de gekozen tartelette op goudkarton naast de live collega-werkinstructie en kostprijsberekening</title>
           <defs>
-            <linearGradient id="ex4-sable-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
+            <linearGradient id="ex4-gold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#CA8A04"/><stop offset="50%" stop-color="#FDE047"/><stop offset="100%" stop-color="#A16207"/>
             </linearGradient>
-            <linearGradient id="ex4-yuzu-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#FDE68A"/>
+            <linearGradient id="ex4-ganache-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5C321C"/><stop offset="100%" stop-color="#271207"/>
             </linearGradient>
-            <linearGradient id="ex4-berry-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FB7185"/><stop offset="50%" stop-color="#E11D48"/><stop offset="100%" stop-color="#9F1239"/>
+            <linearGradient id="ex4-berry-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+            <linearGradient id="ex4-glaze-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0F766E"/><stop offset="50%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#115E59"/>
             </linearGradient>
           </defs>
+          <rect x="0" y="0" width="600" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
 
-          <rect x="0" y="0" width="600" height="385" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <!-- Bovenbalk met live porties, marge & kostprijs p.s. -->
+          <rect x="12" y="10" width="576" height="42" rx="8" fill="#1E293B"/>
+          <text id="ex4-svg-order-bar" x="24" y="35" fill="#F8FAFC" font-size="10.2" font-weight="800">24 PORTIES • MARGE 60% (NETTO) • BTW 9% (OEFEN%)</text>
+          <rect x="444" y="17" width="134" height="28" rx="6" fill="#0F172A" stroke="#334155"/>
+          <text id="ex4-svg-unit-cost" x="511" y="35" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#4ADE80">€ 1,25 / stuk</text>
 
-          <!-- Bovenlinks: Dwarsdoorsnede Tartelette + defect-indicatoren -->
-          <rect x="14" y="12" width="278" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <text x="28" y="33" font-size="11.5" font-weight="800" fill="#36404D">Dwarsdoorsnede Proefgebak</text>
-          <!-- Olieplas (alleen zichtbaar bij vloeibare olie defect!) -->
-          <ellipse id="ex4-svg-oil-puddle" cx="153" cy="158" rx="92" ry="8" fill="#EAB308" opacity="0"/>
-          <rect x="46" y="152" width="214" height="6" rx="3" fill="#CA8A04"/>
-          <path id="ex4-svg-layer-top" d="M 74 125 C 74 94 102 86 118 96 C 126 68 180 68 188 96 C 204 86 232 94 232 125 Z" fill="url(#ex4-yuzu-grad)" stroke="#D97706" stroke-width="2"/>
-          <g fill="#EAB308" opacity="0.85">
-            <circle cx="136" cy="84" r="2.2"/><circle cx="153" cy="79" r="2.2"/><circle cx="169" cy="86" r="2.2"/>
-          </g>
-          <rect id="ex4-svg-layer-core" x="88" y="111" width="130" height="18" rx="6" fill="url(#ex4-berry-grad)"/>
-          <line id="ex4-svg-core-shine" x1="98" y1="116" x2="196" y2="116" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-          <!-- Witte klontjes (alleen zichtbaar bij koud agar-agar defect!) -->
-          <g id="ex4-svg-clumps" fill="#FEF2F2" opacity="0">
-            <circle cx="110" cy="120" r="3.5"/><circle cx="142" cy="118" r="4"/><circle cx="174" cy="121" r="3.5"/><circle cx="196" cy="119" r="3"/>
-          </g>
-          <path id="ex4-svg-layer-base" d="M 58 125 L 248 125 L 236 152 L 70 152 Z" fill="url(#ex4-sable-grad)" stroke="#92400E" stroke-width="2"/>
-          <g fill="#78350F" opacity="0.35">
-            <circle cx="92" cy="139" r="2"/><circle cx="122" cy="143" r="1.8"/><circle cx="156" cy="138" r="2.2"/><circle cx="190" cy="142" r="1.8"/><circle cx="216" cy="137" r="2"/>
-          </g>
-          <text id="ex4-svg-tasting-note" x="153" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#526071">Kies rechts de 3 plantaardige lagen</text>
+          <!-- Links: DOORSNEDE VAN HET GEBAK (x=12..346) -->
+          <rect x="12" y="62" width="334" height="248" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="24" y="82" font-size="10.5" font-weight="800" fill="#36404D">DWARSDOORSNEDE GEBAK (LIVE SNIJVLAK)</text>
 
-          <!-- Bovenrechts: Werkvloer-instructiekaart -->
-          <rect x="304" y="12" width="282" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <rect x="304" y="12" width="282" height="29" rx="10" fill="#36404D"/>
-          <text x="318" y="31" font-size="11" font-weight="800" fill="#FFFFFF">WERKVLOER-INSTRUCTIEKAART (W5)</text>
-          <text id="ex4-svg-handoff-1" x="318" y="64" font-size="10.8" fill="#36404D">• Specificatie: nog vast te leggen</text>
-          <text id="ex4-svg-handoff-2" x="318" y="90" font-size="10.8" fill="#36404D">• Procesinpassing: nog vast te leggen</text>
-          <text id="ex4-svg-handoff-3" x="318" y="116" font-size="10.8" fill="#36404D">• Collega Sanne: wacht op Stap 2</text>
-          <rect id="ex4-svg-handoff-badge" x="318" y="144" width="254" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-          <text id="ex4-svg-handoff-status" x="445" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#526071">Overdracht nog open</text>
+          <!-- Bord & goudkarton -->
+          <ellipse cx="176" cy="274" rx="134" ry="16" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="64" y="262" width="224" height="10" rx="3" fill="url(#ex4-gold)" stroke="#A16207"/>
 
-          <!-- Onderaan: Spoiler-vrije Prijsopbouw -->
-          <rect x="14" y="208" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <text x="30" y="232" font-size="11.5" font-weight="800" fill="#36404D">Prijsopbouw per stuk — Marge op Netto Verkoopprijs (60%) + Btw-oefenpercentage (9%)</text>
-          <rect x="30" y="248" width="176" height="36" rx="5" fill="#E2E8F0" stroke="#64748B"/>
-          <text x="118" y="270" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Kostprijs (40% v. netto)</text>
-          <rect x="210" y="248" width="262" height="36" rx="5" fill="#BBF7D0" stroke="#15803D"/>
-          <text x="341" y="270" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">Brutowinstmarge (60% v. netto)</text>
-          <rect x="476" y="248" width="92" height="36" rx="5" fill="#BAE6FD" stroke="#0284C7"/>
-          <text x="522" y="270" text-anchor="middle" font-size="11" font-weight="800" fill="#0C4A6E">+ 9% btw</text>
-          <text id="ex4-svg-calc-summary" x="30" y="314" font-size="11.5" font-weight="700" fill="#36404D">Batchkaart: € 32,00 voor 20 verkoopbare stuks • Bereken zelf in Stap 3.</text>
-          <text id="ex4-svg-calc-hint" x="30" y="340" font-size="10.8" fill="#526071">Rekenregel: Netto verkoopprijs = Kostprijs / (1 − marge). Onderscheid marge scherp van opslag!</text>
+          <!-- Dynamische lagen in de doorsnede -->
+          <g id="ex4-svg-cross-section"></g>
+
+          <!-- Snijvlak maatpijlen en laaglabels -->
+          <g id="ex4-svg-layer-callouts"></g>
+
+          <!-- Status-stempel op doorsnede -->
+          <rect id="ex4-svg-cut-badge-bg" x="24" y="286" width="310" height="18" rx="4" fill="#ECFDF3"/>
+          <text id="ex4-svg-cut-badge" x="179" y="298" text-anchor="middle" font-size="8.8" font-weight="800" fill="#14532D">✓ Strakke snijvlakken • 100% plantaardig</text>
+
+          <!-- Rechts: LIVE WERKINSTRUCTIE VOOR COLLEGA (x=356..588) -->
+          <rect x="356" y="62" width="232" height="248" rx="10" fill="#FFFDF7" stroke="#D6C282" stroke-width="1.8"/>
+          <rect x="356" y="62" width="232" height="26" rx="9" fill="#78350F"/>
+          <text x="368" y="79" font-size="9.8" font-weight="800" fill="#FEF3C7">WERKKAART COLLEGA (W3/W5)</text>
+          <g id="ex4-svg-sheet-lines"></g>
+
+          <!-- Onderaan: Live Kostprijs & Verkoopprijs Cascade-balk -->
+          <rect x="12" y="320" width="576" height="68" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <g id="ex4-svg-calc-strip"></g>
         </svg>
       </div>
 
+      <!-- Rechter Bedieningspaneel -->
       <div>
         <div id="ex4-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
 
-        <!-- STAP 1: COMPACTE, GELIJKE 1-REGELIGE KEUZEKAARTEN (PAST RUIM BINNEN 800PX!) -->
+        <!-- STAP 1: Interactieve laagkeuze (3x3 lagen) -->
         <div id="ex4-panel-1" class="anim-panel">
-          <div class="step-case-cue">
-            <strong>Casuskaart:</strong> 100% plantaardige receptuur (geen zuivel, ei of gelatine) in 3 texturen: brosse bodem, zure fruitkern, luchtige toplaag.
+          <div id="ex4-layer-cue" class="step-case-cue"></div>
+
+          <div class="field-group">
+            <span class="field-label">1. Bodem (sablé / korst):</span>
+            <div id="ex4-pick-base" class="layer-tabs-grid"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">2. Kern / Vulling (structuur &amp; snijdbaarheid):</span>
+            <div id="ex4-pick-fill" class="layer-tabs-grid"></div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">3. Afwerking / Top:</span>
+            <div id="ex4-pick-top" class="layer-tabs-grid"></div>
           </div>
 
-          <div class="field-group" role="radiogroup" aria-label="Krokante tartelettebodem">
-            <span class="field-label">1. Krokante tartelettebodem:</span>
-            <div class="choice-deck-2col" style="grid-template-columns:repeat(3,1fr);">
-              <label class="choice-card"><input type="radio" name="ex4-base" value="dairy_butter"><span class="choice-card-title">Roomboter (82%) + ei</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-base" value="liquid_oil"><span class="choice-card-title">Vloeibare olie (1-op-1)</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-base" value="plant_fat"><span class="choice-card-title">Plantaardige vetstof (80%)</span></label>
-            </div>
+          <div class="button-row">
+            <button type="button" id="ex4-confirm-layers" class="btn btn-primary">Doorsnede &amp; laagkeuze vastleggen</button>
           </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Yuzu-framboos gelei-inzet">
-            <span class="field-label">2. Yuzu-Framboos gelei-inzet:</span>
-            <div class="choice-deck-2col" style="grid-template-columns:repeat(3,1fr);">
-              <label class="choice-card"><input type="radio" name="ex4-core" value="pork_gelatin"><span class="choice-card-title">Bladgelatine 200 Bloom</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-core" value="pectin_nh"><span class="choice-card-title">Pectine NH 1,5% + 1m koken</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-core" value="high_agar"><span class="choice-card-title">Agar-agar (4%) koud</span></label>
-            </div>
-          </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Luchtige toplaag">
-            <span class="field-label">3. Luchtige toplaag:</span>
-            <div class="choice-deck-2col">
-              <label class="choice-card"><input type="radio" name="ex4-top" value="plant_ganache"><span class="choice-card-title">Plantaardige room-ganache + Yuzu</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-top" value="egg_meringue"><span class="choice-card-title">Italiaanse meringue van kippeneiwit</span></label>
-            </div>
-          </div>
-
-          <button type="button" id="ex4-check-step1" class="btn btn-primary">Proefgebak bereiden &amp; beoordelen</button>
         </div>
 
-        <!-- STAP 2: COLLEGA INSTRUEREN (GELIJKE 1-REGELS) -->
+        <!-- STAP 2: Collega-werkinstructie & overdracht (B1-K2-W3/W5) -->
         <div id="ex4-panel-2" class="anim-panel" hidden>
-          <div class="step-case-cue">
-            <strong>Werkvloeroverdracht (B1-K2-W5):</strong> Leg het recept vast voor collega Sanne en pas het in de dagplanning in.
+          <div id="ex4-transfer-sheet" class="work-sheet"></div>
+          <div class="field-group" role="radiogroup" aria-label="Kritisch controlepunt voor collega">
+            <span class="field-label">Welke overdrachtsinstructie past bij jouw gekozen lagen en werkvloer?</span>
+            <div id="ex4-transfer-cards" class="choice-deck"></div>
           </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Vastlegging receptkaart">
-            <span class="field-label">1. Vastleggen specificatie &amp; herkomst:</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex4-spec" value="vague"><span class="choice-card-title">Alleen 'fruit en bindmiddel naar gevoel' noteren</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-spec" value="exact_spec"><span class="choice-card-title">Exacte gewichten, herkomst Yuzu (Kochi) &amp; Pectine NH 1,5% + voormenging</span></label>
-            </div>
+          <div class="button-row">
+            <button type="button" id="ex4-confirm-transfer" class="btn btn-primary">Werkinstructie overdragen &amp; naar calculatie</button>
           </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Procesinpassing">
-            <span class="field-label">2. Inpassing in bestaande bakkerijplanning:</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex4-flow" value="fit_oven"><span class="choice-card-title">Meebakken in bestaande 175 °C run + fruitinzetten vooraf invriezen</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-flow" value="stop_all"><span class="choice-card-title">Ovenlijn elke ochtend stilleggen om elk stuk apart te bakken</span></label>
-            </div>
-          </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Antwoord aan collega Sanne">
-            <span class="field-label">3. Vraag Sanne: <em>"Kan ik pectine NH los in lauwe puree roeren?"</em></span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex4-colq" value="yes_cold"><span class="choice-card-title">Ja, koud doorroeren — dat bindt vanzelf in de koeling</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-colq" value="no_premix_boil"><span class="choice-card-title">Nee: eerst droog met suiker mengen, bij 40–50 °C inroeren en 1 min koken</span></label>
-            </div>
-          </div>
-
-          <button type="button" id="ex4-check-step2" class="btn btn-primary">Receptuur vastleggen &amp; collega instrueren</button>
         </div>
 
-        <!-- STAP 3: UITGELIJNDE 3-KOLOMS PRIJSCALCULATIE -->
+        <!-- STAP 3: Prijscalculatie op basis van EIGEN lagen & GEWENST AANTAL PORTIES -->
         <div id="ex4-panel-3" class="anim-panel" hidden>
-          <div class="step-case-cue">
-            <strong>Calculatiekaart:</strong> Batchkosten <strong>€ 32,00</strong> / <strong>20 stuks</strong> • Brutowinstmarge op netto verkoopprijs: <strong>60%</strong> • Btw-oefenpercentage: <strong>9%</strong>.
-          </div>
-
-          <div class="input-row-3" style="margin-bottom:10px;">
-            <div class="field-group" style="margin-bottom:0;">
-              <label class="field-label" for="ex4-cost-input">1. Kostprijs / stuk (€):</label>
-              <input type="text" id="ex4-cost-input" class="input-text" inputmode="decimal" autocomplete="off" placeholder="€ 32 / 20">
+          <div id="ex4-calc-cue" class="step-case-cue"></div>
+          <div class="input-row-3">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex4-in-batch" id="ex4-lbl-batch">Batchkostprijs (€)</label>
+              <input type="text" id="ex4-in-batch" class="input-text" inputmode="decimal" placeholder="bijv. 30,00">
             </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label class="field-label" for="ex4-net-input">2. Netto (60% marge):</label>
-              <input type="text" id="ex4-net-input" class="input-text" inputmode="decimal" autocomplete="off" placeholder="Geen opslag!">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex4-in-net">Netto prijs p.s. (€)</label>
+              <input type="text" id="ex4-in-net" class="input-text" inputmode="decimal" placeholder="marge op netto">
             </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label class="field-label" for="ex4-gross-input">3. Incl. 9% btw (€):</label>
-              <input type="text" id="ex4-gross-input" class="input-text" inputmode="decimal" autocomplete="off" placeholder="Netto × 1,09">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex4-in-gross" id="ex4-lbl-gross">Incl. BTW p.s. (€)</label>
+              <input type="text" id="ex4-in-gross" class="input-text" inputmode="decimal" placeholder="consument">
             </div>
           </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Prijsadvies marge versus opslag">
-            <span class="field-label">4. Advies over collega die € 2,56 netto voorstelt (€ 1,60 × 1,60):</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex4-advice" value="same_thing"><span class="choice-card-title">€ 2,56 klopt — 60% opslag en 60% marge leveren hetzelfde op</span></label>
-              <label class="choice-card"><input type="radio" name="ex4-advice" value="markup_trap"><span class="choice-card-title">€ 2,56 is 60% opslag op kostprijs (37,5% marge); voor 60% marge deel je door 0,40</span></label>
-            </div>
+          <div class="button-row" style="margin-top:10px;">
+            <button type="button" id="ex4-confirm-calc" class="btn btn-primary">Calculatie controleren &amp; afronden</button>
           </div>
-
-          <button type="button" id="ex4-check-step3" class="btn btn-primary">Calculatie &amp; advies controleren</button>
         </div>
 
+        <!-- VOLTOOID -->
         <div id="ex4-panel-done" class="anim-panel" hidden>
-          <div class="case-item" style="border-color:#15803D; background:#ECFDF3;">
-            <strong>✓ Oefening 4 succesvol afgerond!</strong>
-            Plantaardig recept in balans, collega Sanne geïnstrueerd en verkoopprijs (€ 4,00 netto / € 4,36 incl. 9% btw) foutloos op 60% marge berekend.
+          <div id="ex4-done-box" class="case-item" style="border-color:#15803D; background:#ECFDF3; margin-bottom:10px;"></div>
+          <div class="button-row">
+            <button type="button" id="ex4-done-switch" class="btn btn-primary">↻ Oefen met ander aantal porties</button>
+            <button type="button" id="ex4-done-retry" class="btn btn-secondary">↺ Zelfde opdracht opnieuw</button>
           </div>
         </div>
       </div>
@@ -1714,47 +1839,335 @@ body.embed-mode .site-header {
   var root = document.getElementById('exercise-4');
   if (!root) return;
 
-  var state = { step: 1, errors: 0 };
+  var BASES = [
+    { id: 'cacao_sable', name: 'Cacao-sablé', sub: '€ 0,38 • vegan', cost: 0.38, vegan: true, fill: '#5C321C', stroke: '#2E1608', crumb: '#3F1D0B', prep: 'Blindbakken 165 °C (14 min)', allergen: 'Tarwe (gluten)' },
+    { id: 'almond_sable', name: 'Amandel-zanddeeg', sub: '€ 0,46 • vegan', cost: 0.46, vegan: true, fill: '#D9A05B', stroke: '#92400E', crumb: '#FDE68A', prep: 'Blindbakken 170 °C (12 min)', allergen: 'Tarwe + Amandel' },
+    { id: 'butter_sucree', name: 'Roomboter-sucrée', sub: '€ 0,42 • roomboter', cost: 0.42, vegan: false, fill: '#F3C669', stroke: '#B45309', crumb: '#FEF08A', prep: 'Blindbakken 170 °C (13 min)', allergen: 'Tarwe + Melk (dierlijk!)' }
+  ];
 
-  function parseEuro(str) {
-    if (!str) return NaN;
-    return parseFloat(String(str).replace(/€/g, '').replace(/\s+/g, '').replace(',', '.'));
+  var FILLS = [
+    { id: 'haver_ganache', name: 'Ganache 70% haver', sub: '€ 0,62 • strak', cost: 0.62, vegan: true, stable: true, grad: 'url(#ex4-ganache-grad)', prep: 'Emulgeren op 38 °C, koelen 2 uur', allergen: 'Sojalecithine + Haver' },
+    { id: 'berry_compote', name: 'Frambozen-pectine', sub: '€ 0,52 • fris', cost: 0.52, vegan: true, stable: true, grad: 'url(#ex4-berry-grad)', prep: 'Koken met pectine NH (2 min), storten', allergen: 'Geen extra receptallergeen' },
+    { id: 'coconut_loose', name: 'Kokosschuim (los)', sub: '€ 0,48 • zakt in', cost: 0.48, vegan: true, stable: false, grad: '#F1F5F9', prep: 'Opgeklopt zonder bindmiddel (instabiel!)', allergen: 'Geen extra receptallergeen' }
+  ];
+
+  var TOPS = [
+    { id: 'aquafaba', name: 'Aquafaba-meringue', sub: '€ 0,25 • vegan', cost: 0.25, vegan: true, prep: 'Stijf opslaan, spuiten & licht branden', allergen: 'Peulvrucht (geen ei)' },
+    { id: 'pectin_glaze', name: 'Spiegelglazuur + pist.', sub: '€ 0,34 • vegan', cost: 0.34, vegan: true, prep: 'Glaceren 32 °C + geroosterde pistache', allergen: 'Pistache (noten)' },
+    { id: 'dairy_cream', name: 'Slagroomtoef 35%', sub: '€ 0,28 • dierlijk', cost: 0.28, vegan: false, prep: 'Koud opslaan met 10% suiker', allergen: 'Melk / lactose (dierlijk!)' }
+  ];
+
+  var VARIANTS = [
+    { id: 'v24', portions: 24, margin: 0.60, vat: 0.09, title: '24 porties • 60% marge • 9% BTW' },
+    { id: 'v36', portions: 36, margin: 0.55, vat: 0.09, title: '36 porties • 55% marge • 9% BTW' },
+    { id: 'v18', portions: 18, margin: 0.60, vat: 0.21, title: '18 porties • 60% marge • 21% BTW' }
+  ];
+
+  var state = {
+    varIdx: 0,
+    step: 1, // 1=lagen, 2=overdracht, 3=calculatie, 4=done
+    baseId: 'butter_sucree', // Start met fout zodat student bewust ingrijpt!
+    fillId: 'coconut_loose',
+    topId: 'aquafaba',
+    errors: 0,
+    transferOk: false
+  };
+
+  function curVar() { return VARIANTS[state.varIdx]; }
+  function getItem(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
+  }
+  function fmtEuro(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
+  function parseNlNum(str) {
+    var clean = String(str || '').replace(/[€\s]/g, '').replace(',', '.');
+    return parseFloat(clean);
   }
 
-  function updateCrossSectionPreview() {
-    var base = MCC.getRadio(root, 'ex4-base');
-    var core = MCC.getRadio(root, 'ex4-core');
-    var top = MCC.getRadio(root, 'ex4-top');
-    var bEl = document.getElementById('ex4-svg-layer-base');
-    var cEl = document.getElementById('ex4-svg-layer-core');
-    var tEl = document.getElementById('ex4-svg-layer-top');
-    var oilEl = document.getElementById('ex4-svg-oil-puddle');
-    var clumpEl = document.getElementById('ex4-svg-clumps');
-
-    if (base === 'liquid_oil') {
-      bEl.setAttribute('fill', '#92400E');
-      oilEl.setAttribute('opacity', '0.78');
-    } else {
-      bEl.setAttribute('fill', 'url(#ex4-sable-grad)');
-      oilEl.setAttribute('opacity', '0');
-    }
-
-    if (core === 'high_agar') {
-      cEl.setAttribute('fill', '#881337');
-      clumpEl.setAttribute('opacity', '0.92');
-    } else {
-      cEl.setAttribute('fill', 'url(#ex4-berry-grad)');
-      clumpEl.setAttribute('opacity', '0');
-    }
-
-    tEl.setAttribute('fill', top === 'egg_meringue' ? '#FFFFFF' : 'url(#ex4-yuzu-grad)');
+  function calcMetrics() {
+    var v = curVar();
+    var b = getItem(BASES, state.baseId);
+    var f = getItem(FILLS, state.fillId);
+    var t = getItem(TOPS, state.topId);
+    var unit = Math.round((b.cost + f.cost + t.cost) * 100) / 100;
+    var batch = Math.round(unit * v.portions * 100) / 100;
+    var net = Math.round((unit / (1 - v.margin)) * 100) / 100;
+    var markupTrap = Math.round((unit * (1 + v.margin)) * 100) / 100;
+    var gross = Math.round((net * (1 + v.vat)) * 100) / 100;
+    var isVegan = b.vegan && f.vegan && t.vegan;
+    var isStable = f.stable;
+    return { b: b, f: f, t: t, unit: unit, batch: batch, net: net, markupTrap: markupTrap, gross: gross, isVegan: isVegan, isStable: isStable };
   }
 
-  root.addEventListener('change', function (ev) {
-    if (ev.target && (ev.target.name === 'ex4-base' || ev.target.name === 'ex4-core' || ev.target.name === 'ex4-top')) {
-      MCC.playSound('step');
-      updateCrossSectionPreview();
+  function renderSvg() {
+    var v = curVar();
+    var m = calcMetrics();
+
+    document.getElementById('ex4-svg-order-bar').textContent =
+      v.portions + ' PORTIES • MARGE ' + Math.round(v.margin * 100) + '% (NETTO) • BTW ' + Math.round(v.vat * 100) + '% (OEFEN%)';
+    document.getElementById('ex4-svg-unit-cost').textContent = fmtEuro(m.unit) + ' / stuk';
+
+    // 1. Dwarsdoorsnede tartelette tekenen (reageert direct op bodem, kern, afwerking!)
+    var cs = '';
+    // Bodem (tartelette-kuip in doorsnede)
+    cs += '<path d="M 80 184 L 96 262 L 256 262 L 272 184 L 252 184 L 240 244 L 112 244 L 100 184 Z" fill="' + m.b.fill + '" stroke="' + m.b.stroke + '" stroke-width="2.2"/>';
+    // Bodemtextuur (kruim/stippels)
+    cs += '<g fill="' + m.b.crumb + '" opacity="0.65">';
+    cs += '<circle cx="116" cy="252" r="2.2"/><circle cx="144" cy="254" r="2.5"/><circle cx="176" cy="251" r="2.2"/><circle cx="208" cy="254" r="2.4"/><circle cx="236" cy="252" r="2.2"/>';
+    cs += '<circle cx="96" cy="216" r="2"/><circle cx="256" cy="216" r="2"/></g>';
+
+    // Kern / vulling
+    if (!m.f.stable) {
+      // Ongebonden kokosschuim zakt zichtbaar in en lekt over de rand!
+      cs += '<path d="M 101 196 Q 176 218 251 196 L 240 244 L 112 244 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.8"/>';
+      cs += '<path d="M 262 192 Q 282 206 276 236 Q 270 250 264 236 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>';
+      cs += '<text x="176" y="230" text-anchor="middle" font-size="9" font-weight="800" fill="#991B1B">⚠ Zakt in bij snijden!</text>';
+    } else {
+      cs += '<path d="M 101 186 L 251 186 L 240 244 L 112 244 Z" fill="' + m.f.grad + '"/>';
+      if (m.f.id === 'berry_compote') {
+        cs += '<g fill="#FECDD3" opacity="0.75"><circle cx="132" cy="212" r="2.5"/><circle cx="164" cy="222" r="2"/><circle cx="198" cy="208" r="2.6"/><circle cx="222" cy="224" r="2.2"/></g>';
+      } else {
+        cs += '<line x1="114" y1="194" x2="238" y2="194" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.28"/>';
+      }
     }
+
+    // Afwerking / Top
+    if (m.t.id === 'aquafaba') {
+      // 3 gespoten aquafaba-toefjes met goudbruin gebrand topje
+      cs += '<path d="M 108 186 Q 124 128 142 186 Q 160 116 178 186 Q 196 126 214 186 Q 230 138 244 186 Z" fill="#FFFDF8" stroke="#CBD5E1" stroke-width="1.6"/>';
+      cs += '<path d="M 122 146 Q 125 138 129 148 M 157 132 Q 161 122 166 135 M 194 142 Q 198 134 202 145" stroke="#B45309" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.78"/>';
+    } else if (m.t.id === 'pectin_glaze') {
+      // Strakke glanzende koepel + groene pistachekruim
+      cs += '<path d="M 102 186 Q 104 142 176 142 Q 248 142 250 186 Z" fill="url(#ex4-glaze-grad)" stroke="#0F766E" stroke-width="1.5"/>';
+      cs += '<path d="M 128 156 Q 176 146 224 157" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.72"/>';
+      cs += '<g fill="#84CC16" stroke="#3F6212" stroke-width="0.6"><circle cx="152" cy="147" r="3.5"/><circle cx="176" cy="144" r="4"/><circle cx="200" cy="147" r="3.5"/><circle cx="164" cy="151" r="2.8"/><circle cx="188" cy="151" r="2.8"/></g>';
+    } else {
+      // Dierlijke slagroomtoef met waarschuwingslabel
+      cs += '<path d="M 114 186 C 110 156 140 150 144 136 C 156 122 196 122 208 136 C 212 150 242 156 238 186 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>';
+      cs += '<rect x="132" y="148" width="88" height="18" rx="4" fill="#FEF3F2" stroke="#991B1B"/>';
+      cs += '<text x="176" y="160" text-anchor="middle" font-size="8" font-weight="800" fill="#991B1B">DIERLIJK (MELK)</text>';
+    }
+    document.getElementById('ex4-svg-cross-section').innerHTML = cs;
+
+    // Laag-callouts links van de doorsnede
+    document.getElementById('ex4-svg-layer-callouts').innerHTML =
+      '<text x="22" y="146" font-size="8.4" font-weight="800" fill="#36404D">Top: ' + fmtEuro(m.t.cost) + '</text>' +
+      '<line x1="80" y1="143" x2="112" y2="154" stroke="#94A3B8" stroke-dasharray="2,2"/>' +
+      '<text x="22" y="212" font-size="8.4" font-weight="800" fill="#36404D">Kern: ' + fmtEuro(m.f.cost) + '</text>' +
+      '<line x1="84" y1="209" x2="114" y2="212" stroke="#94A3B8" stroke-dasharray="2,2"/>' +
+      '<text x="22" y="252" font-size="8.4" font-weight="800" fill="#36404D">Bodem: ' + fmtEuro(m.b.cost) + '</text>';
+
+    var cutBg = document.getElementById('ex4-svg-cut-badge-bg');
+    var cutTxt = document.getElementById('ex4-svg-cut-badge');
+    if (!m.isVegan) {
+      cutBg.setAttribute('fill', '#FEF3F2');
+      cutTxt.setAttribute('fill', '#991B1B');
+      cutTxt.textContent = '⛔ Niet plantaardig: bevat dierlijk ingrediënt!';
+    } else if (!m.isStable) {
+      cutBg.setAttribute('fill', '#FFFBEB');
+      cutTxt.setAttribute('fill', '#78350F');
+      cutTxt.textContent = '⚠ Instabiele kern: zakt in bij portioneren!';
+    } else {
+      cutBg.setAttribute('fill', '#ECFDF3');
+      cutTxt.setAttribute('fill', '#14532D');
+      cutTxt.textContent = '✓ Strakke doorsnede • 100% plantaardig • ' + fmtEuro(m.unit) + '/st';
+    }
+
+    // 2. Live collega-werkkaart rechts
+    document.getElementById('ex4-svg-sheet-lines').innerHTML =
+      '<text x="368" y="106" font-size="9.2" font-weight="800" fill="#36404D">Batchgrootte: ' + v.portions + ' stuks</text>' +
+      '<text x="368" y="126" font-size="8.5" font-weight="700" fill="#78350F">1. Bodem: ' + MCC.escapeHtml(m.b.name) + '</text>' +
+      '<text x="368" y="140" font-size="8" fill="#526071">' + MCC.escapeHtml(m.b.prep) + '</text>' +
+      '<text x="368" y="162" font-size="8.5" font-weight="700" fill="#78350F">2. Kern: ' + MCC.escapeHtml(m.f.name) + '</text>' +
+      '<text x="368" y="176" font-size="8" fill="#526071">' + MCC.escapeHtml(m.f.prep) + '</text>' +
+      '<text x="368" y="198" font-size="8.5" font-weight="700" fill="#78350F">3. Top: ' + MCC.escapeHtml(m.t.name) + '</text>' +
+      '<text x="368" y="212" font-size="8" fill="#526071">' + MCC.escapeHtml(m.t.prep) + '</text>' +
+      '<line x1="368" y1="226" x2="576" y2="226" stroke="#D6C282"/>' +
+      '<text x="368" y="244" font-size="8.3" font-weight="800" fill="#36404D">Receptallergenen (let op kruiscontact):</text>' +
+      '<text x="368" y="259" font-size="8" fill="#526071">' + MCC.escapeHtml(m.b.allergen) + '</text>' +
+      '<text x="368" y="273" font-size="8" fill="#526071">' + MCC.escapeHtml(m.t.allergen) + '</text>' +
+      '<rect x="368" y="282" width="208" height="20" rx="4" fill="' + (state.transferOk ? '#ECFDF3' : '#F1F5F9') + '"/>' +
+      '<text x="472" y="295" text-anchor="middle" font-size="8.4" font-weight="800" fill="' + (state.transferOk ? '#14532D' : '#526071') + '">' + (state.transferOk ? '✓ Overgedragen aan collega' : 'Wacht op overdracht (Stap 2)') + '</text>';
+
+    // 3. Onderste live calculatiebalk
+    var showCalc = state.step >= 4;
+    document.getElementById('ex4-svg-calc-strip').innerHTML =
+      '<text x="24" y="340" font-size="9.5" font-weight="800" fill="#526071">KOSTPRIJS P.S.</text>' +
+      '<text x="24" y="366" font-family="monospace" font-size="16" font-weight="800" fill="#36404D">' + fmtEuro(m.unit) + '</text>' +
+      '<text x="150" y="340" font-size="9.5" font-weight="800" fill="#526071">BATCH (' + v.portions + ' ST)</text>' +
+      '<text x="150" y="366" font-family="monospace" font-size="16" font-weight="800" fill="' + (showCalc ? '#15803D' : '#0369A1') + '">' + (showCalc ? fmtEuro(m.batch) : 'Reken uit →') + '</text>' +
+      '<text x="315" y="340" font-size="9.5" font-weight="800" fill="#526071">NETTO (' + Math.round(v.margin * 100) + '% MARGE)</text>' +
+      '<text x="315" y="366" font-family="monospace" font-size="16" font-weight="800" fill="' + (showCalc ? '#15803D' : '#526071') + '">' + (showCalc ? fmtEuro(m.net) : '—') + '</text>' +
+      '<text x="470" y="340" font-size="9.5" font-weight="800" fill="#526071">INCL. ' + Math.round(v.vat * 100) + '% BTW</text>' +
+      '<text x="470" y="366" font-family="monospace" font-size="16" font-weight="800" fill="' + (showCalc ? '#15803D' : '#526071') + '">' + (showCalc ? fmtEuro(m.gross) : '—') + '</text>';
+  }
+
+  function renderLayerButtons() {
+    function buildGroup(elId, list, activeId, setter) {
+      var el = document.getElementById(elId);
+      el.innerHTML = list.map(function (it) {
+        return '<button type="button" class="layer-btn' + (it.id === activeId ? ' is-picked' : '') + '" data-lpick="' + it.id + '">' +
+          '<span>' + MCC.escapeHtml(it.name) + '</span><small>' + MCC.escapeHtml(it.sub) + '</small></button>';
+      }).join('');
+      var bs = el.querySelectorAll('[data-lpick]');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].addEventListener('click', function () {
+          setter(this.getAttribute('data-lpick'));
+          MCC.playSound('step');
+          renderLayerButtons();
+          renderSvg();
+        });
+      }
+    }
+    buildGroup('ex4-pick-base', BASES, state.baseId, function (id) { state.baseId = id; });
+    buildGroup('ex4-pick-fill', FILLS, state.fillId, function (id) { state.fillId = id; });
+    buildGroup('ex4-pick-top', TOPS, state.topId, function (id) { state.topId = id; });
+  }
+
+  function buildStep2Transfer() {
+    var v = curVar();
+    var m = calcMetrics();
+    document.getElementById('ex4-transfer-sheet').innerHTML =
+      '<strong>Jouw werkinstructie voor ' + v.portions + ' stuks (' + fmtEuro(m.unit) + '/st):</strong><br>' +
+      '• Bodem: <strong>' + MCC.escapeHtml(m.b.name) + '</strong> (' + MCC.escapeHtml(m.b.prep) + ')<br>' +
+      '• Kern: <strong>' + MCC.escapeHtml(m.f.name) + '</strong> (' + MCC.escapeHtml(m.f.prep) + ')<br>' +
+      '• Top: <strong>' + MCC.escapeHtml(m.t.name) + '</strong> (' + MCC.escapeHtml(m.t.prep) + ')';
+
+    var opts = [
+      { val: 'skip_allergen', label: 'Zeg dat het gebak door plantaardige receptuur automatisch 100% allergievrij is' },
+      { val: 'exact_briefing', label: 'Geef bakpunt bodem, bind-/storttemperatuur kern en meldt receptallergenen + kruiscontact' },
+      { val: 'guess_temp', label: 'Laat de collega zelf bak- en glazuurtemperatuur op gevoel schatten zonder kaart' }
+    ];
+    if (state.varIdx === 1) opts = [opts[1], opts[0], opts[2]];
+    if (state.varIdx === 2) opts = [opts[2], opts[0], opts[1]];
+
+    document.getElementById('ex4-transfer-cards').innerHTML = opts.map(function (o) {
+      return '<label class="choice-card"><input type="radio" name="ex4-transfer" value="' + o.val + '"><span class="choice-card-title">' + MCC.escapeHtml(o.label) + '</span></label>';
+    }).join('');
+  }
+
+  function buildStep3Calc() {
+    var v = curVar();
+    var m = calcMetrics();
+    document.getElementById('ex4-calc-cue').innerHTML =
+      '<strong>Jouw gekozen lagen kosten ' + fmtEuro(m.unit) + ' per stuk.</strong> Bereken voor <strong>' + v.portions + ' porties</strong>: (1) totale grondstofkosten, (2) netto verkoopprijs p.s. met <strong>' + Math.round(v.margin * 100) + '% marge op de netto verkoopprijs</strong>, en (3) consumentenprijs incl. <strong>' + Math.round(v.vat * 100) + '% BTW-oefenpercentage</strong>.';
+    document.getElementById('ex4-lbl-batch').textContent = 'Batch (' + v.portions + ' st) €';
+    document.getElementById('ex4-lbl-gross').textContent = 'Incl. ' + Math.round(v.vat * 100) + '% BTW €';
+  }
+
+  document.getElementById('ex4-confirm-layers').addEventListener('click', function () {
+    var m = calcMetrics();
+    if (!m.isVegan) {
+      state.errors++;
+      MCC.updateHud('ex4', 0, 3, state.errors);
+      MCC.showFeedback('ex4-feedback', {
+        type: 'err', title: 'Laagkeuze bevat een dierlijk ingrediënt',
+        consequence: 'De opdracht vraagt een 100% plantaardige tartelette; roomboter of dierlijke slagroom voldoet niet.',
+        recovery: 'Vervang de dierlijke laag door een plantaardige bodem of afwerking en bekijk de bijgewerkte doorsnede.'
+      });
+      return;
+    }
+    if (!m.isStable) {
+      state.errors++;
+      MCC.updateHud('ex4', 0, 3, state.errors);
+      MCC.showFeedback('ex4-feedback', {
+        type: 'err', title: 'Kern zakt in bij aansnijden (zie doorsnede links)',
+        consequence: 'Ongebonden kokosschuim loopt over de korst uit en geeft geen strak snijvlak in de vitrine.',
+        recovery: 'Kies een gebonden plantaardige kern (ganache op haverroom of frambozen-compote met pectine NH).'
+      });
+      return;
+    }
+    MCC.showFeedback('ex4-feedback', {
+      type: 'ok', title: 'Doorsnede & laagkeuze vastgelegd (' + fmtEuro(m.unit) + ' per portie)',
+      message: 'Draag jouw specifieke laaginstructie nu vaktechnisch over aan je collega.'
+    });
+    buildStep2Transfer();
+    setStep(2);
+  });
+
+  document.getElementById('ex4-confirm-transfer').addEventListener('click', function () {
+    var chosen = MCC.getRadio(root, 'ex4-transfer');
+    if (!chosen) {
+      MCC.showFeedback('ex4-feedback', {
+        type: 'warn', title: 'Kies eerst een overdrachtsinstructie',
+        consequence: 'Zonder duidelijke instructie ontstaan kwaliteits- of allergenenfouten op de werkvloer.',
+        recovery: 'Selecteer één van de drie overdrachtsopties.'
+      });
+      return;
+    }
+    if (chosen !== 'exact_briefing') {
+      state.errors++;
+      MCC.updateHud('ex4', 1, 3, state.errors);
+      MCC.showFeedback('ex4-feedback', {
+        type: 'err', title: 'Onveilige of onvolledige collega-overdracht',
+        consequence: chosen === 'skip_allergen'
+          ? 'Plantaardige ingrediënten geven geen allergievrij-garantie (gluten/noten/kruiscontact blijven aanwezig!).'
+          : 'Zonder concrete temperaturen en bindpunten wijkt de batch van je collega af van jouw recept.',
+        recovery: 'Kies de volledige overdracht met bak-/bindpunten én eerlijke allergenen- en kruiscontactmelding.'
+      });
+      return;
+    }
+    state.transferOk = true;
+    MCC.showFeedback('ex4-feedback', {
+      type: 'ok', title: 'Werkinstructie geparafeerd door collega (B1-K2-W3/W5)',
+      message: 'Bereken nu de batchkostprijs en verkoopprijs voor jouw gekozen lagen.'
+    });
+    buildStep3Calc();
+    setStep(3);
+  });
+
+  document.getElementById('ex4-confirm-calc').addEventListener('click', function () {
+    var v = curVar();
+    var m = calcMetrics();
+    var inBatch = parseNlNum(document.getElementById('ex4-in-batch').value);
+    var inNet = parseNlNum(document.getElementById('ex4-in-net').value);
+    var inGross = parseNlNum(document.getElementById('ex4-in-gross').value);
+
+    if (isNaN(inBatch) || isNaN(inNet) || isNaN(inGross)) {
+      MCC.showFeedback('ex4-feedback', {
+        type: 'warn', title: 'Vul alle drie de bedragen in euro’s in',
+        consequence: 'Zonder complete prijscalculatie is de marge op je vernieuwde gebak onbekend.',
+        recovery: 'Bereken eerst batchkostprijs (' + v.portions + ' × ' + fmtEuro(m.unit) + '), daarna netto prijs en consumentenprijs.'
+      });
+      return;
+    }
+
+    if (Math.abs(inNet - m.markupTrap) <= 0.04 && Math.abs(inNet - m.net) > 0.05) {
+      state.errors++;
+      MCC.updateHud('ex4', 2, 3, state.errors);
+      MCC.showFeedback('ex4-feedback', {
+        type: 'err', title: 'Opslag gebruikt in plaats van marge op de netto verkoopprijs!',
+        consequence: 'Met ' + fmtEuro(m.unit) + ' × (1 + ' + Math.round(v.margin * 100) + '%) = ' + fmtEuro(m.markupTrap) + ' reken je met opslag. De verkoopprijs valt veel te laag uit.',
+        recovery: 'Gebruik de margeformule op netto verkoopprijs: ' + fmtEuro(m.unit) + ' ÷ (1 − ' + v.margin.toFixed(2).replace('.', ',') + ') = ' + fmtEuro(m.net) + '.'
+      });
+      return;
+    }
+
+    var wrong = [];
+    if (Math.abs(inBatch - m.batch) > 0.05) wrong.push('Batchkostprijs (verwacht ' + fmtEuro(m.batch) + ')');
+    if (Math.abs(inNet - m.net) > 0.03) wrong.push('Netto verkoopprijs p.s. (marge op netto!)');
+    if (Math.abs(inGross - m.gross) > 0.03) wrong.push('Prijs incl. ' + Math.round(v.vat * 100) + '% BTW');
+
+    if (wrong.length) {
+      state.errors++;
+      MCC.updateHud('ex4', 2, 3, state.errors);
+      MCC.showFeedback('ex4-feedback', {
+        type: 'err', title: 'Calculatie wijkt af bij: ' + wrong.join(', '),
+        consequence: 'Onjuiste kost- of verkoopprijzen veroorzaken margeverlies op de bestelling van ' + v.portions + ' porties.',
+        recovery: 'Controleer: Batch = ' + v.portions + ' × ' + fmtEuro(m.unit) + '; Netto = Kostprijs ÷ (1 − ' + v.margin.toFixed(2).replace('.', ',') + '); Bruto = Netto × (1 + ' + v.vat.toFixed(2).replace('.', ',') + ').'
+      });
+      return;
+    }
+
+    document.getElementById('ex4-done-box').innerHTML =
+      '<strong>✓ Oefening 4 afgerond (' + v.portions + ' porties)</strong>' +
+      'Jouw lagen (' + MCC.escapeHtml(m.b.name + ' + ' + m.f.name + ' + ' + m.t.name) + ') gaven ' + fmtEuro(m.unit) + '/st → Batch ' + fmtEuro(m.batch) + ' → Netto ' + fmtEuro(m.net) + ' (' + Math.round(v.margin * 100) + '% marge) → Consument ' + fmtEuro(m.gross) + ' incl. ' + Math.round(v.vat * 100) + '% BTW-oefen% (<strong>' + state.errors + ' fout(en)</strong>).';
+    MCC.showFeedback('ex4-feedback', {
+      type: 'ok', title: 'Doorsnede, overdracht én prijscalculatie foutloos!',
+      message: 'Test direct een ander aantal porties of een andere laagcombinatie.'
+    });
+    setStep(4);
+    MCC.updateHud('ex4', 3, 3, state.errors);
   });
 
   function setStep(n) {
@@ -1768,154 +2181,47 @@ body.embed-mode .site-header {
       pill.className = 'step-pill' + (i === n ? ' is-active' : (i < n ? ' is-done' : ''));
     }
     MCC.updateHud('ex4', n - 1, 3, state.errors);
+    renderSvg();
   }
 
-  document.getElementById('ex4-check-step1').addEventListener('click', function () {
-    var base = MCC.getRadio(root, 'ex4-base');
-    var core = MCC.getRadio(root, 'ex4-core');
-    var top = MCC.getRadio(root, 'ex4-top');
-    var noteEl = document.getElementById('ex4-svg-tasting-note');
+  function loadVariant(idx) {
+    state.varIdx = ((idx % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var v = curVar();
+    state.errors = 0;
+    state.transferOk = false;
+    state.baseId = state.varIdx === 1 ? 'cacao_sable' : 'butter_sucree';
+    state.fillId = state.varIdx === 2 ? 'haver_ganache' : 'coconut_loose';
+    state.topId = state.varIdx === 1 ? 'dairy_cream' : 'aquafaba';
 
-    if (!base || !core || !top) {
-      MCC.showFeedback('ex4-feedback', { type: 'warn', title: 'Kies voor alle 3 de lagen een grondstof', consequence: 'Het proefgebak is nog niet compleet.', recovery: 'Selecteer bodem, fruitkern en toplaag.' });
-      return;
-    }
-    if (base === 'dairy_butter' || core === 'pork_gelatin' || top === 'egg_meringue') {
-      state.errors++; MCC.updateHud('ex4', 0, 3, state.errors);
-      noteEl.textContent = 'Afgekeurd: bevat dierlijke grondstof!';
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Recept voldoet niet aan de plantaardige klantvraag', consequence: 'Roomboter, bladgelatine of kippeneiwit zijn dierlijk.', recovery: 'Kies plantaardige patisserievetstof (80%), pectine NH en plantaardige room-ganache.' });
-      return;
-    }
-    if (base === 'liquid_oil') {
-      state.errors++; MCC.updateHud('ex4', 0, 3, state.errors);
-      noteEl.textContent = 'Bodem lekt olie en is zompig!';
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Structuurfout in de sablé-bodem', consequence: 'Vloeibare olie mist vaste vetkristallen en lekt vet op de bakplaat.', recovery: 'Kies plantaardige patisserievetstof (80% met cacaoboter/shea).' });
-      return;
-    }
-    if (core === 'high_agar') {
-      state.errors++; MCC.updateHud('ex4', 0, 3, state.errors);
-      noteEl.textContent = 'Fruitkern klonterig / stugge gelei!';
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Verkeerde verwerking van het geleermiddel', consequence: 'Koud doorgeroerde agar-agar klontert en 4% geeft een harde gelei.', recovery: 'Kies Pectine NH (1,5%), droog met suiker voorgemengd en 1 min opgekookt.' });
-      return;
-    }
-
-    noteEl.textContent = '✓ Alle 3 plantaardige lagen kloppen!';
-    MCC.pulse(document.getElementById('ex4-svg-core-shine'), 'anim-glaze-sweep');
-    MCC.showFeedback('ex4-feedback', { type: 'ok', title: 'Proefgebak goedgekeurd', message: 'Leg nu het recept vast voor collega Sanne.' });
-    setStep(2);
-  });
-
-  document.getElementById('ex4-check-step2').addEventListener('click', function () {
-    var spec = MCC.getRadio(root, 'ex4-spec');
-    var flow = MCC.getRadio(root, 'ex4-flow');
-    var colQ = MCC.getRadio(root, 'ex4-colq');
-    if (!spec || !flow || !colQ) {
-      MCC.showFeedback('ex4-feedback', { type: 'warn', title: 'Vul alle 3 onderdelen van de overdracht in', consequence: 'Zonder complete instructie ontstaan productiefouten.', recovery: 'Selecteer bij vraag 1, 2 en 3 een kaart.' });
-      return;
-    }
-    if (spec !== 'exact_spec') {
-      state.errors++; MCC.updateHud('ex4', 1, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Receptvastlegging te vaag', consequence: 'Zonder exacte gewichten, herkomst en voormenging wijkt elke batch af.', recovery: 'Leg gewichten, Yuzu (Kochi) en Pectine NH 1,5% + suiker-voormenging vast.' });
-      return;
-    }
-    if (flow !== 'fit_oven') {
-      state.errors++; MCC.updateHud('ex4', 1, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Onhaalbare procesinpassing', consequence: 'De ovenlijn stilleggen verstoort de reguliere productie.', recovery: 'Bak mee in de bestaande 175 °C run en vries fruitinzetten vooraf in.' });
-      return;
-    }
-    if (colQ !== 'no_premix_boil') {
-      state.errors++; MCC.updateHud('ex4', 1, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Foutieve werkinstructie aan collega Sanne', consequence: 'Los gestrooide pectine NH geeft klontjes en bindt niet zonder koken.', recovery: 'Instrueer: eerst droog mengen met suiker, bij 40–50 °C inroeren en 1 min doorkoken.' });
-      return;
-    }
-
-    document.getElementById('ex4-svg-handoff-1').textContent = '✓ Spec: Yuzu (Kochi) + Pectine NH 1,5%';
-    document.getElementById('ex4-svg-handoff-2').textContent = '✓ Proces: 175 °C run + bevroren inzet';
-    document.getElementById('ex4-svg-handoff-3').textContent = '✓ Sanne: suiker-voormenging + 1m koken';
-    document.getElementById('ex4-svg-handoff-badge').setAttribute('fill', '#ECFDF3');
-    document.getElementById('ex4-svg-handoff-badge').setAttribute('stroke', '#15803D');
-    var st = document.getElementById('ex4-svg-handoff-status');
-    st.setAttribute('fill', '#14532D'); st.textContent = '✓ Werkvloerinstructie afgerond';
-
-    MCC.showFeedback('ex4-feedback', { type: 'ok', title: 'Collega Sanne geïnstrueerd', message: 'Bereken nu in Stap 3 de verkoopprijs.' });
-    setStep(3);
-  });
-
-  document.getElementById('ex4-check-step3').addEventListener('click', function () {
-    var cost = parseEuro(document.getElementById('ex4-cost-input').value);
-    var net = parseEuro(document.getElementById('ex4-net-input').value);
-    var gross = parseEuro(document.getElementById('ex4-gross-input').value);
-    var adv = MCC.getRadio(root, 'ex4-advice');
-
-    if (isNaN(cost) || isNaN(net) || isNaN(gross) || !adv) {
-      MCC.showFeedback('ex4-feedback', { type: 'warn', title: 'Vul alle 3 bedragen en het advies in', consequence: 'De prijscalculatie is nog onvolledig.', recovery: 'Vul kostprijs, netto, incl. btw en advies in.' });
-      return;
-    }
-    if (Math.abs(cost - 1.60) > 0.015) {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Kostprijs per stuk klopt niet', consequence: 'Een fout in de kostprijs werkt door in verkoopprijs en marge.', recovery: 'Deel € 32,00 door 20 verkoopbare stuks = € 1,60.' });
-      return;
-    }
-    if (Math.abs(net - 2.56) <= 0.03) {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      document.getElementById('ex4-svg-calc-hint').textContent = '⚠ € 2,56 is 60% opslag op kostprijs (slechts 37,5% marge op netto)!';
-      MCC.showFeedback('ex4-feedback', {
-        type: 'err', title: 'Verwarring tussen OPSLAG en MARGE (€ 2,56 is 60% opslag!)',
-        consequence: '€ 1,60 × 1,60 = € 2,56 geeft maar 37,5% brutowinstmarge op de netto verkoopprijs.',
-        recovery: 'Bij 60% marge op de netto verkoopprijs is de kostprijs 40% van netto: € 1,60 / 0,40 = € 4,00.',
-        actions: [{ label: 'Pas netto verkoopprijs aan', onClick: function () { document.getElementById('ex4-net-input').focus(); } }]
-      });
-      return;
-    }
-    if (Math.abs(net - 4.00) > 0.02) {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Netto verkoopprijs klopt niet voor 60% marge', consequence: 'Je haalt niet de gevraagde 60% marge op de netto verkoopprijs.', recovery: 'Reken uit: € 1,60 / (1 − 0,60) = € 1,60 / 0,40 = € 4,00.' });
-      return;
-    }
-    if (Math.abs(gross - 4.84) <= 0.03) {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: '21% btw gebruikt i.p.v. het gegeven oefenpercentage (9%)', consequence: 'Het gebakje wordt te duur geprijsd voor deze casus.', recovery: 'Reken met het gegeven btw-oefenpercentage van 9%: € 4,00 × 1,09 = € 4,36.' });
-      return;
-    }
-    if (Math.abs(gross - 4.36) > 0.02) {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Verkoopprijs incl. 9% btw klopt niet', consequence: 'De btw-optelling over € 4,00 klopt niet.', recovery: 'Vermenigvuldig € 4,00 × 1,09 = € 4,36.' });
-      return;
-    }
-    if (adv !== 'markup_trap') {
-      state.errors++; MCC.updateHud('ex4', 2, 3, state.errors);
-      MCC.showFeedback('ex4-feedback', { type: 'err', title: 'Onderbouwing marge vs. opslag klopt niet', consequence: '60% opslag en 60% marge zijn niet gelijk.', recovery: 'Kies het advies dat opslag op kostprijs en marge op netto verkoopprijs onderscheidt.' });
-      return;
-    }
-
-    document.getElementById('ex4-svg-calc-summary').textContent = '✓ Kostprijs € 1,60 (40%) + Marge € 2,40 (60%) = € 4,00 netto → € 4,36 incl. 9% btw';
-    document.getElementById('ex4-svg-calc-hint').textContent = '✓ Onderscheid scherp: 60% opslag (€ 2,56) vs. 60% marge op netto (€ 4,00).';
-    MCC.showFeedback('ex4-feedback', { type: 'ok', title: 'Calculatie klopt (€ 4,36 incl. 9% btw)', message: 'Marge, opslag en btw-oefenpercentage foutloos toegepast.' });
-    setStep(4);
-    MCC.updateHud('ex4', 3, 3, state.errors);
-  });
-
-  function resetEx4() {
-    state.step = 1; state.errors = 0;
-    MCC.clearRadios(root, ['ex4-base', 'ex4-core', 'ex4-top', 'ex4-spec', 'ex4-flow', 'ex4-colq', 'ex4-advice']);
-    ['ex4-cost-input', 'ex4-net-input', 'ex4-gross-input'].forEach(function (id) { document.getElementById(id).value = ''; });
-    updateCrossSectionPreview();
-    document.getElementById('ex4-svg-tasting-note').textContent = 'Kies rechts de 3 plantaardige lagen';
-    document.getElementById('ex4-svg-handoff-1').textContent = '• Specificatie: nog vast te leggen';
-    document.getElementById('ex4-svg-handoff-2').textContent = '• Procesinpassing: nog vast te leggen';
-    document.getElementById('ex4-svg-handoff-3').textContent = '• Collega Sanne: wacht op Stap 2';
-    document.getElementById('ex4-svg-handoff-badge').setAttribute('fill', '#F1F5F9');
-    document.getElementById('ex4-svg-handoff-badge').setAttribute('stroke', '#CBD5E1');
-    var st = document.getElementById('ex4-svg-handoff-status');
-    st.setAttribute('fill', '#526071'); st.textContent = 'Overdracht nog open';
-    document.getElementById('ex4-svg-calc-summary').textContent = 'Batchkaart: € 32,00 voor 20 verkoopbare stuks • Bereken zelf in Stap 3.';
-    document.getElementById('ex4-svg-calc-hint').textContent = 'Rekenregel: Netto verkoopprijs = Kostprijs / (1 − marge). Onderscheid marge scherp van opslag!';
+    document.getElementById('ex4-var-badge').textContent = v.portions + ' porties';
+    document.getElementById('ex4-layer-cue').innerHTML =
+      '<strong>Opdracht (' + v.portions + ' porties):</strong> Kies een <strong>plantaardige, strak snijdbare</strong> combinatie. Jouw laagkeuze bepaalt straks direct de doorsnede, collega-werkkaart én kostprijs!';
+    document.getElementById('ex4-in-batch').value = '';
+    document.getElementById('ex4-in-net').value = '';
+    document.getElementById('ex4-in-gross').value = '';
     MCC.showFeedback('ex4-feedback', null);
+    renderLayerButtons();
     setStep(1);
   }
 
-  document.getElementById('ex4-reset-btn').addEventListener('click', resetEx4);
-  resetEx4();
+  document.getElementById('ex4-reset-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex4-switch-var-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex4-done-switch').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex4-done-retry').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx);
+  });
+
+  loadVariant(0);
 })();
 </script>
 </body>

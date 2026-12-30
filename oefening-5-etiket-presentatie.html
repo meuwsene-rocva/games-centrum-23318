@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <style>
 /* MBO College Centrum Huisstijl & Toegankelijke Basisopmaak (werkt volledig zonder CDN) */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+/* Lokale systeem-lettertypestapel: nul externe netwerkverzoeken */
 
 :root {
   --mcc-text: #36404D;
@@ -57,7 +57,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--mcc-text);
   background-color: var(--mcc-bg);
   line-height: 1.48;
@@ -1216,6 +1216,185 @@ body.embed-mode .site-header {
     padding: 12px;
   }
 }
+
+/* H87 Interactieve werkbank-componenten (tijdlijn, voorraad, doorsnede, verpakking, afhaalbon) */
+.mini-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .mini-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-kpi {
+  background-color: #F8FAFC;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mini-kpi strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--mcc-text);
+}
+
+.mini-kpi.is-ok {
+  background-color: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok-text);
+}
+
+.mini-kpi.is-ok strong { color: var(--tech-ok-text); }
+
+.mini-kpi.is-err {
+  background-color: var(--tech-err-bg);
+  border-color: var(--tech-err-border);
+  color: var(--tech-err-text);
+}
+
+.mini-kpi.is-err strong { color: var(--tech-err-text); }
+
+.tl-ctrl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tl-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.tl-ctrl-row.is-rush {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.tl-ctrl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.84rem;
+  flex: 1 1 170px;
+}
+
+.tl-ctrl-meta strong {
+  font-size: 0.87rem;
+  color: var(--mcc-text);
+}
+
+.tl-ctrl-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.layer-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .layer-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 9px;
+  border: 2px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--mcc-text);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.layer-btn small {
+  font-weight: 500;
+  color: var(--mcc-text-muted);
+  font-size: 0.75rem;
+}
+
+.layer-btn:hover {
+  border-color: var(--mcc-text);
+  background: #F8FAFC;
+}
+
+.layer-btn.is-picked {
+  border-color: var(--tech-info-border);
+  background: var(--tech-info-bg);
+  color: var(--tech-info-text);
+  box-shadow: inset 0 0 0 1px var(--tech-info-border);
+}
+
+.layer-btn.is-picked small {
+  color: var(--tech-info-text);
+}
+
+.lot-inspect-card {
+  border: 1px solid var(--mcc-border-strong);
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.lot-inspect-card strong {
+  color: var(--mcc-text);
+}
+
+.work-sheet {
+  background: #FFFDF7;
+  border: 1px solid #D6C282;
+  border-left: 4px solid #B45309;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 9px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.svg-stage svg {
+  max-height: 405px;
+}
+
 </style>
 </head>
 <body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
@@ -1239,7 +1418,7 @@ body.embed-mode .site-header {
 <section id="exercise-5" class="exercise-view" aria-labelledby="ex5-heading">
   <div class="hud-bar" role="region" aria-label="Voortgang en bediening Oefening 5">
     <div class="hud-metrics">
-      <span class="kd-tag">B1-K1-W7, W8 • K2-W3, W6</span>
+      <span class="kd-tag">B1-K1-W7, W8 • K2-W3, W5 (KD p. 10–13)</span>
       <div class="progress-group">
         <div class="progress-label-row">
           <span>Voortgang</span>
@@ -1249,258 +1428,204 @@ body.embed-mode .site-header {
           <div id="ex5-progress-fill" class="progress-fill" style="width: 0%;"></div>
         </div>
       </div>
+      <div class="stat-badge" aria-live="polite">Klantverzoek: <span id="ex5-var-badge">1 / 3</span></div>
       <div class="stat-badge" aria-live="polite">Fouten: <span id="ex5-error-count">0</span></div>
     </div>
     <div class="button-row">
+      <button type="button" id="ex5-switch-var-btn" class="btn btn-secondary">↻ Ander klantverzoek</button>
       <button type="button" id="ex5-reset-btn" class="btn btn-secondary">↺ Opnieuw</button>
     </div>
   </div>
 
   <details class="case-drawer" id="ex5-case-drawer">
     <summary class="case-drawer-summary">
-      <span>📋 Product- &amp; Bedrijfskaart — Etiket, Vitrinepresentatie, Opslagkasten &amp; Schoonmaakplan</span>
+      <span>📋 Etiket-, Allergenen- &amp; Opslagkaart — Patisserie De Koperen Garde</span>
       <span class="case-drawer-toggle-pill">Volledige kaart</span>
     </summary>
     <div class="case-drawer-body">
-      <span class="case-disclaimer">Fictieve casuswaarden van De Koperen Garde — gelden uitsluitend binnen deze praktijkcasus</span>
+      <span class="case-disclaimer">Fictieve bedrijfskaart binnen deze oefening — geen universele wettelijke of ROCvA-normen</span>
       <div class="case-grid">
         <div class="case-item">
-          <strong>Product 1: Pistache-Framboos Tartelette (1.000 g)</strong>
-          Frambozenpuree (320 g), slagroom [<em>melk</em>] (240 g), tarwebloem [<em>gluten</em>] (180 g), suiker (130 g), boter [<em>melk</em>] (80 g), pistache [<em>noten</em>] (35 g), kippenei [<em>ei</em>] (15 g).
+          <strong>Etiket &amp; allergenen</strong>
+          Vermeld alle allergenen uit je eigen gekozen ingrediënten <strong>VETGEDRUKT</strong>. Geef <strong>nooit</strong> een ‘100% allergievrij’-garantie op basis van receptingrediënten alleen: bij ontbrekende info of gedeelde werkbank altijd stoppen, navragen en kruiscontact melden.
         </div>
         <div class="case-item">
-          <strong>Interne Bewaarcondities Bedrijfskaart</strong>
-          • Afgewerkt daggebak: <strong>koelvitrine 2–4 °C</strong><br>
-          • Reserve bavaroise-inzetten: <strong>vriezer -18 °C</strong><br>
-          • Droge suikerdecoratie: <strong>droge kast 16–18 °C</strong>
+          <strong>Opslagkasten (casuswaarden W7)</strong>
+          <strong>Koeling (2–4 °C):</strong> room-/fruitgebak, gevulde taartjes.<br>
+          <strong>Vriezer (−18 °C):</strong> onafgewerkte entremets vóór glaceren.<br>
+          <strong>Droog (15–18 °C):</strong> couverture, droog schuim, amandelmeel.
         </div>
         <div class="case-item">
-          <strong>Kruiscontact &amp; Ontbrekende Specificatie</strong>
-          Gedeelde bakkerij met <strong>tarwe, noten, pinda, melk, ei en soja</strong>. Van de externe <em>frambozencrisp</em> op het Rijstebloemgebakje <strong>ontbreekt nog het leveranciers-specificatieblad</strong>!
-        </div>
-        <div class="case-item">
-          <strong>Interne Schoonmaakkaart (5 stappen)</strong>
-          1. Droog vuil weg → 2. Reinigen warm + vetoplosser → 3. Naspoelen → 4. Desinfecteren (contacttijd) → 5. Drogen &amp; lijst aftekenen.
+          <strong>5-staps schoonmaak (W8)</strong>
+          1. Grove resten verwijderen → 2. Reinigen met warm sop → 3. Naspoelen met schoon water → 4. Desinfecteren (inwerktijd) → 5. Drogen en eindcontrole.
         </div>
       </div>
     </div>
   </details>
 
   <div class="card">
-    <h1 id="ex5-heading" class="card-title">Oefening 5: Eigen Etiket &amp; Presentatie, Opslagkasten, Allergie-advies &amp; Schoonmaak</h1>
-    <p class="section-subtitle">Pas zelf het etiket en de vitrinepresentatie aan (B1-K1-W7 &amp; B1-K2-W3), plaats producten in de klikbare opslagkasten, adviseer veilig bij kruiscontact (B1-K2-W6) en rond de 5 schoonmaakstappen af (B1-K1-W8).</p>
+    <h1 id="ex5-heading" class="card-title">Oefening 5: Verpakking Opmaken, Klantadvies, Opslag &amp; Hygiëne</h1>
+    <p class="section-subtitle">Stel eerst het gebak samen, maak de verpakking en het etiket op vanuit jouw ingrediënten, beantwoord het klantverzoek eerlijk, ruim op in de opslagkasten en voer de 5 schoonmaakstappen uit.</p>
 
     <div class="step-tabs">
-      <span id="ex5-pill-1" class="step-pill is-active">1. Eigen etiket</span>
-      <span id="ex5-pill-2" class="step-pill">2. Presentatie (W3)</span>
-      <span id="ex5-pill-3" class="step-pill">3. Opslag &amp; advies (W6)</span>
+      <span id="ex5-pill-1" class="step-pill is-active">1. Ingrediënten &amp; verpakking</span>
+      <span id="ex5-pill-2" class="step-pill">2. Klantverzoek &amp; advies</span>
+      <span id="ex5-pill-3" class="step-pill">3. Opslagkasten (W7)</span>
       <span id="ex5-pill-4" class="step-pill">4. Schoonmaak (W8)</span>
     </div>
 
     <div class="workbench-grid">
+      <!-- Rijke SVG: Patisseriedoos met kijkvenster + Live Etiket + Klantbalie + Opslagkasten & Hygiënebalk -->
       <div class="svg-stage">
-        <svg id="ex5-svg" viewBox="0 0 600 390" role="img" aria-labelledby="ex5-svg-title">
-          <title id="ex5-svg-title">Live productetiket op patisseriedoos, glazen vitrinestolp met kijkmodel, drie klikbare opslagkasten en schoonmaakmeter</title>
-          <defs>
-            <linearGradient id="ex5-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.16"/>
-            </linearGradient>
-            <linearGradient id="ex5-slate" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/>
-            </linearGradient>
-          </defs>
+        <svg id="ex5-svg" viewBox="0 0 600 400" role="img" aria-labelledby="ex5-svg-title">
+          <title id="ex5-svg-title">Patisseriedoos met kijkvenster en live opgemaakt etiket, klantbaliekaart en drie opslagkasten</title>
+          <rect x="0" y="0" width="600" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
 
-          <rect x="0" y="0" width="600" height="390" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <!-- Links: PATISSERIEDOOS + KIJKVENSTER + LIVE ETIKET (x=12..344) -->
+          <g transform="translate(12, 12)">
+            <!-- Doosdeksel & basis -->
+            <rect x="0" y="0" width="332" height="376" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="0" y="0" width="332" height="28" rx="9" fill="#36404D"/>
+            <text x="14" y="18" font-size="10" font-weight="800" fill="#FFFFFF">PATISSERIEDOOS — DE KOPEREN GARDE</text>
 
-          <!-- Live Etiket -->
-          <rect x="14" y="12" width="286" height="226" rx="10" fill="#FFFFFF" stroke="#36404D" stroke-width="2"/>
-          <rect x="14" y="12" width="286" height="28" rx="8" fill="#EBF1F6"/>
-          <text x="26" y="30" font-size="10" font-weight="800" fill="#36404D">LIVE PRODUCTETIKET — DE KOPEREN GARDE</text>
-          <text id="ex5-svg-lbl-title" x="26" y="59" font-size="13" font-weight="800" fill="#36404D">Pistache-Framboos Tartelette</text>
-          <text x="26" y="78" font-size="9.5" font-weight="800" fill="#526071">INGREDIËNTEN (AFNEMEND GEWICHT):</text>
-          <text x="26" y="94" font-size="10" fill="#36404D">
-            <tspan id="ex5-svg-lbl-ing1" x="26" dy="0">Kies rechts de ingrediëntenvolgorde...</tspan>
-            <tspan id="ex5-svg-lbl-ing2" x="26" dy="14"></tspan>
-          </text>
-          <text x="26" y="128" font-size="9.5" font-weight="800" fill="#526071">RECEPTALLERGENEN:</text>
-          <text id="ex5-svg-lbl-all" x="26" y="144" font-size="11" font-weight="800" fill="#991B1B">Nog geen allergenen geselecteerd</text>
-          <text id="ex5-svg-lbl-cross" x="26" y="170" font-size="9.5" fill="#526071">Kruiscontactmelding: nog kiezen</text>
-          <rect id="ex5-svg-lbl-store-box" x="26" y="188" width="262" height="36" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-          <text id="ex5-svg-lbl-store" x="38" y="210" font-size="10.8" font-weight="700" fill="#36404D">Bewaaradvies: nog kiezen</text>
+            <!-- Kijkvenster met live gebakje op goudkarton -->
+            <rect x="16" y="38" width="300" height="122" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M 28 48 L 62 48 L 28 82 Z" fill="#FFFFFF" opacity="0.65"/>
+            <ellipse cx="166" cy="142" rx="92" ry="11" fill="#D6C282" stroke="#A16207"/>
+            <g id="ex5-svg-box-pastry"></g>
 
-          <!-- Vitrinepodium -->
-          <rect x="312" y="12" width="274" height="226" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <text x="326" y="31" font-size="11" font-weight="800" fill="#36404D">VITRINEPRESENTATIE &amp; KAARTJE (W3)</text>
-          <path d="M 358 118 Q 358 52 448 52 Q 538 52 538 118 Z" fill="url(#ex5-glass)" stroke="#94A3B8" stroke-width="1.5"/>
-          <circle cx="448" cy="48" r="5" fill="#CBD5E1" stroke="#64748B"/>
-          <rect id="ex5-svg-platter" x="336" y="118" width="226" height="13" rx="4" fill="#CBD5E1"/>
-          <path d="M 382 118 L 444 118 L 438 103 L 388 103 Z" fill="#D97706"/>
-          <path d="M 390 103 Q 413 76 436 103 Z" fill="#E11D48"/>
-          <circle cx="413" cy="86" r="5" fill="#65A30D"/>
-          <g id="ex5-svg-cut-model" opacity="0.25">
-            <path d="M 462 118 L 512 118 L 506 102 L 468 102 Z" fill="#B45309"/>
-            <rect x="471" y="95" width="32" height="7" rx="2" fill="#E11D48"/>
-            <path d="M 472 95 Q 487 78 502 95 Z" fill="#FEF3C7" stroke="#D97706"/>
+            <!-- Opgeplakt Consumentenetiket (live vanuit keuzes!) -->
+            <rect x="16" y="170" width="300" height="194" rx="8" fill="#FFFDF7" stroke="#36404D" stroke-width="1.6"/>
+            <text id="ex5-svg-lbl-title" x="28" y="191" font-size="11" font-weight="800" fill="#36404D">Ambachtelijke Tartelette</text>
+            <line x1="28" y1="198" x2="304" y2="198" stroke="#CBD5E1"/>
+            <text x="28" y="214" font-size="8.4" font-weight="800" fill="#526071">INGREDIËNTEN:</text>
+            <text id="ex5-svg-lbl-ing" x="28" y="229" font-size="8.6" fill="#36404D">—</text>
+            <text x="28" y="249" font-size="8.4" font-weight="800" fill="#526071">ALLERGENEN (VETGEDRUKT):</text>
+            <text id="ex5-svg-lbl-alg" x="28" y="265" font-size="9.2" font-weight="800" fill="#991B1B">Nog geen allergenen aangevinkt</text>
+            <text id="ex5-svg-lbl-cross" x="28" y="286" font-size="8.4" font-weight="700" fill="#36404D">Kruiscontact: kies vermelding</text>
+            <text id="ex5-svg-lbl-store" x="28" y="304" font-size="8.4" font-weight="700" fill="#0369A1">Bewaaradvies: kies temperatuur</text>
+            <text x="28" y="321" font-size="8" fill="#526071">Productiedatum: vandaag • THT: +2 dagen</text>
+
+            <!-- Etiketstempel -->
+            <rect id="ex5-svg-stamp-bg" x="28" y="331" width="276" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text id="ex5-svg-stamp-txt" x="166" y="346" text-anchor="middle" font-size="8.8" font-weight="800" fill="#526071">Maak verpakking &amp; etiket compleet</text>
           </g>
-          <rect x="336" y="144" width="226" height="82" rx="7" fill="#0F172A"/>
-          <text id="ex5-svg-card-head" x="348" y="165" font-size="11" font-weight="800" fill="#F8FAFC">Digitaal Vitrinekaartje</text>
-          <text id="ex5-svg-card-story" x="348" y="185" font-size="10" fill="#CBD5E1">Pas in Stap 2 presentatie &amp; tekst aan</text>
-          <text id="ex5-svg-card-note" x="348" y="209" font-size="9.8" font-weight="700" fill="#38BDF8">Opstelling: wacht op Stap 2</text>
 
-          <!-- Onderaan: 3 KLIKBARE Opslagkasten + Schoonmaakbalk -->
-          <rect x="14" y="250" width="572" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <g transform="translate(26, 262)">
-            <g id="ex5-svg-zone-cool" class="svg-interactive" role="button" tabindex="0" aria-label="Plaats actief product in Koelvitrine 2 tot 4 graden">
-              <rect id="ex5-svg-box-cool" x="0" y="0" width="134" height="74" rx="8" fill="#F0F9FF" stroke="#0284C7" stroke-width="2"/>
-              <text x="10" y="20" font-size="10.5" font-weight="800" fill="#0C4A6E">❄ Koelvitrine</text>
-              <text x="10" y="36" font-size="9.5" font-weight="700" fill="#0369A1">2 – 4 °C</text>
-              <text id="ex5-svg-cool-txt" x="10" y="58" font-size="10" fill="#526071">Klik in Stap 3</text>
-            </g>
+          <!-- Rechtsboven: KLANTVERZOEK BALIEKAART (x=356..588) -->
+          <g transform="translate(356, 12)">
+            <rect x="0" y="0" width="232" height="148" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="0" y="0" width="232" height="26" rx="9" fill="#B45309"/>
+            <text id="ex5-svg-cust-head" x="12" y="17" font-size="9.8" font-weight="800" fill="#FFFFFF">KLANTVERZOEK 1 / 3</text>
+            <text id="ex5-svg-cust-l1" x="12" y="48" font-size="9.2" font-weight="800" fill="#78350F">—</text>
+            <text id="ex5-svg-cust-l2" x="12" y="66" font-size="8.6" fill="#451A03">—</text>
+            <text id="ex5-svg-cust-l3" x="12" y="82" font-size="8.6" fill="#451A03">—</text>
+            <text id="ex5-svg-cust-l4" x="12" y="98" font-size="8.6" fill="#451A03">—</text>
+            <rect id="ex5-svg-cust-st-bg" x="12" y="114" width="208" height="22" rx="5" fill="#FEF3C7"/>
+            <text id="ex5-svg-cust-st" x="116" y="128" text-anchor="middle" font-size="8.5" font-weight="800" fill="#78350F">Wacht op klantadvies (Stap 2)</text>
+          </g>
 
-            <g id="ex5-svg-zone-freeze" class="svg-interactive" role="button" tabindex="0" aria-label="Plaats actief product in Vriezer min 18 graden">
-              <rect id="ex5-svg-box-freeze" x="144" y="0" width="134" height="74" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-              <text x="154" y="20" font-size="10.5" font-weight="800" fill="#1E3A8A">🧊 Vriezer</text>
-              <text x="154" y="36" font-size="9.5" font-weight="700" fill="#1D4ED8">-18 °C</text>
-              <text id="ex5-svg-freeze-txt" x="154" y="58" font-size="10" fill="#526071">Klik in Stap 3</text>
-            </g>
+          <!-- Rechtsmidden: 3 OPSLAGKASTEN (x=356..588) -->
+          <g transform="translate(356, 170)">
+            <rect x="0" y="0" width="232" height="148" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="12" y="18" font-size="9.5" font-weight="800" fill="#36404D">OPSLAGKASTEN (B1-K1-W7)</text>
+            <!-- Koeling -->
+            <rect x="8" y="26" width="68" height="112" rx="6" fill="#E0F2FE" stroke="#0369A1"/>
+            <text x="42" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#0C4A6E">Koeling</text>
+            <text x="42" y="52" text-anchor="middle" font-size="7.5" fill="#0C4A6E">2–4 °C</text>
+            <g id="ex5-svg-cab-fridge"></g>
+            <!-- Vriezer -->
+            <rect x="82" y="26" width="68" height="112" rx="6" fill="#EDE9FE" stroke="#6D28D9"/>
+            <text x="116" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#4C1D95">Vriezer</text>
+            <text x="116" y="52" text-anchor="middle" font-size="7.5" fill="#4C1D95">−18 °C</text>
+            <g id="ex5-svg-cab-freezer"></g>
+            <!-- Droog -->
+            <rect x="156" y="26" width="68" height="112" rx="6" fill="#FEF3C7" stroke="#B45309"/>
+            <text x="190" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#78350F">Droog</text>
+            <text x="190" y="52" text-anchor="middle" font-size="7.5" fill="#78350F">15–18 °C</text>
+            <g id="ex5-svg-cab-dry"></g>
+          </g>
 
-            <g id="ex5-svg-zone-dry" class="svg-interactive" role="button" tabindex="0" aria-label="Plaats actief product in Droge kast 16 tot 18 graden">
-              <rect id="ex5-svg-box-dry" x="288" y="0" width="126" height="74" rx="8" fill="#F7FEE7" stroke="#4D7C0F" stroke-width="2"/>
-              <text x="298" y="20" font-size="10.5" font-weight="800" fill="#365314">📦 Droge kast</text>
-              <text x="298" y="36" font-size="9.5" font-weight="700" fill="#4D7C0F">16 – 18 °C</text>
-              <text id="ex5-svg-dry-txt" x="298" y="58" font-size="10" fill="#526071">Droge opslag</text>
-            </g>
-
-            <rect id="ex5-svg-zone-clean" x="424" y="0" width="124" height="74" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
-            <text x="434" y="20" font-size="10.5" font-weight="800" fill="#36404D">🧼 Werkbank</text>
-            <text id="ex5-svg-clean-txt" x="434" y="42" font-size="10" fill="#526071">0 / 5 stappen</text>
-            <rect x="434" y="52" width="104" height="10" rx="5" fill="#E2E8F0"/>
-            <rect id="ex5-svg-clean-bar" x="434" y="52" width="0" height="10" rx="5" fill="#15803D"/>
-
-            <text id="ex5-svg-storage-hint" x="0" y="96" font-size="10.5" font-weight="700" fill="#526071">In Stap 3 klik je rechtstreeks op de juiste opslagkast (of gebruik de knoppen rechts).</text>
+          <!-- Rechtsonder: 5-staps hygiënebalk -->
+          <g transform="translate(356, 328)">
+            <rect x="0" y="0" width="232" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="12" y="18" font-size="9" font-weight="800" fill="#36404D">SCHOONMAAKPROTOCOL (W8)</text>
+            <g id="ex5-svg-clean-dots"></g>
           </g>
         </svg>
       </div>
 
+      <!-- Rechter Bedieningspaneel -->
       <div>
         <div id="ex5-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
 
-        <!-- STAP 1 (SUPERCOMPACT BOVEN 800PX!) -->
+        <!-- STAP 1: Eigen ingrediëntenkeuze -> Verpakking & etiket opmaken -->
         <div id="ex5-panel-1" class="anim-panel">
-          <div class="step-case-cue">
-            <strong>Product 1:</strong> Framboos (320g), slagroom [melk] (240g), tarwebloem [gluten] (180g), suiker (130g), boter [melk] (80g), pistache [noten] (35g), ei (15g).
-          </div>
           <div class="field-group">
-            <label class="field-label" for="ex5-lbl-name">1. Eigen productnaam op het etiket:</label>
-            <input type="text" id="ex5-lbl-name" class="input-text" autocomplete="off" value="Pistache-Framboos Tartelette">
-          </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Ingrediëntenvolgorde">
-            <span class="field-label">2. Volgorde ingrediëntenlijst:</span>
-            <div class="choice-deck-2col">
-              <label class="choice-card"><input type="radio" name="ex5-order" value="alpha"><span class="choice-card-title">Alfabetisch (ei → tarwebloem)</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-order" value="desc_weight"><span class="choice-card-title">Afnemend gewicht (framboos → ei)</span></label>
-            </div>
+            <span class="field-label">1. Kies jouw 3 gebakscomponenten (verandert doos &amp; etiket live):</span>
+            <div class="layer-tabs-grid" id="ex5-ing-grid"></div>
           </div>
 
           <div class="field-group">
-            <span class="field-label">3. Vink ALLE receptallergenen uit Product 1 aan:</span>
-            <div class="check-grid">
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="melk"> <span>Melk</span></label>
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="tarwe"> <span>Gluten (tarwe)</span></label>
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="noten"> <span>Noten (pistache)</span></label>
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="ei"> <span>Ei</span></label>
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="vis"> <span>Vis</span></label>
-              <label class="check-option"><input type="checkbox" name="ex5-all" value="selderij"> <span>Selderij</span></label>
+            <span class="field-label">2. Vink exact de allergenen uit jouw gekozen ingrediënten aan (vet op etiket):</span>
+            <div class="check-grid" id="ex5-alg-grid">
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Gluten">Gluten</label>
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Melk">Melk</label>
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Ei">Ei</label>
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Noten">Noten</label>
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Soja">Soja</label>
+              <label class="check-option"><input type="checkbox" name="ex5-alg" value="Pinda">Pinda</label>
             </div>
           </div>
 
-          <div class="field-group" role="radiogroup" aria-label="Kruiscontact en bewaarvermelding">
-            <span class="field-label">4. Bewaar- &amp; kruiscontactvermelding op het etiket:</span>
-            <div class="choice-deck-2col" style="grid-template-columns:repeat(3,1fr);">
-              <label class="choice-card"><input type="radio" name="ex5-cross" value="false_free"><span class="choice-card-title">2–4 °C • 100% pinda- &amp; sojavrij</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-cross" value="honest_cross"><span class="choice-card-title">2–4 °C • Sporen pinda/soja/noten</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-cross" value="room_temp"><span class="choice-card-title">Ongekoeld op toonbank (20 °C)</span></label>
-            </div>
+          <div class="choice-deck-2col" style="margin-bottom:8px;">
+            <button type="button" id="ex5-cross-safe" class="btn btn-secondary btn-compact" data-ex5-cross="traces">Sporen-melding (werkbank)</button>
+            <button type="button" id="ex5-cross-unsafe" class="btn btn-secondary btn-compact" data-ex5-cross="free">Claim: 100% allergievrij</button>
+          </div>
+          <div class="choice-deck-2col" style="margin-bottom:10px;">
+            <button type="button" id="ex5-store-cool" class="btn btn-secondary btn-compact" data-ex5-store="2-4">Bewaar: Koeling 2–4 °C</button>
+            <button type="button" id="ex5-store-dry" class="btn btn-secondary btn-compact" data-ex5-store="15-18">Bewaar: Kamertemp. 20 °C</button>
           </div>
 
-          <button type="button" id="ex5-check-step1" class="btn btn-primary">Etiket controleren &amp; vastleggen</button>
+          <div class="button-row">
+            <button type="button" id="ex5-confirm-pack" class="btn btn-primary">Verpakking &amp; etiket controleren</button>
+          </div>
         </div>
 
-        <!-- STAP 2 -->
+        <!-- STAP 2: Klantverzoek (verandert per variant!) -->
         <div id="ex5-panel-2" class="anim-panel" hidden>
-          <div class="step-case-cue">
-            <strong>Vitrinepresentatie (B1-K2-W3):</strong> Pas presentatie, eigen accentzin en informatiekaartje aan.
+          <div id="ex5-cust-cue" class="case-item" style="margin-bottom:8px; border-color:#B45309; background:#FFFBEB;"></div>
+          <div class="field-group" role="radiogroup" aria-label="Etiketcontrole en klantadvies">
+            <span class="field-label">Wat controleer je op jouw etiket en welk advies geef je deze klant?</span>
+            <div id="ex5-cust-cards" class="choice-deck"></div>
           </div>
-          <div class="field-group" role="radiogroup" aria-label="Vitrine-opstelling">
-            <span class="field-label">1. Vitrine-opstelling &amp; meeneemverpakking:</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex5-tray" value="slate_cut"><span class="choice-card-title">Antraciet leisteen + 1 aangesneden kijkmodel + stevig gebaksdoosje</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-tray" value="plastic_bag"><span class="choice-card-title">Gebakjes gestapeld meegeven in een slap plastic zakje</span></label>
-            </div>
+          <div class="button-row">
+            <button type="button" id="ex5-confirm-cust" class="btn btn-primary">Advies geven &amp; naar opslag</button>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="ex5-pres-tagline">2. Eigen accentzin op het digitale vitrinekaartje:</label>
-            <input type="text" id="ex5-pres-tagline" class="input-text" autocomplete="off" value="Geroosterde pistache &amp; frisse frambozenkern">
-          </div>
-          <div class="field-group" role="radiogroup" aria-label="Informatie op schapkaartje">
-            <span class="field-label">3. Informatie op het digitale schapkaartje:</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex5-claim" value="honest_story"><span class="choice-card-title">Smaak- &amp; herkomstverhaal + allergenen- &amp; kruiscontactverwijzing</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-claim" value="allergy_safe_claim"><span class="choice-card-title">Melden: 'Geschikt voor iedere allergie, navragen niet nodig'</span></label>
-            </div>
-          </div>
-          <button type="button" id="ex5-check-step2" class="btn btn-primary">Presentatie &amp; schapkaartje plaatsen</button>
         </div>
 
-        <!-- STAP 3: DIRECTE KLIKBARE OPSLAGKASTEN + VEILIG ALLERGIE-ADVIES -->
+        <!-- STAP 3: Opslagkasten (W7) -->
         <div id="ex5-panel-3" class="anim-panel" hidden>
-          <div class="step-case-cue" id="ex5-storage-cue">
-            <strong>1. Plaats producten in de opslagkast (klik links op een kast of hieronder):</strong> Nu plaatsen: <strong id="ex5-active-item-name">Afgewerkt daggebak (room/fruit)</strong>
+          <div id="ex5-store-cue" class="step-case-cue"></div>
+          <div id="ex5-store-active-box" class="lot-inspect-card" aria-live="polite"></div>
+          <div class="choice-deck-2col" style="grid-template-columns: repeat(3, 1fr);">
+            <button type="button" class="btn btn-secondary btn-compact" data-ex5-put="fridge">Koeling (2–4 °C)</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-ex5-put="freezer">Vriezer (−18 °C)</button>
+            <button type="button" class="btn btn-secondary btn-compact" data-ex5-put="dry">Droog (15–18 °C)</button>
           </div>
-          <div class="button-row" id="ex5-storage-btns" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-secondary" data-place-zone="cool">❄ Koelvitrine (2–4 °C)</button>
-            <button type="button" class="btn btn-secondary" data-place-zone="freeze">🧊 Vriezer (-18 °C)</button>
-            <button type="button" class="btn btn-secondary" data-place-zone="dry">📦 Droge kast (16–18 °C)</button>
-          </div>
-
-          <div class="case-item" style="margin-bottom:8px; border-color:#B45309; background:#FFFBEB;">
-            <strong>Vraag collega Milan (B1-K2-W6):</strong> Gast met ernstige notenallergie vraagt notenvrij-garantie op het Rijstebloemgebakje. Geen noten in ons recept, maar <strong>specificatieblad externe frambozencrisp ontbreekt</strong> én gedeelde bakkerij met noten.
-          </div>
-
-          <div class="field-group" role="radiogroup" aria-label="Allergie-advies">
-            <span class="field-label">2. Wat is jouw instructie en klantadvies?</span>
-            <div class="choice-deck">
-              <label class="choice-card"><input type="radio" name="ex5-adv" value="guarantee_free"><span class="choice-card-title">Geef notenvrij-garantie op basis van ons eigen basisrecept</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-adv" value="stop_and_verify"><span class="choice-card-title">STOP: geen garantie; vraag specificatieblad na en meld kruiscontact eerlijk</span></label>
-              <label class="choice-card"><input type="radio" name="ex5-adv" value="scrape_off"><span class="choice-card-title">Schraap de frambozencrisp eraf en garandeer alsnog 100% notenvrij</span></label>
-            </div>
-          </div>
-
-          <button type="button" id="ex5-check-step3" class="btn btn-primary">Opslag &amp; advies bevestigen</button>
         </div>
 
-        <!-- STAP 4: 5-STAPS SCHOONMAAKVOLGORDE -->
+        <!-- STAP 4: 5-staps schoonmaakprotocol (W8) -->
         <div id="ex5-panel-4" class="anim-panel" hidden>
-          <div class="step-case-cue">
-            <strong>Schoonmaakkaart (B1-K1-W8):</strong> Klik de <strong>5 schoonmaakstappen</strong> één voor één in de juiste volgorde aan.
-          </div>
-          <div class="seq-grid" id="ex5-clean-buttons">
-            <button type="button" class="btn btn-secondary seq-btn" data-clean-step="4">Desinfecteren en voorgeschreven contacttijd aanhouden</button>
-            <button type="button" class="btn btn-secondary seq-btn" data-clean-step="2">Reinigen met warm water en vetoplossend reinigingsmiddel</button>
-            <button type="button" class="btn btn-secondary seq-btn" data-clean-step="5">Drogen met schone wegwerpdoek en controlelijst aftekenen</button>
-            <button type="button" class="btn btn-secondary seq-btn" data-clean-step="1">Grof en droog vuil (kruimels, roomresten) eerst verwijderen</button>
-            <button type="button" class="btn btn-secondary seq-btn" data-clean-step="3">Grondig naspoelen met schoon water</button>
-          </div>
-          <div class="case-item" id="ex5-clean-log">
-            <strong>Uitgevoerde stappen:</strong> Nog geen handeling gestart (klik stap 1 aan).
-          </div>
+          <div class="step-case-cue"><strong>Schoonmaak &amp; desinfectie (B1-K1-W8):</strong> Klik de 5 stappen van het schoonmaakprotocol in de juiste volgorde aan.</div>
+          <div id="ex5-clean-seq" class="seq-grid"></div>
         </div>
 
+        <!-- VOLTOOID -->
         <div id="ex5-panel-done" class="anim-panel" hidden>
-          <div class="case-item" style="border-color:#15803D; background:#ECFDF3;">
-            <strong>✓ Oefening 5 succesvol afgerond!</strong>
-            Etiket en vitrinepresentatie aangepast, producten in de juiste opslagkasten geplaatst, terecht gestopt bij ontbrekende allergeneninfo en de 5 schoonmaakstappen op volgorde afgetekend.
+          <div id="ex5-done-box" class="case-item" style="border-color:#15803D; background:#ECFDF3; margin-bottom:10px;"></div>
+          <div class="button-row">
+            <button type="button" id="ex5-done-switch" class="btn btn-primary">↻ Oefen ander klantverzoek</button>
+            <button type="button" id="ex5-done-retry" class="btn btn-secondary">↺ Zelfde verzoek opnieuw</button>
           </div>
         </div>
       </div>
@@ -1745,276 +1870,496 @@ body.embed-mode .site-header {
   var root = document.getElementById('exercise-5');
   if (!root) return;
 
-  var state = { step: 1, errors: 0, storageStage: 0, cleanNext: 1 }; // storageStage: 0=daggebak, 1=inzetten, 2=beide geplaatst
+  var COMP_OPTIONS = {
+    base: [
+      { id: 'tarwe', label: 'Tarwe-sablé', ing: 'Tarwebloem, boter', alg: ['Gluten', 'Melk'], color: '#D9A05B' },
+      { id: 'amandel', label: 'Amandel-dacquoise', ing: 'Amandelmeel, eiwit', alg: ['Noten', 'Ei'], color: '#E5C38A' }
+    ],
+    fill: [
+      { id: 'room', label: 'Vanille-roomcrème', ing: 'Slagroom, eigeel', alg: ['Melk', 'Ei'], color: '#FEF3C7' },
+      { id: 'ganache', label: 'Pure ganache', ing: 'Couverture (sojalec.)', alg: ['Soja'], color: '#4A2511' }
+    ],
+    top: [
+      { id: 'hazelnoot', label: 'Hazelnootkruim', ing: 'Geroosterde hazelnoot', alg: ['Noten'], color: '#92400E' },
+      { id: 'framboos', label: 'Verse frambozen', ing: 'Frambozen, pectine', alg: [], color: '#BE123C' }
+    ]
+  };
 
-  function setStep(n) {
-    state.step = n;
-    for (var i = 1; i <= 4; i++) {
-      document.getElementById('ex5-panel-' + i).hidden = n !== i;
-      var pill = document.getElementById('ex5-pill-' + i);
-      pill.className = 'step-pill' + (i === n ? ' is-active' : (i < n ? ' is-done' : ''));
+  var VARIANTS = [
+    {
+      id: 'nut_missing_spec',
+      head: 'KLANT 1 / 3 — NOTENALLERGIE',
+      svgLines: ['Gast: ernstige notenallergie', 'Vraag: "Gegarandeerd notenvrij?"', 'Keuken: spec pistachepasta', 'ontbreekt + gedeelde bank!'],
+      cue: '<strong>Klant aan de balie (Notenallergie):</strong> De klant vraagt of jouw zojuist verpakte gebakje <em>gegarandeerd notenvrij</em> is. Op de werkbank ontbreekt bovendien een actuele leveranciersspecificatie van de pistachepasta.',
+      correct: 'stop_verify_nuts',
+      options: [
+        { val: 'promise_nuts', label: 'Zeg dat het veilig notenvrij is zodra je zelf geen hazelnoot op de bovenkant koos' },
+        { val: 'stop_verify_nuts', label: 'Controleer je eigen etiket, geef geen allergievrij-garantie, stop en vraag eerst specificatie/chef na' },
+        { val: 'scrape_nuts', label: 'Schraap eventuele nootjes van de bovenkant af en verkoop het doosje daarna zonder melding' }
+      ],
+      storageItems: [
+        { name: 'Gevulde tartelette', target: 'fridge', short: 'Tartelette' },
+        { name: 'Onafgewerkte entremet', target: 'freezer', short: 'Entremet' },
+        { name: 'Pure couverture 70%', target: 'dry', short: 'Couverture' }
+      ]
+    },
+    {
+      id: 'milk_cross',
+      head: 'KLANT 2 / 3 — KOEMELKALLERGIE',
+      svgLines: ['Gast: koemelkallergie', 'Vraag: "Geen melk op kaart = veilig?"', 'Keuken: gedeelde spatel met', 'roomboter en melkchocolade!'],
+      cue: '<strong>Klant aan de balie (Koemelkallergie):</strong> De klant vraagt of een gebakje zonder room op de receptkaart <em>100% melkvrij</em> is. Op dezelfde werkbank is zojuist met roomboter en melkcouverture gewerkt.',
+      correct: 'check_milk_cross',
+      options: [
+        { val: 'check_milk_cross', label: 'Controleer je etiket op melk/boter, leg kruiscontact uit, geef geen melkvrij-garantie en overleg met chef' },
+        { val: 'wipe_spatula', label: 'Veeg de spatel af met keukenpapier en verzeker de klant dat het product volledig melkvrij is' },
+        { val: 'lactose_ok', label: 'Zeg dat roomboter weinig lactose bevat en daarom veilig is bij een ernstige koemelkallergie' }
+      ],
+      storageItems: [
+        { name: 'Slagroom-soesjes', target: 'fridge', short: 'Soesjes' },
+        { name: 'Amandelmeel (gesloten)', target: 'dry', short: 'Amandelm.' },
+        { name: 'Moussering vóór glaceren', target: 'freezer', short: 'Moussering' }
+      ]
+    },
+    {
+      id: 'gluten_spelt',
+      head: 'KLANT 3 / 3 — GLUTENINTOLERANTIE',
+      svgLines: ['Gast: glutenintolerantie', 'Vraag: "Is spelt of amandelbodem', 'uit de oven echt glutenvrij?"', 'Keuken: gedeelde bloem/oven!'],
+      cue: '<strong>Klant aan de balie (Glutenintolerantie):</strong> De klant denkt dat spelt glutenvrij is en dat een amandelbodem uit onze gedeelde bakkerijoven gegarandeerd glutenvrij is.',
+      correct: 'explain_gluten',
+      options: [
+        { val: 'spelt_free', label: 'Bevestig dat spelt glutenvrij is en plak een glutenvrij-sticker op het doosje' },
+        { val: 'almond_safe', label: 'Garandeer dat de amandelbodem 100% glutenvrij is omdat er geen tarwe in het recept zit' },
+        { val: 'explain_gluten', label: 'Meld dat spelt gluten bevat, check je etiket en geef geen glutenvrij-garantie door gedeelde oven/bloem' }
+      ],
+      storageItems: [
+        { name: 'Droge meringue-tuiles', target: 'dry', short: 'Meringue' },
+        { name: 'Bavaroistaart (afgewerkt)', target: 'fridge', short: 'Bavarois' },
+        { name: 'Entremet-kern (−18 °C)', target: 'freezer', short: 'Kern −18°' }
+      ]
     }
-    document.getElementById('ex5-panel-done').hidden = n !== 5;
-    MCC.updateHud('ex5', n - 1, 4, state.errors);
+  ];
+
+  var CLEAN_STEPS = [
+    { id: 1, label: 'Grove productresten verwijderen en voorspoelen' },
+    { id: 2, label: 'Reinigen met warm water en reinigingsmiddel' },
+    { id: 3, label: 'Naspoelen met schoon drinkwater' },
+    { id: 4, label: 'Desinfecteren en voorgeschreven inwerktijd aanhouden' },
+    { id: 5, label: 'Drogen (lucht/papier) en visuele eindcontrole' }
+  ];
+
+  var state = {
+    varIdx: 0,
+    step: 1, // 1=verpakking, 2=klantverzoek, 3=opslag, 4=schoonmaak, 5=done
+    baseIdx: 0,
+    fillIdx: 0,
+    topIdx: 0,
+    cross: '',
+    storeAdv: '',
+    errors: 0,
+    storeIdx: 0,
+    cabinets: { fridge: [], freezer: [], dry: [] },
+    cleanNext: 1,
+    cleanOrder: []
+  };
+
+  function curVar() { return VARIANTS[state.varIdx]; }
+
+  function expectedAllergens() {
+    var set = {};
+    var parts = [COMP_OPTIONS.base[state.baseIdx], COMP_OPTIONS.fill[state.fillIdx], COMP_OPTIONS.top[state.topIdx]];
+    for (var i = 0; i < parts.length; i++) {
+      for (var j = 0; j < parts[i].alg.length; j++) set[parts[i].alg[j]] = true;
+    }
+    return Object.keys(set).sort();
   }
 
-  function syncLabelPreview() {
-    var nameVal = document.getElementById('ex5-lbl-name').value.trim() || 'Naamloos product';
-    document.getElementById('ex5-svg-lbl-title').textContent = nameVal.slice(0, 32);
-    var ord = MCC.getRadio(root, 'ex5-order');
-    var l1 = document.getElementById('ex5-svg-lbl-ing1');
-    var l2 = document.getElementById('ex5-svg-lbl-ing2');
-    if (ord === 'desc_weight') {
-      l1.textContent = 'Frambozenpuree, slagroom, tarwebloem,';
-      l2.textContent = 'suiker, roomboter, pistachenoten, kippenei.';
-    } else if (ord === 'alpha') {
-      l1.textContent = 'Ei, frambozenpuree, pistachenoten,';
-      l2.textContent = 'roomboter, slagroom, suiker, tarwebloem.';
+  function checkedAllergens() {
+    var boxes = root.querySelectorAll('input[name="ex5-alg"]:checked');
+    var out = [];
+    for (var i = 0; i < boxes.length; i++) out.push(boxes[i].value);
+    return out.sort();
+  }
+
+  function renderSvg() {
+    var v = curVar();
+    var b = COMP_OPTIONS.base[state.baseIdx];
+    var f = COMP_OPTIONS.fill[state.fillIdx];
+    var t = COMP_OPTIONS.top[state.topIdx];
+
+    // Live gebakje in doosvenster
+    var pHtml = '';
+    pHtml += '<path d="M 102 104 L 112 138 L 220 138 L 230 104 Z" fill="' + b.color + '" stroke="#78350F" stroke-width="1.8"/>';
+    pHtml += '<rect x="112" y="92" width="108" height="22" rx="6" fill="' + f.color + '" stroke="#475569" stroke-width="1.2"/>';
+    if (t.id === 'framboos') {
+      pHtml += '<g fill="#BE123C" stroke="#881337" stroke-width="1"><circle cx="140" cy="86" r="10"/><circle cx="166" cy="82" r="11"/><circle cx="192" cy="86" r="10"/></g>';
     } else {
-      l1.textContent = 'Kies rechts de ingrediëntenvolgorde...';
-      l2.textContent = '';
+      pHtml += '<g fill="#92400E" stroke="#451A03" stroke-width="1"><ellipse cx="140" cy="86" rx="10" ry="7"/><ellipse cx="166" cy="83" rx="11" ry="8"/><ellipse cx="192" cy="86" rx="10" ry="7"/></g>';
     }
-    var checked = [];
-    var boxes = root.querySelectorAll('input[name="ex5-all"]:checked');
-    for (var i = 0; i < boxes.length; i++) checked.push(boxes[i].value.toUpperCase());
-    document.getElementById('ex5-svg-lbl-all').textContent = checked.length ? checked.join(', ') : 'Nog geen allergenen geselecteerd';
+    document.getElementById('ex5-svg-box-pastry').innerHTML = pHtml;
 
-    var cr = MCC.getRadio(root, 'ex5-cross');
-    if (cr === 'honest_cross') {
-      document.getElementById('ex5-svg-lbl-cross').textContent = 'Kan sporen bevatten van pinda, soja & noten';
-      document.getElementById('ex5-svg-lbl-store').textContent = 'Bewaren: gekoeld bij 2 – 4 °C';
-      document.getElementById('ex5-svg-lbl-store-box').setAttribute('fill', '#ECFDF3');
-    } else if (cr === 'false_free') {
-      document.getElementById('ex5-svg-lbl-cross').textContent = 'CLAIM: 100% pinda- en sojavrij (!)';
-      document.getElementById('ex5-svg-lbl-store').textContent = 'Bewaren: 2 – 4 °C';
-      document.getElementById('ex5-svg-lbl-store-box').setAttribute('fill', '#FEF3F2');
-    } else if (cr === 'room_temp') {
-      document.getElementById('ex5-svg-lbl-cross').textContent = 'Geen kruiscontactmelding';
-      document.getElementById('ex5-svg-lbl-store').textContent = 'Ongekoeld (20 °C) (!)';
-      document.getElementById('ex5-svg-lbl-store-box').setAttribute('fill', '#FEF3F2');
+    // Live etiket op doos
+    document.getElementById('ex5-svg-lbl-title').textContent = b.label + ' • ' + f.label;
+    document.getElementById('ex5-svg-lbl-ing').textContent = b.ing + ', ' + f.ing + ', ' + t.ing;
+
+    var chAlg = checkedAllergens();
+    var algEl = document.getElementById('ex5-svg-lbl-alg');
+    algEl.textContent = chAlg.length ? chAlg.join(', ').toUpperCase() : 'Nog geen allergenen aangevinkt';
+    algEl.setAttribute('fill', chAlg.length ? '#36404D' : '#991B1B');
+
+    var crossEl = document.getElementById('ex5-svg-lbl-cross');
+    crossEl.textContent = state.cross === 'traces'
+      ? 'Kruiscontact: Kan sporen bevatten (gedeelde werkbank)'
+      : (state.cross === 'free' ? '⚠ CLAIM: Gegarandeerd 100% allergievrij!' : 'Kruiscontact: kies vermelding');
+    crossEl.setAttribute('fill', state.cross === 'free' ? '#991B1B' : '#36404D');
+
+    var stEl = document.getElementById('ex5-svg-lbl-store');
+    stEl.textContent = state.storeAdv === '2-4'
+      ? 'Bewaaradvies: Gekoeld bewaren bij 2–4 °C'
+      : (state.storeAdv === '15-18' ? '⚠ Bewaaradvies: Kamertemperatuur 20 °C' : 'Bewaaradvies: kies temperatuur');
+
+    // Klantbaliekaart rechtsboven
+    document.getElementById('ex5-svg-cust-head').textContent = v.head;
+    for (var i = 0; i < 4; i++) {
+      document.getElementById('ex5-svg-cust-l' + (i + 1)).textContent = v.svgLines[i] || '';
+    }
+    var cBg = document.getElementById('ex5-svg-cust-st-bg');
+    var cTxt = document.getElementById('ex5-svg-cust-st');
+    if (state.step > 2) {
+      cBg.setAttribute('fill', '#ECFDF3');
+      cTxt.setAttribute('fill', '#14532D');
+      cTxt.textContent = '✓ Veilig & eerlijk geadviseerd';
+    } else {
+      cBg.setAttribute('fill', '#FEF3C7');
+      cTxt.setAttribute('fill', '#78350F');
+      cTxt.textContent = state.step === 2 ? 'Beantwoord klantverzoek rechts →' : 'Volgt in Stap 2';
+    }
+
+    // Opslagkasten vullen
+    function drawCab(elId, xOff, list) {
+      document.getElementById(elId).innerHTML = list.map(function (name, idx) {
+        var y = 62 + idx * 24;
+        return '<rect x="' + (xOff + 4) + '" y="' + y + '" width="60" height="19" rx="4" fill="#FFFFFF" stroke="#15803D"/>' +
+          '<text x="' + (xOff + 34) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#14532D">' + MCC.escapeHtml(name) + '</text>';
+      }).join('');
+    }
+    drawCab('ex5-svg-cab-fridge', 8, state.cabinets.fridge);
+    drawCab('ex5-svg-cab-freezer', 82, state.cabinets.freezer);
+    drawCab('ex5-svg-cab-dry', 156, state.cabinets.dry);
+
+    // 5 schoonmaakstappen stippen
+    var dots = '';
+    for (var d = 1; d <= 5; d++) {
+      var done = d < state.cleanNext;
+      var cx = 26 + (d - 1) * 44;
+      dots += '<circle cx="' + cx + '" cy="40" r="12" fill="' + (done ? '#15803D' : '#F1F5F9') + '" stroke="' + (done ? '#14532D' : '#94A3B8') + '" stroke-width="1.6"/>';
+      dots += '<text x="' + cx + '" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (done ? '#FFFFFF' : '#526071') + '">' + (done ? '✓' : d) + '</text>';
+    }
+    document.getElementById('ex5-svg-clean-dots').innerHTML = dots;
+  }
+
+  function renderIngButtons() {
+    var grid = document.getElementById('ex5-ing-grid');
+    var b = COMP_OPTIONS.base[state.baseIdx];
+    var f = COMP_OPTIONS.fill[state.fillIdx];
+    var t = COMP_OPTIONS.top[state.topIdx];
+    grid.innerHTML =
+      '<button type="button" class="layer-btn is-picked" data-ex5-cycle="base"><span>Bodem: ' + MCC.escapeHtml(b.label) + '</span><small>Klik om te wisselen</small></button>' +
+      '<button type="button" class="layer-btn is-picked" data-ex5-cycle="fill"><span>Vulling: ' + MCC.escapeHtml(f.label) + '</span><small>Klik om te wisselen</small></button>' +
+      '<button type="button" class="layer-btn is-picked" data-ex5-cycle="top"><span>Top: ' + MCC.escapeHtml(t.label) + '</span><small>Klik om te wisselen</small></button>';
+    var btns = grid.querySelectorAll('[data-ex5-cycle]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var k = this.getAttribute('data-ex5-cycle');
+        if (k === 'base') state.baseIdx = (state.baseIdx + 1) % 2;
+        if (k === 'fill') state.fillIdx = (state.fillIdx + 1) % 2;
+        if (k === 'top') state.topIdx = (state.topIdx + 1) % 2;
+        MCC.playSound('step');
+        renderIngButtons();
+        renderSvg();
+      });
     }
   }
 
-  document.getElementById('ex5-lbl-name').addEventListener('input', syncLabelPreview);
-  root.addEventListener('change', function (ev) {
-    if (ev.target && (ev.target.name === 'ex5-order' || ev.target.name === 'ex5-all' || ev.target.name === 'ex5-cross')) syncLabelPreview();
-  });
-  document.getElementById('ex5-pres-tagline').addEventListener('input', function () {
-    document.getElementById('ex5-svg-card-story').textContent = (this.value.trim() || 'Ambachtelijke patisserie').slice(0, 38);
-  });
+  var algChecks = root.querySelectorAll('input[name="ex5-alg"]');
+  for (var ac = 0; ac < algChecks.length; ac++) {
+    algChecks[ac].addEventListener('change', function () { renderSvg(); });
+  }
 
-  document.getElementById('ex5-check-step1').addEventListener('click', function () {
-    syncLabelPreview();
-    var nameVal = document.getElementById('ex5-lbl-name').value.trim();
-    var ord = MCC.getRadio(root, 'ex5-order');
-    var cr = MCC.getRadio(root, 'ex5-cross');
-    var selected = [];
-    var boxes = root.querySelectorAll('input[name="ex5-all"]:checked');
-    for (var j = 0; j < boxes.length; j++) selected.push(boxes[j].value);
+  var crossBtns = root.querySelectorAll('[data-ex5-cross]');
+  for (var cb = 0; cb < crossBtns.length; cb++) {
+    crossBtns[cb].addEventListener('click', function () {
+      state.cross = this.getAttribute('data-ex5-cross');
+      for (var k = 0; k < crossBtns.length; k++) crossBtns[k].classList.toggle('is-active-choice', crossBtns[k] === this);
+      MCC.playSound('step');
+      renderSvg();
+    });
+  }
 
-    if (nameVal.length < 3 || !ord || !cr) {
-      MCC.showFeedback('ex5-feedback', { type: 'warn', title: 'Vul alle onderdelen van het etiket in', consequence: 'Een onvolledig etiket kan niet worden vrijgegeven.', recovery: 'Controleer naam, volgorde, allergenen en kruiscontactmelding.' });
+  var stBtns = root.querySelectorAll('[data-ex5-store]');
+  for (var sb = 0; sb < stBtns.length; sb++) {
+    stBtns[sb].addEventListener('click', function () {
+      state.storeAdv = this.getAttribute('data-ex5-store');
+      for (var k = 0; k < stBtns.length; k++) stBtns[k].classList.toggle('is-active-choice', stBtns[k] === this);
+      MCC.playSound('step');
+      renderSvg();
+    });
+  }
+
+  document.getElementById('ex5-confirm-pack').addEventListener('click', function () {
+    var exp = expectedAllergens();
+    var got = checkedAllergens();
+    var stampBg = document.getElementById('ex5-svg-stamp-bg');
+    var stampTxt = document.getElementById('ex5-svg-stamp-txt');
+
+    if (!state.cross || !state.storeAdv) {
+      MCC.showFeedback('ex5-feedback', {
+        type: 'warn', title: 'Maak eerst het hele etiket compleet',
+        consequence: 'Zonder kruiscontact-vermelding en bewaaradvies is het consumentenetiket onvolledig.',
+        recovery: 'Kies zowel een kruiscontact-vermelding als een bewaaradvies onder de allergenen.'
+      });
       return;
     }
-    if (ord !== 'desc_weight') {
-      state.errors++; MCC.updateHud('ex5', 0, 4, state.errors);
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Verkeerde ingrediëntenvolgorde', consequence: 'De klant ziet niet welke grondstoffen het grootste aandeel vormen.', recovery: 'Zet ingrediënten op afnemend gewicht (frambozenpuree 320 g eerst).' });
+
+    if (state.cross !== 'traces') {
+      state.errors++;
+      MCC.updateHud('ex5', 0, 4, state.errors);
+      stampBg.setAttribute('fill', '#FEF3F2');
+      stampTxt.setAttribute('fill', '#991B1B');
+      stampTxt.textContent = '⛔ FOUT: GEEN ALLERGIEVRIJ-CLAIM!';
+      MCC.showFeedback('ex5-feedback', {
+        type: 'err', title: 'Onveilige ‘100% allergievrij’-claim op het etiket',
+        consequence: 'Op basis van receptingrediënten alleen mag je in een gedeelde patisseriekeuken nooit allergievrij garanderen.',
+        recovery: 'Kies de eerlijke sporen-/kruiscontactvermelding en controleer het etiket opnieuw.'
+      });
       return;
     }
-    var needed = ['melk', 'tarwe', 'noten', 'ei'];
-    var missing = needed.filter(function (x) { return selected.indexOf(x) === -1; });
-    var extra = selected.filter(function (x) { return needed.indexOf(x) === -1; });
-    if (missing.length > 0 || extra.length > 0) {
-      state.errors++; MCC.updateHud('ex5', 0, 4, state.errors);
-      var msg = missing.length > 0 ? 'Ontbrekend receptallergeen: ' + missing.join(', ') + '.' : 'Onjuist aangevinkt allergeen: ' + extra.join(', ') + '.';
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Allergenenselectie klopt niet', consequence: msg, recovery: 'Vink exact aan: Melk, Gluten (tarwe), Noten (pistache) en Ei.' });
+
+    if (state.storeAdv !== '2-4') {
+      state.errors++;
+      MCC.updateHud('ex5', 0, 4, state.errors);
+      stampBg.setAttribute('fill', '#FEF3F2');
+      stampTxt.setAttribute('fill', '#991B1B');
+      stampTxt.textContent = '⛔ FOUT: GEKOELD BEWAREN (2–4 °C)!';
+      MCC.showFeedback('ex5-feedback', {
+        type: 'err', title: 'Bewaaradvies onjuist voor gevuld patisseriegebak',
+        consequence: 'Bij kamertemperatuur (20 °C) bederft room-/ganachegebak snel en verliest het structuur.',
+        recovery: 'Zet het bewaaradvies op Koeling 2–4 °C (casuswaarde bedrijfskaart).'
+      });
       return;
     }
-    if (cr !== 'honest_cross') {
-      state.errors++; MCC.updateHud('ex5', 0, 4, state.errors);
-      var crCons = cr === 'false_free' ? 'In deze bakkerij worden pinda en soja verwerkt: een 100%-vrij-claim is onveilig.' : 'Roomgebak bij 20 °C bewaren wijkt af van de bedrijfskaart (2–4 °C).';
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Onveilige kruiscontactclaim of bewaartemperatuur', consequence: crCons, recovery: 'Kies 2–4 °C met eerlijke kruiscontactmelding.' });
+
+    var missing = exp.filter(function (a) { return got.indexOf(a) === -1; });
+    var extra = got.filter(function (a) { return exp.indexOf(a) === -1; });
+    if (missing.length || extra.length) {
+      state.errors++;
+      MCC.updateHud('ex5', 0, 4, state.errors);
+      stampBg.setAttribute('fill', '#FEF3F2');
+      stampTxt.setAttribute('fill', '#991B1B');
+      stampTxt.textContent = '⛔ ETIKET KLOPT NIET MET INGREDIËNTEN!';
+      MCC.showFeedback('ex5-feedback', {
+        type: 'err',
+        title: 'Allergenen op het etiket komen niet overeen met jouw eigen ingrediënten',
+        consequence: (missing.length ? 'Gemist op etiket: ' + missing.join(', ') + '. ' : '') + (extra.length ? 'Niet in jouw recept gekozen: ' + extra.join(', ') + '.' : ''),
+        recovery: 'Lees links op het etiket je eigen ingrediëntenregel en vink precies de bijbehorende allergenen aan.'
+      });
       return;
     }
-    MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Productetiket klopt', message: 'Ga door naar Stap 2: Vitrinepresentatie.' });
+
+    stampBg.setAttribute('fill', '#ECFDF3');
+    stampTxt.setAttribute('fill', '#14532D');
+    stampTxt.textContent = '✓ VERPAKKING & ETIKET AKKOORD';
+    MCC.showFeedback('ex5-feedback', {
+      type: 'ok', title: 'Verpakking en etiket kloppen met jouw ingrediënten (' + exp.join(', ') + ')',
+      message: 'Beantwoord nu het klantverzoek aan de balie.'
+    });
     setStep(2);
   });
 
-  document.getElementById('ex5-check-step2').addEventListener('click', function () {
-    var tray = MCC.getRadio(root, 'ex5-tray');
-    var tag = document.getElementById('ex5-pres-tagline').value.trim();
-    var claim = MCC.getRadio(root, 'ex5-claim');
-    if (!tray || tag.length < 4 || !claim) {
-      MCC.showFeedback('ex5-feedback', { type: 'warn', title: 'Maak de presentatie compleet', consequence: 'Vitrine-opstelling of kaartje is nog niet ingevuld.', recovery: 'Vul alle drie de onderdelen in.' });
+  document.getElementById('ex5-confirm-cust').addEventListener('click', function () {
+    var v = curVar();
+    var chosen = MCC.getRadio(root, 'ex5-cust');
+    if (!chosen) {
+      MCC.showFeedback('ex5-feedback', {
+        type: 'warn', title: 'Kies eerst jouw advies aan de klant',
+        consequence: 'Een klant met een allergie heeft direct helder en veilig advies nodig.',
+        recovery: 'Selecteer één van de drie antwoordopties.'
+      });
       return;
     }
-    if (tray !== 'slate_cut') {
-      state.errors++; MCC.updateHud('ex5', 1, 4, state.errors);
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Presentatie beschadigt het gebak', consequence: 'Gestapeld gebak in een slap zakje plet de afwerking.', recovery: 'Kies leisteen met kijkmodel en een stevig gebaksdoosje.' });
+    if (chosen !== v.correct) {
+      state.errors++;
+      MCC.updateHud('ex5', 1, 4, state.errors);
+      MCC.showFeedback('ex5-feedback', {
+        type: 'err', title: 'Onveilig allergenenadvies aan de klant!',
+        consequence: 'Een onjuiste allergievrij-garantie of negeren van kruiscontact/ontbrekende info kan een ernstige allergische reactie veroorzaken.',
+        recovery: 'Controleer je eigen etiket, geef nooit een allergievrij-garantie bij kruiscontact of ontbrekende spec, en stop/vraag na bij chef of leverancier.'
+      });
       return;
     }
-    if (claim !== 'honest_story') {
-      state.errors++; MCC.updateHud('ex5', 1, 4, state.errors);
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Gevaarlijke claim op schapkaartje', consequence: 'Gasten met allergieën worden onjuist geïnformeerd.', recovery: 'Combineer het smaakverhaal met eerlijke allergenen- en kruiscontactverwijzing.' });
-      return;
-    }
-
-    document.getElementById('ex5-svg-platter').setAttribute('fill', 'url(#ex5-slate)');
-    document.getElementById('ex5-svg-cut-model').setAttribute('opacity', '1');
-    document.getElementById('ex5-svg-card-head').textContent = document.getElementById('ex5-lbl-name').value.trim().slice(0, 26);
-    document.getElementById('ex5-svg-card-story').textContent = tag.slice(0, 36);
-    document.getElementById('ex5-svg-card-note').textContent = '✓ Kijkmodel + allergenen & kruiscontact';
-
-    MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Presentatie geplaatst (W3)', message: 'Plaats nu in Stap 3 de producten in de juiste opslagkast.' });
+    MCC.showFeedback('ex5-feedback', {
+      type: 'ok', title: 'Veilig en eerlijk klantadvies gegeven!',
+      message: 'Plaats nu de 3 producten in de juiste opslagkasten (B1-K1-W7).'
+    });
+    updateStoragePrompt();
     setStep(3);
   });
 
-  // STAP 3: Direct klikbare SVG-opslagkasten én knoppen
-  function placeInZone(zone) {
-    if (state.step !== 3 || state.storageStage >= 2) return;
-    if (state.storageStage === 0) {
-      // Afgewerkt daggebak moet in 'cool'
-      if (zone !== 'cool') {
-        state.errors++; MCC.updateHud('ex5', 2, 4, state.errors);
-        MCC.showFeedback('ex5-feedback', {
-          type: 'err', title: 'Verkeerde opslagkast voor afgewerkt daggebak',
-          consequence: zone === 'freeze' ? 'Invriezen beschadigt de verse afwerking voor directe dagverkoop.' : 'Bederfelijk room- en fruitgebak hoort niet in de droge kast (16–18 °C).',
-          recovery: 'Klik op ❄ Koelvitrine (2–4 °C) voor het afgewerkte daggebak.'
-        });
-        return;
-      }
-      state.storageStage = 1;
-      document.getElementById('ex5-svg-box-cool').setAttribute('fill', '#DCFCE7');
-      document.getElementById('ex5-svg-box-cool').setAttribute('stroke', '#15803D');
-      document.getElementById('ex5-svg-cool-txt').textContent = '✓ Daggebak (3 °C)';
-      document.getElementById('ex5-storage-cue').innerHTML = '<strong>1. Plaats producten (klik links op een kast of hieronder):</strong> Nu plaatsen: <strong>Reserve bavaroise-inzetten (volgende week)</strong>';
-      document.getElementById('ex5-svg-storage-hint').textContent = '✓ Daggebak gekoeld! Klik nu de juiste kast aan voor de reserve bavaroise-inzetten.';
-      MCC.playSound('ok');
-      MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Daggebak geplaatst in koelvitrine (2–4 °C)', message: 'Plaats nu de reserve bavaroise-inzetten.' });
-    } else if (state.storageStage === 1) {
-      // Reserve bavaroise-inzetten moeten in 'freeze'
-      if (zone !== 'freeze') {
-        state.errors++; MCC.updateHud('ex5', 2, 4, state.errors);
-        MCC.showFeedback('ex5-feedback', {
-          type: 'err', title: 'Verkeerde opslagkast voor reserve bavaroise-inzetten',
-          consequence: 'Halffabrikaten voor volgende week bederven buiten de vriezer (-18 °C).',
-          recovery: 'Klik op 🧊 Vriezer (-18 °C) om de geëtiketteerde inzetten in te vriezen.'
-        });
-        return;
-      }
-      state.storageStage = 2;
-      document.getElementById('ex5-svg-box-freeze').setAttribute('fill', '#DCFCE7');
-      document.getElementById('ex5-svg-box-freeze').setAttribute('stroke', '#15803D');
-      document.getElementById('ex5-svg-freeze-txt').textContent = '✓ Inzetten (-18 °C)';
-      document.getElementById('ex5-storage-cue').textContent = '✓ Opslag voltooid: Daggebak in Koelvitrine (2–4 °C) en inzetten in Vriezer (-18 °C). Beantwoord nu vraag 2.';
-      document.getElementById('ex5-svg-storage-hint').textContent = '✓ Beide producten staan op de juiste bewaartemperatuur volgens de bedrijfskaart!';
-      MCC.playSound('ok');
-      MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Beide producten goed opgeslagen', message: 'Geef nu het veilige allergie-advies bij vraag 2.' });
+  function updateStoragePrompt() {
+    var v = curVar();
+    if (state.storeIdx < v.storageItems.length) {
+      var it = v.storageItems[state.storeIdx];
+      document.getElementById('ex5-store-cue').innerHTML = '<strong>Opslagkasten (item ' + (state.storeIdx + 1) + ' van ' + v.storageItems.length + '):</strong> Kies de juiste opslagkast volgens de bedrijfskaart.';
+      document.getElementById('ex5-store-active-box').innerHTML = 'Te plaatsen product: <strong>' + MCC.escapeHtml(it.name) + '</strong>';
     }
   }
 
-  MCC.bindSvgButton(document.getElementById('ex5-svg-zone-cool'), function () { placeInZone('cool'); });
-  MCC.bindSvgButton(document.getElementById('ex5-svg-zone-freeze'), function () { placeInZone('freeze'); });
-  MCC.bindSvgButton(document.getElementById('ex5-svg-zone-dry'), function () { placeInZone('dry'); });
-  var pBtns = root.querySelectorAll('[data-place-zone]');
-  for (var p = 0; p < pBtns.length; p++) {
-    pBtns[p].addEventListener('click', function () { placeInZone(this.getAttribute('data-place-zone')); });
-  }
-
-  document.getElementById('ex5-check-step3').addEventListener('click', function () {
-    var adv = MCC.getRadio(root, 'ex5-adv');
-    if (state.storageStage < 2) {
-      MCC.showFeedback('ex5-feedback', { type: 'warn', title: 'Plaats eerst beide producten in de opslagkasten', consequence: 'Daggebak of reserve inzetten staan nog ongekoeld op de werkbank.', recovery: 'Klik op de juiste opslagkasten (Koelvitrine en Vriezer) bij stap 1.' });
-      return;
-    }
-    if (!adv) {
-      MCC.showFeedback('ex5-feedback', { type: 'warn', title: 'Kies jouw allergie-advies aan collega Milan', consequence: 'Collega Milan wacht op een veilig antwoord voor de gast.', recovery: 'Selecteer een kaart bij vraag 2.' });
-      return;
-    }
-    if (adv !== 'stop_and_verify') {
-      state.errors++; MCC.updateHud('ex5', 2, 4, state.errors);
-      var cons = adv === 'guarantee_free'
-        ? 'Op basis van alleen het eigen recept mag je NOOIT een allergievrij-garantie geven bij ontbrekende leveranciersinfo en gedeelde bakkerij!'
-        : 'Een topping afschrapen heft reeds opgetreden kruiscontact met noteneiwitten niet op.';
-      MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Gevaarlijk allergie-advies: schijngarantie afgegeven!', consequence: cons, recovery: 'Stop, geef geen garantie, vraag het ontbrekende specificatieblad na en meld het kruiscontactrisico eerlijk.' });
-      return;
-    }
-    MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Veilig geadviseerd (gestopt & nagevraagd)', message: 'Klik nu in Stap 4 de 5 schoonmaakstappen op volgorde aan.' });
-    setStep(4);
-  });
-
-  // STAP 4: 5-staps schoonmaakvolgorde
-  var cleanNames = {
-    1: '1. Droog vuil weg', 2: '2. Warm reinigen + vetoplosser', 3: '3. Naspoelen',
-    4: '4. Desinfecteren (contacttijd)', 5: '5. Drogen & lijst aftekenen'
-  };
-  var seqBtns = root.querySelectorAll('[data-clean-step]');
-  for (var s = 0; s < seqBtns.length; s++) {
-    seqBtns[s].addEventListener('click', function () {
-      if (state.step !== 4) return;
-      var num = parseInt(this.getAttribute('data-clean-step'), 10);
-      if (num < state.cleanNext) return;
-      if (num !== state.cleanNext) {
-        state.errors++; MCC.updateHud('ex5', 3, 4, state.errors);
-        var why = num === 4 ? 'Desinfectiemiddel werkt niet op vet- en roomresten: eerst vuil weg, reinigen en naspoelen.' : (num === 5 ? 'Drogen en aftekenen mag pas als alle voorgaande stappen klaar zijn.' : 'Deze stap komt pas later op de schoonmaakkaart.');
-        MCC.showFeedback('ex5-feedback', { type: 'err', title: 'Verkeerde volgorde in schoonmaakplan (nu stap ' + state.cleanNext + ')', consequence: why, recovery: 'Kies stap ' + state.cleanNext + ': ' + cleanNames[state.cleanNext].slice(3) + '.' });
+  var putBtns = root.querySelectorAll('[data-ex5-put]');
+  for (var pb = 0; pb < putBtns.length; pb++) {
+    putBtns[pb].addEventListener('click', function () {
+      var v = curVar();
+      if (state.step !== 3 || state.storeIdx >= v.storageItems.length) return;
+      var cab = this.getAttribute('data-ex5-put');
+      var it = v.storageItems[state.storeIdx];
+      if (cab !== it.target) {
+        state.errors++;
+        MCC.updateHud('ex5', 2, 4, state.errors);
+        MCC.showFeedback('ex5-feedback', {
+          type: 'err', title: it.name + ' hoort niet in deze opslagkast',
+          consequence: 'Onjuiste bewaartemperatuur leidt tot bederf, condens (suikerbloei) of structuurverlies.',
+          recovery: 'Check de casuswaarden (Koeling 2–4 °C, Vriezer −18 °C, Droog 15–18 °C) en kies de juiste kast.'
+        });
         return;
       }
-      this.classList.add('is-picked'); this.disabled = true;
-      MCC.playSound('step'); MCC.showFeedback('ex5-feedback', null);
-      var doneList = [];
-      for (var d = 1; d <= state.cleanNext; d++) doneList.push(cleanNames[d]);
-      document.getElementById('ex5-clean-log').innerHTML = '<strong>Uitgevoerd (' + state.cleanNext + '/5):</strong> ' + doneList.join(' → ');
-      document.getElementById('ex5-svg-clean-txt').textContent = state.cleanNext + ' / 5 stappen';
-      document.getElementById('ex5-svg-clean-bar').setAttribute('width', String(Math.round((state.cleanNext / 5) * 104)));
-      state.cleanNext++;
-      if (state.cleanNext > 5) {
-        document.getElementById('ex5-svg-zone-clean').setAttribute('fill', '#ECFDF3');
-        document.getElementById('ex5-svg-zone-clean').setAttribute('stroke', '#15803D');
-        document.getElementById('ex5-svg-clean-txt').textContent = '✓ Afgetekend';
-        MCC.showFeedback('ex5-feedback', { type: 'ok', title: 'Werkruimte in 5 stappen schoon & afgetekend', message: 'Oefening 5 volledig afgerond.' });
-        setStep(5);
-        MCC.updateHud('ex5', 4, 4, state.errors);
+      state.cabinets[cab].push(it.short);
+      state.storeIdx++;
+      MCC.playSound('ok');
+      renderSvg();
+      if (state.storeIdx >= v.storageItems.length) {
+        MCC.showFeedback('ex5-feedback', {
+          type: 'ok', title: 'Alle 3 producten juist opgeslagen!',
+          message: 'Sluit af met de 5 schoonmaakstappen (B1-K1-W8).'
+        });
+        setStep(4);
+      } else {
+        MCC.showFeedback('ex5-feedback', { type: 'ok', title: it.name + ' staat op de juiste plek', message: 'Ga door naar het volgende product.' });
+        updateStoragePrompt();
       }
     });
   }
 
-  function resetEx5() {
-    state.step = 1; state.errors = 0; state.storageStage = 0; state.cleanNext = 1;
-    document.getElementById('ex5-lbl-name').value = 'Pistache-Framboos Tartelette';
-    document.getElementById('ex5-pres-tagline').value = 'Geroosterde pistache & frisse frambozenkern';
-    MCC.clearRadios(root, ['ex5-order', 'ex5-cross', 'ex5-tray', 'ex5-claim', 'ex5-adv']);
-    var boxes = root.querySelectorAll('input[name="ex5-all"]');
+  function buildCleanSeq() {
+    var order = [2, 0, 4, 1, 3];
+    if (state.varIdx === 1) order = [3, 1, 0, 4, 2];
+    if (state.varIdx === 2) order = [1, 4, 2, 0, 3];
+    var wrap = document.getElementById('ex5-clean-seq');
+    wrap.innerHTML = order.map(function (idx) {
+      var st = CLEAN_STEPS[idx];
+      return '<button type="button" class="btn btn-secondary seq-btn" data-clean-id="' + st.id + '">' + MCC.escapeHtml(st.label) + '</button>';
+    }).join('');
+    var btns = wrap.querySelectorAll('[data-clean-id]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var id = parseInt(this.getAttribute('data-clean-id'), 10);
+        if (id < state.cleanNext) return;
+        if (id !== state.cleanNext) {
+          state.errors++;
+          MCC.updateHud('ex5', 3, 4, state.errors);
+          MCC.showFeedback('ex5-feedback', {
+            type: 'err', title: 'Verkeerde volgorde in het schoonmaakprotocol',
+            consequence: 'Desinfecteren op een vuil oppervlak of zonder naspoelen werkt onvoldoende.',
+            recovery: 'Volg de 5 stappen: verwijderen/voorspoelen → reinigen → naspoelen → desinfecteren → drogen & controleren.'
+          });
+          return;
+        }
+        this.classList.add('is-picked');
+        this.disabled = true;
+        this.textContent = '✓ Stap ' + id + ': ' + this.textContent;
+        state.cleanNext++;
+        MCC.playSound('ok');
+        renderSvg();
+        if (state.cleanNext > 5) {
+          var v = curVar();
+          document.getElementById('ex5-done-box').innerHTML =
+            '<strong>✓ Oefening 5 afgerond (' + MCC.escapeHtml(v.head) + ')</strong>' +
+            'Je hebt het etiket opgemaakt vanuit jouw eigen ingrediëntenkeuze, het klantverzoek veilig beantwoord, de opslagkasten gevuld en de werkbank in 5 stappen hygiënisch afgerond (<strong>' + state.errors + ' fout(en)</strong>).';
+          MCC.showFeedback('ex5-feedback', {
+            type: 'ok', title: 'Verpakking, klantadvies, opslag en hygiëne voltooid!',
+            message: 'Test direct een ander klantverzoek met een nieuwe allergeen- en opslagcasus.'
+          });
+          setStep(5);
+          MCC.updateHud('ex5', 4, 4, state.errors);
+        }
+      });
+    }
+  }
+
+  function setStep(n) {
+    state.step = n;
+    document.getElementById('ex5-panel-1').hidden = n !== 1;
+    document.getElementById('ex5-panel-2').hidden = n !== 2;
+    document.getElementById('ex5-panel-3').hidden = n !== 3;
+    document.getElementById('ex5-panel-4').hidden = n !== 4;
+    document.getElementById('ex5-panel-done').hidden = n !== 5;
+    for (var i = 1; i <= 4; i++) {
+      var pill = document.getElementById('ex5-pill-' + i);
+      pill.className = 'step-pill' + (i === n ? ' is-active' : (i < n ? ' is-done' : ''));
+    }
+    MCC.updateHud('ex5', n - 1, 4, state.errors);
+    renderSvg();
+  }
+
+  function loadVariant(idx) {
+    state.varIdx = ((idx % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var v = curVar();
+    state.errors = 0;
+    state.baseIdx = state.varIdx === 1 ? 1 : 0;
+    state.fillIdx = state.varIdx === 2 ? 1 : 0;
+    state.topIdx = state.varIdx === 0 ? 0 : 1;
+    state.cross = '';
+    state.storeAdv = '';
+    state.storeIdx = 0;
+    state.cabinets = { fridge: [], freezer: [], dry: [] };
+    state.cleanNext = 1;
+
+    document.getElementById('ex5-var-badge').textContent = (state.varIdx + 1) + ' / ' + VARIANTS.length;
+    var boxes = root.querySelectorAll('input[name="ex5-alg"]');
     for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
-    for (var b = 0; b < seqBtns.length; b++) { seqBtns[b].disabled = false; seqBtns[b].classList.remove('is-picked'); }
-    document.getElementById('ex5-clean-log').innerHTML = '<strong>Uitgevoerde stappen:</strong> Nog geen handeling gestart (klik stap 1 aan).';
-    document.getElementById('ex5-storage-cue').innerHTML = '<strong>1. Plaats producten (klik links op een kast of hieronder):</strong> Nu plaatsen: <strong>Afgewerkt daggebak (room/fruit)</strong>';
-    document.getElementById('ex5-svg-box-cool').setAttribute('fill', '#F0F9FF');
-    document.getElementById('ex5-svg-box-cool').setAttribute('stroke', '#0284C7');
-    document.getElementById('ex5-svg-cool-txt').textContent = 'Klik in Stap 3';
-    document.getElementById('ex5-svg-box-freeze').setAttribute('fill', '#EFF6FF');
-    document.getElementById('ex5-svg-box-freeze').setAttribute('stroke', '#1D4ED8');
-    document.getElementById('ex5-svg-freeze-txt').textContent = 'Klik in Stap 3';
-    document.getElementById('ex5-svg-storage-hint').textContent = 'In Stap 3 klik je rechtstreeks op de juiste opslagkast (of gebruik de knoppen rechts).';
-    document.getElementById('ex5-svg-platter').setAttribute('fill', '#CBD5E1');
-    document.getElementById('ex5-svg-cut-model').setAttribute('opacity', '0.25');
-    document.getElementById('ex5-svg-card-head').textContent = 'Digitaal Vitrinekaartje';
-    document.getElementById('ex5-svg-card-story').textContent = 'Pas in Stap 2 presentatie & tekst aan';
-    document.getElementById('ex5-svg-card-note').textContent = 'Opstelling: wacht op Stap 2';
-    document.getElementById('ex5-svg-zone-clean').setAttribute('fill', '#F8FAFC');
-    document.getElementById('ex5-svg-zone-clean').setAttribute('stroke', '#94A3B8');
-    document.getElementById('ex5-svg-clean-txt').textContent = '0 / 5 stappen';
-    document.getElementById('ex5-svg-clean-bar').setAttribute('width', '0');
-    document.getElementById('ex5-svg-lbl-cross').textContent = 'Kruiscontactmelding: nog kiezen';
-    document.getElementById('ex5-svg-lbl-store').textContent = 'Bewaaradvies: nog kiezen';
-    document.getElementById('ex5-svg-lbl-store-box').setAttribute('fill', '#F1F5F9');
-    syncLabelPreview();
+    for (var k = 0; k < crossBtns.length; k++) crossBtns[k].classList.remove('is-active-choice');
+    for (var s = 0; s < stBtns.length; s++) stBtns[s].classList.remove('is-active-choice');
+
+    document.getElementById('ex5-svg-stamp-bg').setAttribute('fill', '#F1F5F9');
+    document.getElementById('ex5-svg-stamp-txt').setAttribute('fill', '#526071');
+    document.getElementById('ex5-svg-stamp-txt').textContent = 'Maak verpakking & etiket compleet';
+
+    document.getElementById('ex5-cust-cue').innerHTML = v.cue;
+    document.getElementById('ex5-cust-cards').innerHTML = v.options.map(function (o) {
+      return '<label class="choice-card"><input type="radio" name="ex5-cust" value="' + o.val + '"><span class="choice-card-title">' + MCC.escapeHtml(o.label) + '</span></label>';
+    }).join('');
+
+    renderIngButtons();
+    buildCleanSeq();
     MCC.showFeedback('ex5-feedback', null);
     setStep(1);
   }
 
-  document.getElementById('ex5-reset-btn').addEventListener('click', resetEx5);
-  resetEx5();
+  document.getElementById('ex5-reset-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex5-switch-var-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex5-done-switch').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex5-done-retry').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx);
+  });
+
+  loadVariant(0);
 })();
 </script>
 </body>

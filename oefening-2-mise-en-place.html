@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <style>
 /* MBO College Centrum Huisstijl & Toegankelijke Basisopmaak (werkt volledig zonder CDN) */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+/* Lokale systeem-lettertypestapel: nul externe netwerkverzoeken */
 
 :root {
   --mcc-text: #36404D;
@@ -57,7 +57,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--mcc-text);
   background-color: var(--mcc-bg);
   line-height: 1.48;
@@ -1216,6 +1216,185 @@ body.embed-mode .site-header {
     padding: 12px;
   }
 }
+
+/* H87 Interactieve werkbank-componenten (tijdlijn, voorraad, doorsnede, verpakking, afhaalbon) */
+.mini-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .mini-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-kpi {
+  background-color: #F8FAFC;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mini-kpi strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--mcc-text);
+}
+
+.mini-kpi.is-ok {
+  background-color: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok-text);
+}
+
+.mini-kpi.is-ok strong { color: var(--tech-ok-text); }
+
+.mini-kpi.is-err {
+  background-color: var(--tech-err-bg);
+  border-color: var(--tech-err-border);
+  color: var(--tech-err-text);
+}
+
+.mini-kpi.is-err strong { color: var(--tech-err-text); }
+
+.tl-ctrl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tl-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.tl-ctrl-row.is-rush {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.tl-ctrl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.84rem;
+  flex: 1 1 170px;
+}
+
+.tl-ctrl-meta strong {
+  font-size: 0.87rem;
+  color: var(--mcc-text);
+}
+
+.tl-ctrl-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.layer-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .layer-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 9px;
+  border: 2px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--mcc-text);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.layer-btn small {
+  font-weight: 500;
+  color: var(--mcc-text-muted);
+  font-size: 0.75rem;
+}
+
+.layer-btn:hover {
+  border-color: var(--mcc-text);
+  background: #F8FAFC;
+}
+
+.layer-btn.is-picked {
+  border-color: var(--tech-info-border);
+  background: var(--tech-info-bg);
+  color: var(--tech-info-text);
+  box-shadow: inset 0 0 0 1px var(--tech-info-border);
+}
+
+.layer-btn.is-picked small {
+  color: var(--tech-info-text);
+}
+
+.lot-inspect-card {
+  border: 1px solid var(--mcc-border-strong);
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.lot-inspect-card strong {
+  color: var(--mcc-text);
+}
+
+.work-sheet {
+  background: #FFFDF7;
+  border: 1px solid #D6C282;
+  border-left: 4px solid #B45309;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 9px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.svg-stage svg {
+  max-height: 405px;
+}
+
 </style>
 </head>
 <body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
@@ -1239,193 +1418,246 @@ body.embed-mode .site-header {
 <section id="exercise-2" class="exercise-view" aria-labelledby="ex2-heading">
   <div class="hud-bar" role="region" aria-label="Voortgang en bediening Oefening 2">
     <div class="hud-metrics">
-      <span class="kd-tag">B1-K1-W2 (KD p. 6–8)</span>
+      <span class="kd-tag">B1-K1-W2 (KD p. 8)</span>
       <div class="progress-group">
         <div class="progress-label-row">
           <span>Voortgang</span>
-          <span id="ex2-progress-text">0 / 4 afgerond (0%)</span>
+          <span id="ex2-progress-text">0 / 3 afgerond (0%)</span>
         </div>
         <div id="ex2-progress-bar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Voortgang oefening 2">
           <div id="ex2-progress-fill" class="progress-fill" style="width: 0%;"></div>
         </div>
       </div>
+      <div class="stat-badge" aria-live="polite">Partijset: <span id="ex2-var-badge">1 / 2</span></div>
       <div class="stat-badge" aria-live="polite">Fouten: <span id="ex2-error-count">0</span></div>
     </div>
     <div class="button-row">
+      <button type="button" id="ex2-switch-var-btn" class="btn btn-secondary">↻ Andere partij</button>
       <button type="button" id="ex2-reset-btn" class="btn btn-secondary">↺ Opnieuw</button>
     </div>
   </div>
 
   <details class="case-drawer" id="ex2-case-drawer">
     <summary class="case-drawer-summary">
-      <span>📋 Recept- &amp; Bedrijfskaart — Mise-en-place Framboos-Pistache Entremet (12 → 30 stuks)</span>
+      <span>📋 Product- &amp; Bedrijfskaart — Leverbon, FIFO-voorraad &amp; Basisreceptuur (12 stuks)</span>
       <span class="case-drawer-toggle-pill">Volledige kaart</span>
     </summary>
     <div class="case-drawer-body">
-      <span class="case-disclaimer">Fictieve casuswaarden — gelden uitsluitend binnen deze praktijkcasus</span>
+      <span class="case-disclaimer">Fictieve casuswaarden bij Patisserie De Koperen Garde — geen universele wettelijke of ROCvA-normen</span>
       <div class="case-grid">
         <div class="case-item">
-          <strong>Omrekenopdracht &amp; Weegkom</strong>
-          Basisrecept = <strong>12 stuks</strong>; dagorder = <strong>30 stuks (× 2,5)</strong>. Lege RVS-kom weegt <strong>150,0 g</strong> (altijd eerst tarreren!).
+          <strong>Ingangscontrole &amp; FIFO</strong>
+          Vergelijk elke partij op de stelling naast de <strong>leverbon</strong> en het <strong>etiket</strong> (vet%, Bloom-getal, cacao%, THT). Over-datum of afwijkende specificaties gaan direct in <strong>Quarantaine</strong>; binnen geldige partijen pak je eerst de oudste THT (FIFO).
         </div>
         <div class="case-item">
-          <strong>1. Biscuitbloem &amp; 2. Roomboter</strong>
-          • <strong>Patisseriebloem (~9,5% eiwit):</strong> 140 g / 12 stuks (±1%).<br>
-          • <strong>Ongezouten roomboter (82% vet, FIFO):</strong> 120 g / 12 stuks (±1%).
+          <strong>Basisreceptuur (12 stuks)</strong>
+          Roomboter 82%: <strong>160 g</strong> • Couverture 70%: <strong>120 g</strong> • Slagroom 35%: <strong>240 g</strong> • Bladgelatine 200 Bloom: <strong>8 g</strong>.
         </div>
         <div class="case-item">
-          <strong>3. Gelatine &amp; 4. Slagroom</strong>
-          • <strong>Bladgelatine (200 Bloom):</strong> 16,0 g / 12 stuks (<strong>±0,2 g</strong>).<br>
-          • <strong>Slagroom (35% melkvet):</strong> 360 g / 12 stuks (±1%).
+          <strong>Getarreerd afwegen</strong>
+          Zet de RVS-mengkom op de precisiewegschaal, druk eerst op <strong>TARRA (0,0 g)</strong> en weeg daarna exact het omgerekende gewicht uit de goedgekeurde partij af.
         </div>
-        <div class="case-item">
-          <strong>Interne Werkbankregel</strong>
-          Werk volgens FIFO (kortste geldige THT eerst) en zet pistachenoten afgedekt met eigen schep apart klaar.
-        </div>
-      </div>
-      <div class="glossary-strip" aria-label="Vaktermen bij deze oefening">
-        <span class="glossary-chip"><strong>Tarreren:</strong> weegschaal met lege kom op 0,0 g zetten.</span>
-        <span class="glossary-chip"><strong>Bloom-getal:</strong> maat voor de geleerkracht van gelatine.</span>
-        <span class="glossary-chip"><strong>FIFO:</strong> First In, First Out — oudste geldige voorraad eerst.</span>
       </div>
     </div>
   </details>
 
   <div class="card">
-    <h1 id="ex2-heading" class="card-title">Oefening 2: Mise-en-place, Omrekenen &amp; Pure Grondstoffen</h1>
-    <p class="section-subtitle">Reken elk onderdeel om van 12 naar 30 stuks (× 2,5), kies de juiste pure grondstof, druk op <strong>TARRA</strong> (op de weegschaal of rechts) en weeg nauwkeurig af.</p>
+    <h1 id="ex2-heading" class="card-title">Oefening 2: Leverbon, Voorraadcontrole &amp; Getarreerd Afwegen</h1>
+    <p id="ex2-subtitle" class="section-subtitle">Controleer leverbon, lot-etiketten en getekende voorraad naast elkaar, verplaats partijen naar werkbank of quarantaine, reken het recept om en weeg getarreerd af.</p>
 
-    <div class="step-tabs" aria-label="Te wegen grondstoffen">
-      <span id="ex2-pill-0" class="step-pill is-active">1. Biscuitbloem</span>
-      <span id="ex2-pill-1" class="step-pill">2. Roomboter (FIFO)</span>
-      <span id="ex2-pill-2" class="step-pill">3. Bladgelatine</span>
-      <span id="ex2-pill-3" class="step-pill">4. Slagroom + Werkbank</span>
+    <div class="step-tabs">
+      <span id="ex2-pill-1" class="step-pill is-active">1. Leverbon &amp; voorraadstelling</span>
+      <span id="ex2-pill-2" class="step-pill">2. Receptuur omrekenen</span>
+      <span id="ex2-pill-3" class="step-pill">3. Getarreerd afwegen</span>
     </div>
 
     <div class="workbench-grid">
+      <!-- SVG Werkbank: Modus A = Leverbon + Etiket + Getekende Voorraadstelling | Modus B = RVS Weegbank + Live Voorraadzak -->
       <div class="svg-stage">
-        <svg id="ex2-svg" viewBox="0 0 600 374" role="img" aria-labelledby="ex2-svg-title">
-          <title id="ex2-svg-title">RVS patisserieweegbank met digitale precisiewegschaal, klikbare TARRA-knop, vallende grondstoffen in de 3D-mengkom en vier mise-en-place bakjes</title>
+        <div id="ex2-svg-stock-wrap">
+        <svg id="ex2-svg-stock" viewBox="0 0 600 400" role="img" aria-labelledby="ex2-svg-stock-title">
+          <title id="ex2-svg-stock-title">Leverbon, vergroot partij-etiket en getekende voorraadstelling met werkbank-tray en quarantainekrat</title>
+          <rect x="0" y="0" width="600" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+          <!-- Links boven: Leverbon op klembord -->
+          <g transform="translate(12, 12)">
+            <rect x="0" y="8" width="198" height="176" rx="8" fill="#FEFCE8" stroke="#A16207" stroke-width="1.8"/>
+            <rect x="64" y="0" width="70" height="16" rx="4" fill="#64748B" stroke="#334155"/>
+            <text x="99" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#713F12">LEVERBON (BESTELLING)</text>
+            <line x1="12" y1="36" x2="186" y2="36" stroke="#D6C282"/>
+            <g id="ex2-svg-bon-lines"></g>
+          </g>
+
+          <!-- Links onder: Vergroot Etiket van geselecteerde partij -->
+          <g transform="translate(12, 200)">
+            <rect x="0" y="0" width="198" height="188" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="2"/>
+            <rect x="0" y="0" width="198" height="26" rx="7" fill="#0369A1"/>
+            <text x="10" y="17" font-size="10" font-weight="800" fill="#FFFFFF">ETIKET-INSPECTIE</text>
+            <text id="ex2-svg-lbl-code" x="12" y="48" font-family="monospace" font-size="12" font-weight="800" fill="#36404D">Kies een partij →</text>
+            <text id="ex2-svg-lbl-name" x="12" y="68" font-size="11" font-weight="700" fill="#36404D">—</text>
+            <text id="ex2-svg-lbl-spec" x="12" y="88" font-size="10" fill="#526071">Spec: —</text>
+            <text id="ex2-svg-lbl-tht" x="12" y="106" font-size="10" font-weight="700" fill="#36404D">THT: —</text>
+            <text id="ex2-svg-lbl-qty" x="12" y="124" font-size="10" fill="#526071">Op schap: —</text>
+            <rect id="ex2-svg-lbl-status-bg" x="12" y="142" width="174" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text id="ex2-svg-lbl-status" x="99" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#526071">Nog niet beoordeeld</text>
+          </g>
+
+          <!-- Rechts: Echt getekende RVS Voorraadstelling (2 schappen) -->
+          <g transform="translate(222, 12)">
+            <rect x="0" y="0" width="366" height="252" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+            <rect x="0" y="0" width="366" height="26" rx="9" fill="#334155"/>
+            <text x="12" y="17" font-size="10" font-weight="800" fill="#FFFFFF">VOORRAADSTELLING — KLIK EEN PARTIJ OP HET SCHAP</text>
+            <!-- Schap 1 plank -->
+            <rect x="10" y="128" width="346" height="8" rx="3" fill="#94A3B8"/>
+            <!-- Schap 2 plank -->
+            <rect x="10" y="238" width="346" height="8" rx="3" fill="#94A3B8"/>
+            <g id="ex2-svg-shelf-items"></g>
+          </g>
+
+          <!-- Rechtsonder: Werkbank-tray (goedgekeurd) + Quarantaine-krat (afgekeurd) -->
+          <g transform="translate(222, 274)">
+            <rect x="0" y="0" width="178" height="114" rx="8" fill="#ECFDF3" stroke="#15803D" stroke-width="1.8"/>
+            <text x="10" y="19" font-size="10" font-weight="800" fill="#14532D">✓ WERKBANK (MISE-EN-PLACE)</text>
+            <g id="ex2-svg-bench-items"></g>
+
+            <rect x="188" y="0" width="178" height="114" rx="8" fill="#FEF3F2" stroke="#B45309" stroke-width="1.8"/>
+            <text x="198" y="19" font-size="10" font-weight="800" fill="#7F1D1D">⛔ QUARANTAINE-KRAT</text>
+            <g id="ex2-svg-quar-items"></g>
+          </g>
+        </svg>
+        </div>
+
+        <!-- SVG Modus B: Getarreerde RVS Precisiewegschaal (zichtbaar in Stap 3) -->
+        <div id="ex2-svg-scale-wrap" hidden>
+        <svg id="ex2-svg-scale" viewBox="0 0 600 400" role="img" aria-labelledby="ex2-svg-scale-title">
+          <title id="ex2-svg-scale-title">RVS precisiewegschaal met mengkom, tarra-knop en live voorraadzak couverture</title>
           <defs>
-            <linearGradient id="ex2-rvs-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E2E8F0"/>
-            </linearGradient>
-            <linearGradient id="ex2-bowl-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#94A3B8"/><stop offset="28%" stop-color="#F1F5F9"/>
-              <stop offset="65%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#64748B"/>
-            </linearGradient>
-            <linearGradient id="ex2-scale-body" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/>
+            <linearGradient id="ex2-rvs" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#94A3B8"/><stop offset="45%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#64748B"/>
             </linearGradient>
           </defs>
+          <rect x="0" y="0" width="600" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <rect x="18" y="330" width="564" height="20" rx="5" fill="#CBD5E1"/>
 
-          <rect x="0" y="0" width="600" height="374" rx="12" fill="url(#ex2-rvs-bg)" stroke="#CBD5E1"/>
-
-          <!-- RVS Werkblad met 4 mise-en-place posities -->
-          <rect x="16" y="242" width="568" height="118" rx="10" fill="#E2E8F0" stroke="#94A3B8"/>
-          <text x="30" y="264" font-size="11" font-weight="800" fill="#36404D">RVS MISE-EN-PLACE BLAD (ORDER: 30 STUKS)</text>
-
-          <g id="ex2-svg-trays">
-            <rect id="ex2-tray-0" x="30" y="276" width="126" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4,3"/>
-            <text x="93" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36404D">1. Biscuitbloem</text>
-            <text id="ex2-tray-txt-0" x="93" y="325" text-anchor="middle" font-size="11" fill="#526071">Nog leeg</text>
-
-            <rect id="ex2-tray-1" x="168" y="276" width="126" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4,3"/>
-            <text x="231" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36404D">2. Roomboter</text>
-            <text id="ex2-tray-txt-1" x="231" y="325" text-anchor="middle" font-size="11" fill="#526071">Nog leeg</text>
-
-            <rect id="ex2-tray-2" x="306" y="276" width="126" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4,3"/>
-            <text x="369" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36404D">3. Gelatine</text>
-            <text id="ex2-tray-txt-2" x="369" y="325" text-anchor="middle" font-size="11" fill="#526071">Nog leeg</text>
-
-            <rect id="ex2-tray-3" x="444" y="276" width="126" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4,3"/>
-            <text x="507" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36404D">4. Slagroom</text>
-            <text id="ex2-tray-txt-3" x="507" y="325" text-anchor="middle" font-size="11" fill="#526071">Nog leeg</text>
+          <!-- Voorraadzak rechts (daalt live bij doseren!) -->
+          <g transform="translate(402, 76)">
+            <rect x="0" y="0" width="166" height="248" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="0" y="0" width="166" height="30" rx="9" fill="#4A2511"/>
+            <text id="ex2-svg-bag-title" x="83" y="19" text-anchor="middle" font-size="10" font-weight="800" fill="#FEF3C7">COUVERTURE 70%</text>
+            <rect x="26" y="48" width="114" height="140" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <rect id="ex2-svg-bag-fill" x="28" y="50" width="110" height="136" rx="6" fill="#5C321C"/>
+            <text id="ex2-svg-bag-rem" x="83" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#36404D">1000 g rest</text>
+            <text id="ex2-svg-bag-lot" x="83" y="230" text-anchor="middle" font-size="9.5" fill="#526071">Goedgekeurde partij</text>
           </g>
 
-          <!-- Precisiewegschaal -->
-          <rect x="135" y="150" width="330" height="80" rx="12" fill="url(#ex2-scale-body)" stroke="#0F172A" stroke-width="1.5"/>
-          <rect x="168" y="138" width="264" height="14" rx="5" fill="#CBD5E1" stroke="#64748B"/>
-
-          <!-- LCD Scherm -->
-          <rect id="ex2-svg-lcd" x="158" y="162" width="198" height="54" rx="7" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-          <text id="ex2-svg-tare-flag" x="168" y="178" font-size="9.5" font-weight="800" fill="#78350F">BRUTO (GEEN TARRA!)</text>
-          <text id="ex2-svg-weight" x="346" y="207" text-anchor="end" font-family="monospace" font-size="23" font-weight="800" fill="#14532D">150,0 g</text>
-
-          <!-- Klikbare TARRA-knop in apparaatblauw (#0369A1) -->
-          <g id="ex2-svg-tare-btn" class="svg-interactive" role="button" tabindex="0" aria-label="Druk op TARRA op de digitale weegschaal">
-            <rect x="370" y="165" width="78" height="48" rx="8" fill="#0369A1" stroke="#BAE6FD" stroke-width="1.5"/>
-            <text x="409" y="188" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">TARRA</text>
-            <text x="409" y="203" text-anchor="middle" fill="#E0F2FE" font-size="9" font-weight="700">→ 0,0 g</text>
+          <!-- Vallend deeltje bij doseren -->
+          <g id="ex2-svg-drop" opacity="0">
+            <circle cx="205" cy="112" r="7" fill="#4A2511"/><circle cx="222" cy="100" r="5" fill="#5C321C"/>
           </g>
 
-          <!-- Vallend grondstofdeeltje (geanimeerd bij + doseren) -->
-          <g id="ex2-svg-pour-drop" opacity="0">
-            <circle cx="288" cy="54" r="7" fill="#FDE68A" stroke="#D97706"/>
-            <circle cx="305" cy="46" r="5" fill="#FEF3C7" stroke="#D97706"/>
-            <circle cx="316" cy="58" r="6" fill="#FDE68A" stroke="#D97706"/>
+          <!-- RVS Mengkom op plateau -->
+          <g id="ex2-svg-bowl">
+            <path d="M 110 130 L 300 130 L 274 220 L 136 220 Z" fill="url(#ex2-rvs)" stroke="#475569" stroke-width="2"/>
+            <rect id="ex2-svg-bowl-fill" x="142" y="214" width="126" height="0" rx="4" fill="#4A2511"/>
+            <text x="205" y="160" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">RVS Mengkom (185 g)</text>
           </g>
 
-          <!-- 3D RVS Mengkom -->
-          <g id="ex2-svg-bowl-group">
-            <path d="M 192 66 L 408 66 L 374 138 L 226 138 Z" fill="url(#ex2-bowl-grad)" stroke="#475569" stroke-width="2"/>
-            <ellipse cx="300" cy="66" rx="108" ry="13" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
-            <ellipse cx="300" cy="67" rx="96" ry="9" fill="#CBD5E1"/>
-            <ellipse id="ex2-svg-fill" cx="300" cy="68" rx="0" ry="0" fill="#FEF3C7"/>
-          </g>
+          <!-- Precisiewegschaal behuizing -->
+          <rect x="74" y="220" width="262" height="110" rx="12" fill="#334155" stroke="#1E293B" stroke-width="2"/>
+          <rect x="94" y="242" width="144" height="62" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+          <text id="ex2-svg-lcd" x="226" y="282" text-anchor="end" font-family="monospace" font-size="25" font-weight="800" fill="#14532D">185,0 g</text>
+          <text id="ex2-svg-tare-tag" x="104" y="258" font-size="9" font-weight="800" fill="#B45309">BRUTO (niet getarreerd)</text>
 
-          <text id="ex2-svg-bowl-label" x="300" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">RVS-kom (150,0 g) op schaal — klik TARRA op de schaal!</text>
+          <!-- Klikbare TARRA knop in SVG -->
+          <g id="ex2-svg-tare-btn" class="svg-interactive" role="button" tabindex="0" aria-label="Tarra op weegschaal indrukken">
+            <rect x="252" y="244" width="66" height="58" rx="8" fill="#0369A1" stroke="#0C4A6E" stroke-width="2"/>
+            <text x="285" y="271" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">TARRA</text>
+            <text x="285" y="288" text-anchor="middle" font-size="9" fill="#E0F2FE">0,0 g</text>
+          </g>
         </svg>
+        </div>
       </div>
 
+      <!-- Rechter Bedieningspaneel -->
       <div>
         <div id="ex2-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
 
-        <div id="ex2-active-panel" class="anim-panel">
-          <div id="ex2-step-cue" class="step-case-cue"></div>
+        <!-- STAP 1: Leverbon, Etiket & Voorraadstelling -->
+        <div id="ex2-panel-1" class="anim-panel">
+          <div id="ex2-stock-cue" class="step-case-cue"></div>
 
           <div class="field-group">
-            <span class="field-label" id="ex2-task-title">1. Kies de pure grondstof uit het magazijn:</span>
-            <div id="ex2-ingredient-cards" class="choice-deck" role="radiogroup" aria-label="Keuze pure grondstof"></div>
+            <span class="field-label">1. Selecteer een partij op de stelling (of klik links op een pak):</span>
+            <div id="ex2-lot-tabs" class="layer-tabs-grid" role="group" aria-label="Partijen op voorraadstelling"></div>
           </div>
 
-          <div class="field-group">
-            <span class="field-label">2. Tarreer en weeg af op de precisiewegschaal:</span>
-            <div class="button-row" style="margin-bottom:6px;">
-              <button type="button" id="ex2-btn-tare" class="btn btn-secondary">⚖ TARRA (0,0 g)</button>
-              <button type="button" id="ex2-btn-empty" class="btn btn-subtle">Kom legen</button>
-            </div>
-            <div class="weigh-grid">
-              <button type="button" class="btn btn-secondary" data-add="100">+ 100 g</button>
-              <button type="button" class="btn btn-secondary" data-add="10">+ 10 g</button>
-              <button type="button" class="btn btn-secondary" data-add="1">+ 1 g</button>
-              <button type="button" class="btn btn-secondary" data-add="0.5">+ 0,5 g</button>
-              <button type="button" class="btn btn-subtle" data-add="-1">− 1 g</button>
-              <button type="button" class="btn btn-subtle" data-add="-10">− 10 g</button>
-            </div>
+          <div id="ex2-lot-detail" class="lot-inspect-card" aria-live="polite">
+            Klik een partij aan om etiket en leverbon naast elkaar te vergelijken.
           </div>
 
-          <div id="ex2-hygiene-wrap" class="field-group" hidden>
-            <span class="field-label">3. Opstelling gemalen pistachenoten op de werkbank:</span>
-            <div class="choice-deck-2col" role="radiogroup" aria-label="Werkbankopstelling pistachenoten">
-              <label class="choice-card">
-                <input type="radio" name="ex2-hygiene" value="open_mix">
-                <span class="choice-card-title">Open naast bloem en suiker met gedeelde schep</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="ex2-hygiene" value="covered_sep">
-                <span class="choice-card-title">Afgedekt in aparte zone met eigen schep</span>
-              </label>
-            </div>
+          <div class="button-row" style="margin-bottom:10px;">
+            <button type="button" id="ex2-act-approve" class="btn btn-secondary" disabled>✓ Goedkeuren → Werkbank</button>
+            <button type="button" id="ex2-act-quarantine" class="btn btn-secondary" disabled>⛔ Afkeuren → Quarantaine</button>
+            <button type="button" id="ex2-act-return" class="btn btn-subtle" disabled>↩ Terug op schap</button>
           </div>
 
-          <button type="button" id="ex2-confirm-weigh" class="btn btn-primary">Afweging controleren &amp; klaarzetten</button>
+          <div class="button-row">
+            <button type="button" id="ex2-confirm-stock" class="btn btn-primary">Voorraadcontrole afronden</button>
+          </div>
         </div>
 
-        <div id="ex2-done-panel" class="anim-panel" hidden>
-          <div class="case-item" style="border-color:#15803D; background:#ECFDF3;">
-            <strong>✓ Oefening 2 succesvol afgerond!</strong>
-            Alle 4 pure grondstoffen zijn juist gekozen (incl. FIFO en 200 Bloom), omgerekend naar 30 stuks, getarreerd afgewogen en hygiënisch klaargezet.
+        <!-- STAP 2: Receptuur omrekenen -->
+        <div id="ex2-panel-2" class="anim-panel" hidden>
+          <div id="ex2-scale-cue" class="step-case-cue"></div>
+          <div class="choice-deck-2col" style="gap:8px;">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex2-in-butter">Roomboter 82% (basis 160 g)</label>
+              <input type="number" id="ex2-in-butter" class="input-number" inputmode="decimal" placeholder="gram">
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex2-in-choc">Couverture 70% (basis 120 g)</label>
+              <input type="number" id="ex2-in-choc" class="input-number" inputmode="decimal" placeholder="gram">
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex2-in-cream">Slagroom 35% (basis 240 g)</label>
+              <input type="number" id="ex2-in-cream" class="input-number" inputmode="decimal" placeholder="gram">
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="ex2-in-gel">Gelatine 200 Bl. (basis 8 g)</label>
+              <input type="number" id="ex2-in-gel" class="input-number" inputmode="decimal" placeholder="gram">
+            </div>
+          </div>
+          <div class="button-row" style="margin-top:10px;">
+            <button type="button" id="ex2-confirm-calc" class="btn btn-primary">Omrekening controleren</button>
+          </div>
+        </div>
+
+        <!-- STAP 3: Getarreerd afwegen -->
+        <div id="ex2-panel-3" class="anim-panel" hidden>
+          <div id="ex2-weigh-cue" class="step-case-cue"></div>
+          <div class="button-row" style="margin-bottom:8px;">
+            <button type="button" id="ex2-btn-tare" class="btn btn-secondary">⚖ Tarra indrukken (0,0 g)</button>
+            <button type="button" id="ex2-btn-empty" class="btn btn-subtle">Kom legen</button>
+          </div>
+          <div class="weigh-grid" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary" data-ex2-add="100">+ 100 g</button>
+            <button type="button" class="btn btn-secondary" data-ex2-add="50">+ 50 g</button>
+            <button type="button" class="btn btn-secondary" data-ex2-add="10">+ 10 g</button>
+            <button type="button" class="btn btn-subtle" data-ex2-add="-10">− 10 g</button>
+            <button type="button" class="btn btn-subtle" data-ex2-add="-50">− 50 g</button>
+            <button type="button" class="btn btn-subtle" data-ex2-add="20">+ 20 g</button>
+          </div>
+          <div class="button-row">
+            <button type="button" id="ex2-confirm-weigh" class="btn btn-primary">Afgewogen partij bevestigen</button>
+          </div>
+        </div>
+
+        <!-- VOLTOOID -->
+        <div id="ex2-panel-done" class="anim-panel" hidden>
+          <div id="ex2-done-box" class="case-item" style="border-color:#15803D; background:#ECFDF3; margin-bottom:10px;"></div>
+          <div class="button-row">
+            <button type="button" id="ex2-done-switch" class="btn btn-primary">↻ Oefen andere partijset &amp; bestelling</button>
+            <button type="button" id="ex2-done-retry" class="btn btn-secondary">↺ Zelfde set opnieuw</button>
           </div>
         </div>
       </div>
@@ -1670,258 +1902,430 @@ body.embed-mode .site-header {
   var root = document.getElementById('exercise-2');
   if (!root) return;
 
-  var tasks = [
+  var VARIANTS = [
     {
-      title: '1. Biscuitbloem kiezen (12 → 30 stuks):',
-      cue: '<strong>Casuskaart:</strong> Basisrecept 12 stuks = <strong>140 g</strong> patisseriebloem (~9,5% eiwit). Order = <strong>30 stuks (× 2,5)</strong> • Tolerantie ±1%.',
-      target: 350, tol: 3.5, color: '#FEF3C7',
-      options: [
-        { val: 'bread_flour', title: 'Sterke broodbloem (13,5% eiwit)' },
-        { val: 'pastry_flour', title: 'Zwakke patisseriebloem (9,5% eiwit)', ok: true },
-        { val: 'self_raising', title: 'Zelfrijzend bakmeel (met toegevoegd rijsmiddel/zout)' }
+      id: 'set_a',
+      orderTitle: '30× Frambozen-bavaroistaartjes (factor 2,5)',
+      targetPortions: 30,
+      factor: 2.5,
+      bonLines: [
+        '1. Roomboter 82% — FIFO (vers)',
+        '2. Bladgelatine — 200 Bloom Goud',
+        '3. Couverture — 70% Puur (callets)'
       ],
-      wrongReasons: {
-        bread_flour: 'Broodbloem (13,5% eiwit) geeft sterke glutenvorming waardoor het biscuit taai wordt en krimpt.',
-        self_raising: 'Zelfrijzend bakmeel verstoort de receptuurverhouding door toegevoegd bakpoeder en zout.'
-      }
+      stockCue: '<strong>Partijset A (30 stuks):</strong> Controleer de 4 schappartijen naast de leverbon links. Zet geldige FIFO-partijen op de <strong>Werkbank</strong> en afwijkende/verlopen partijen in <strong>Quarantaine</strong> (laat niet-FIFO reserve op het schap!).',
+      calcCue: '<strong>Opschalen naar 30 stuks (basis = 12 stuks → × 2,5):</strong> Bereken de exacte grammen voor jouw goedgekeurde mise-en-place.',
+      weighCue: '<strong>Getarreerd afwegen (Couverture 70%, Lot C-05):</strong> Tarreer eerst de RVS-kom (185 g → 0,0 g) en weeg daarna exact <strong>300 g</strong> af (tolerantierand ± 2 g).',
+      weighLot: 'Lot C-05 (70% Puur)',
+      targets: { butter: 400, choc: 300, cream: 600, gel: 20 },
+      lots: [
+        { id: 'B-11', shelf: 0, col: 0, kind: 'butter', name: 'Roomboter 82%', spec: '82% melkvet', tht: 'THT gisteren', qty: 2, expected: 'quarantine', color: '#FDE68A', stroke: '#B45309', whyWrong: 'Lot B-11 is over de THT-datum en mag nooit op de werkbank; verplaats naar Quarantaine.' },
+        { id: 'B-14', shelf: 0, col: 1, kind: 'butter', name: 'Roomboter 82%', spec: '82% melkvet', tht: 'THT +5 dgn', qty: 3, expected: 'bench', color: '#FEF08A', stroke: '#CA8A04', whyWrong: 'Lot B-14 is de oudste geldige boterpartij (FIFO) en hoort op de Werkbank.' },
+        { id: 'B-19', shelf: 0, col: 2, kind: 'butter', name: 'Roomboter 82%', spec: '82% melkvet', tht: 'THT +18 dgn', qty: 4, expected: 'shelf', color: '#FEF9C3', stroke: '#A16207', whyWrong: 'Lot B-19 is jonger dan B-14: volgens FIFO blijft B-19 nog op het voorraadschap staan!' },
+        { id: 'G-04', shelf: 1, col: 0, kind: 'gel', name: 'Bladgelatine Brons', spec: '150 Bloom Brons', tht: 'THT +90 dgn', qty: 2, expected: 'quarantine', color: '#E0E7FF', stroke: '#4338CA', whyWrong: 'Leverbon eist 200 Bloom Goud; 150 Bloom geeft een te slappe bavarois → Quarantaine.' },
+        { id: 'G-08', shelf: 1, col: 1, kind: 'gel', name: 'Bladgelatine Goud', spec: '200 Bloom Goud', tht: 'THT +40 dgn', qty: 3, expected: 'bench', color: '#DBEAFE', stroke: '#0369A1', whyWrong: 'Lot G-08 voldoet aan 200 Bloom Goud op de leverbon en hoort op de Werkbank.' },
+        { id: 'C-05', shelf: 1, col: 2, kind: 'choc', name: 'Couverture 70%', spec: '70% Puur callets', tht: 'THT +120 dgn', qty: 2, expected: 'bench', color: '#78350F', stroke: '#451A03', whyWrong: 'Lot C-05 (70% Puur) voldoet aan de leverbon en heb je nodig voor het afwegen op de Werkbank.' }
+      ]
     },
     {
-      title: '1. Ongezouten roomboter kiezen (FIFO, 12 → 30 stuks):',
-      cue: '<strong>Casuskaart:</strong> Basisrecept 12 stuks = <strong>120 g</strong> roomboter (82% vet). Order = <strong>30 stuks (× 2,5)</strong> • Pas FIFO toe • Tolerantie ±1%.',
-      target: 300, tol: 3.0, color: '#FDE047',
-      options: [
-        { val: 'margarine_salt', title: 'Gezouten tafelmargarine (60% vet)' },
-        { val: 'butter_new', title: 'Roomboter 82% melkvet — Partij B (THT over 28 dagen)' },
-        { val: 'butter_fifo', title: 'Roomboter 82% melkvet — Partij A (THT over 6 dagen)', ok: true }
+      id: 'set_b',
+      orderTitle: '18× Pure chocolade-moussetaartjes (factor 1,5)',
+      targetPortions: 18,
+      factor: 1.5,
+      bonLines: [
+        '1. Roomboter 82% — FIFO (vers)',
+        '2. Couverture — 70% Puur (callets)',
+        '3. Bladgelatine — 200 Bloom Goud'
       ],
-      wrongReasons: {
-        margarine_salt: 'Tafelmargarine (60% vet + zout) mist pure botersmaak en brengt te veel water in.',
-        butter_new: 'Volgens FIFO verwerk je eerst de oudste geldige voorraad (Partij A, THT over 6 dagen).'
-      }
-    },
-    {
-      title: '1. Bladgelatine kiezen (200 Bloom, 12 → 30 stuks):',
-      cue: '<strong>Casuskaart:</strong> Basisrecept 12 stuks = <strong>16,0 g</strong> bladgelatine (200 Bloom). Order = <strong>30 stuks (× 2,5)</strong> • Tolerantie <strong>±0,2 g</strong>.',
-      target: 40, tol: 0.25, color: '#E0F2FE',
-      options: [
-        { val: 'gel_140', title: 'Bladgelatine 140 Bloom (zonder omrekening)' },
-        { val: 'gel_200', title: 'Bladgelatine 200 Bloom', ok: true }
-      ],
-      wrongReasons: {
-        gel_140: '140 Bloom heeft minder geleerkracht dan 200 Bloom: de bavaroise zakt na het lossen in.'
-      }
-    },
-    {
-      title: '1. Slagroom kiezen (12 → 30 stuks) + Werkbank:',
-      cue: '<strong>Casuskaart:</strong> Basisrecept 12 stuks = <strong>360 g</strong> slagroom (35% melkvet). Order = <strong>30 stuks (× 2,5)</strong> • Tolerantie ±1%.',
-      target: 900, tol: 9.0, color: '#FFFBEB', needHygiene: true,
-      options: [
-        { val: 'cook_cream', title: 'Kookroom (20% melkvet)' },
-        { val: 'whip_cream', title: 'Verse slagroom (35% melkvet, gekoeld)', ok: true }
-      ],
-      wrongReasons: {
-        cook_cream: 'Kookroom (20% vet) bevat te weinig melkvet om luchtig op te slaan.'
-      }
+      stockCue: '<strong>Partijset B (18 stuks — gewijzigde partijen!):</strong> Let scherp op de etiketten: een andere partij is nu afwijkend/verlopen! Plaats geldige FIFO-partijen op de <strong>Werkbank</strong>, fouten in <strong>Quarantaine</strong>, jongere reserve op het schap.',
+      calcCue: '<strong>Opschalen naar 18 stuks (basis = 12 stuks → × 1,5):</strong> Bereken de exacte grammen voor jouw nieuwe bestelling.',
+      weighCue: '<strong>Getarreerd afwegen (Couverture 70%, Lot C-12):</strong> Tarreer eerst de RVS-kom (185 g → 0,0 g) en weeg daarna exact <strong>180 g</strong> af (tolerantierand ± 2 g).',
+      weighLot: 'Lot C-12 (70% Puur)',
+      targets: { butter: 240, choc: 180, cream: 360, gel: 12 },
+      lots: [
+        { id: 'B-21', shelf: 0, col: 0, kind: 'butter', name: 'Roomboter 82%', spec: '82% melkvet', tht: 'THT +3 dgn', qty: 3, expected: 'bench', color: '#FEF08A', stroke: '#CA8A04', whyWrong: 'Lot B-21 is geldig en de oudste boterpartij (FIFO): deze hoort in Partijset B op de Werkbank!' },
+        { id: 'B-27', shelf: 0, col: 1, kind: 'butter', name: 'Roomboter 82%', spec: '82% melkvet', tht: 'THT +16 dgn', qty: 4, expected: 'shelf', color: '#FEF9C3', stroke: '#A16207', whyWrong: 'Lot B-27 is jonger dan B-21; laat deze volgens FIFO op het schap staan.' },
+        { id: 'C-09', shelf: 0, col: 2, kind: 'choc', name: 'Couverture 55%', spec: '55% Halfbitter', tht: 'THT +80 dgn', qty: 2, expected: 'quarantine', color: '#92400E', stroke: '#451A03', whyWrong: 'Leverbon vraagt 70% Puur; 55% wijkt af in cacaoboter/zoetheid → afkeuren naar Quarantaine.' },
+        { id: 'C-12', shelf: 1, col: 0, kind: 'choc', name: 'Couverture 70%', spec: '70% Puur callets', tht: 'THT +90 dgn', qty: 3, expected: 'bench', color: '#78350F', stroke: '#451A03', whyWrong: 'Lot C-12 (70% Puur) klopt met de leverbon en moet naar de Werkbank.' },
+        { id: 'G-15', shelf: 1, col: 1, kind: 'gel', name: 'Bladgelatine Goud', spec: '200 Bloom Goud', tht: 'THT gisteren', qty: 1, expected: 'quarantine', color: '#E0E7FF', stroke: '#4338CA', whyWrong: 'Lot G-15 heeft wel 200 Bloom, maar is over de THT-datum → direct naar Quarantaine!' },
+        { id: 'G-18', shelf: 1, col: 2, kind: 'gel', name: 'Bladgelatine Goud', spec: '200 Bloom Goud', tht: 'THT +60 dgn', qty: 3, expected: 'bench', color: '#DBEAFE', stroke: '#0369A1', whyWrong: 'Lot G-18 is geldig en 200 Bloom Goud: plaats op de Werkbank.' }
+      ]
     }
   ];
 
-  var BOWL_WEIGHT = 150.0;
-  var state = { idx: 0, errors: 0, tared: false, tareOffset: 0, addedGrams: 0 };
+  var state = {
+    varIdx: 0,
+    step: 1, // 1=voorraad, 2=omrekenen, 3=wegen, 4=done
+    selectedLot: '',
+    placed: {}, // lotId -> 'shelf' | 'bench' | 'quarantine'
+    errors: 0,
+    tared: false,
+    grams: 0
+  };
 
-  function displayedWeight() { return (BOWL_WEIGHT + state.addedGrams) - state.tareOffset; }
-  function fmtGrams(v) { return v.toFixed(1).replace('.', ',') + ' g'; }
+  function curVar() { return VARIANTS[state.varIdx]; }
 
-  function renderScale(doPulse, isAdd) {
-    document.getElementById('ex2-svg-weight').textContent = fmtGrams(displayedWeight());
-    var flag = document.getElementById('ex2-svg-tare-flag');
-    var bowlLbl = document.getElementById('ex2-svg-bowl-label');
-    var lcd = document.getElementById('ex2-svg-lcd');
+  function getLot(id) {
+    var lots = curVar().lots;
+    for (var i = 0; i < lots.length; i++) if (lots[i].id === id) return lots[i];
+    return null;
+  }
 
-    if (state.tared) {
-      flag.textContent = 'TARRA ACTIEF (NETTO)';
-      flag.setAttribute('fill', '#14532D');
-      lcd.setAttribute('fill', '#DCFCE7');
-      lcd.setAttribute('stroke', '#15803D');
-      bowlLbl.textContent = 'RVS-kom getarreerd • Netto in kom: ' + fmtGrams(state.addedGrams);
-    } else {
-      flag.textContent = 'BRUTO (GEEN TARRA!)';
-      flag.setAttribute('fill', '#78350F');
-      lcd.setAttribute('fill', '#FEF3C7');
-      lcd.setAttribute('stroke', '#B45309');
-      bowlLbl.textContent = 'RVS-kom (150,0 g) op schaal — klik TARRA op de schaal!';
+  function renderStockSvg() {
+    var v = curVar();
+    // Leverbon regels
+    var bonShort = v.id === 'set_a' ? '30× Frambozen-bavarois' : '18× Chocolade-mousse';
+    var bonSub = 'Opschalen: 12 → ' + v.targetPortions + ' (× ' + String(v.factor).replace('.', ',') + ')';
+    document.getElementById('ex2-svg-bon-lines').innerHTML = v.bonLines.map(function (ln, idx) {
+      return '<text x="12" y="' + (56 + idx * 26) + '" font-size="9.4" font-weight="700" fill="#422006">' + MCC.escapeHtml(ln) + '</text>';
+    }).join('') +
+      '<rect x="12" y="136" width="174" height="38" rx="5" fill="#FEF3C7" stroke="#D97706"/>' +
+      '<text x="99" y="152" text-anchor="middle" font-size="8.8" font-weight="800" fill="#78350F">' + MCC.escapeHtml(bonShort) + '</text>' +
+      '<text x="99" y="166" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400E">' + MCC.escapeHtml(bonSub) + '</text>';
+
+    // Schap-items (echt getekende verpakkingen waarvan voorraad live daalt!)
+    var shelfHtml = '';
+    var benchList = [];
+    var quarList = [];
+    for (var i = 0; i < v.lots.length; i++) {
+      var lot = v.lots[i];
+      var where = state.placed[lot.id] || 'shelf';
+      var remQty = where === 'shelf' ? lot.qty : Math.max(0, lot.qty - 1);
+      var x = 18 + lot.col * 114;
+      var y = lot.shelf === 0 ? 38 : 148;
+      var isSel = state.selectedLot === lot.id;
+
+      if (where === 'bench') benchList.push(lot);
+      if (where === 'quarantine') quarList.push(lot);
+
+      shelfHtml += '<g class="svg-interactive" data-svg-lot="' + lot.id + '" role="button" tabindex="0" aria-label="Inspecteer partij ' + lot.id + ' ' + MCC.escapeHtml(lot.name) + '">';
+      shelfHtml += '<rect x="' + x + '" y="' + y + '" width="102" height="84" rx="7" fill="' + (isSel ? '#E0F2FE' : '#F8FAFC') + '" stroke="' + (isSel ? '#0369A1' : '#CBD5E1') + '" stroke-width="' + (isSel ? '2.6' : '1.4') + '"/>';
+
+      // Getekende verpakking (pak boter / bundel / zak couverture)
+      var darkFill = lot.kind === 'choc';
+      shelfHtml += '<rect x="' + (x + 12) + '" y="' + (y + 12) + '" width="78" height="36" rx="5" fill="' + lot.color + '" stroke="' + lot.stroke + '" stroke-width="1.6" opacity="' + (where === 'shelf' ? '1' : '0.45') + '"/>';
+      shelfHtml += '<text x="' + (x + 51) + '" y="' + (y + 27) + '" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="' + (darkFill ? '#FEF3C7' : '#1E293B') + '">' + lot.id + '</text>';
+      shelfHtml += '<text x="' + (x + 51) + '" y="' + (y + 41) + '" text-anchor="middle" font-size="7.6" font-weight="700" fill="' + (darkFill ? '#FDE68A' : '#334155') + '">' + MCC.escapeHtml(lot.spec.slice(0, 14)) + '</text>';
+
+      // Voorraadteller + statusbadge op schap
+      shelfHtml += '<text x="' + (x + 8) + '" y="' + (y + 62) + '" font-size="8.2" font-weight="700" fill="#36404D">' + MCC.escapeHtml(lot.tht) + '</text>';
+      shelfHtml += '<text x="' + (x + 8) + '" y="' + (y + 76) + '" font-size="8.2" font-weight="800" fill="' + (where === 'shelf' ? '#0369A1' : '#526071') + '">Voorraad: ' + remQty + '×' + (where !== 'shelf' ? ' (−1)' : '') + '</text>';
+
+      if (where === 'bench') {
+        shelfHtml += '<circle cx="' + (x + 90) + '" cy="' + (y + 14) + '" r="8" fill="#15803D"/><text x="' + (x + 90) + '" y="' + (y + 17) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">✓</text>';
+      } else if (where === 'quarantine') {
+        shelfHtml += '<circle cx="' + (x + 90) + '" cy="' + (y + 14) + '" r="8" fill="#B45309"/><text x="' + (x + 90) + '" y="' + (y + 17) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">!</text>';
+      }
+      shelfHtml += '</g>';
     }
-    if (doPulse) MCC.pulse(lcd, 'anim-lcd-pulse');
+    document.getElementById('ex2-svg-shelf-items').innerHTML = shelfHtml;
 
-    if (isAdd && state.idx < tasks.length) {
-      var drop = document.getElementById('ex2-svg-pour-drop');
-      var circles = drop.querySelectorAll('circle');
-      for (var c = 0; c < circles.length; c++) circles[c].setAttribute('fill', tasks[state.idx].color);
-      MCC.pulse(drop, 'anim-drop');
-      MCC.pulse(document.getElementById('ex2-svg-bowl-group'), 'anim-bowl-bounce');
+    // Bind klik op schappartijen
+    var svgLots = root.querySelectorAll('[data-svg-lot]');
+    for (var s = 0; s < svgLots.length; s++) {
+      (function (el) {
+        MCC.bindSvgButton(el, function () { selectLot(el.getAttribute('data-svg-lot')); });
+      })(svgLots[s]);
     }
 
-    var fillEl = document.getElementById('ex2-svg-fill');
-    if (state.addedGrams > 0 && state.idx < tasks.length) {
-      var ratio = Math.min(1, state.addedGrams / tasks[state.idx].target);
-      fillEl.setAttribute('rx', String(48 + ratio * 44));
-      fillEl.setAttribute('ry', String(5 + ratio * 6));
-      fillEl.setAttribute('fill', tasks[state.idx].color);
-      fillEl.setAttribute('stroke', '#94A3B8');
-    } else {
-      fillEl.setAttribute('rx', '0');
-      fillEl.setAttribute('ry', '0');
+    // Werkbank-tray & Quarantaine-krat vullen
+    document.getElementById('ex2-svg-bench-items').innerHTML = benchList.length
+      ? benchList.map(function (l, idx) {
+          var yB = 34 + idx * 24;
+          return '<rect x="10" y="' + yB + '" width="158" height="20" rx="4" fill="#FFFFFF" stroke="#15803D"/>' +
+            '<text x="16" y="' + (yB + 13) + '" font-size="8.6" font-weight="700" fill="#14532D">' + l.id + ' • ' + MCC.escapeHtml(l.name) + '</text>';
+        }).join('')
+      : '<text x="12" y="54" font-size="9" fill="#526071">Nog leeg — keur FIFO-partijen goed</text>';
+
+    document.getElementById('ex2-svg-quar-items').innerHTML = quarList.length
+      ? quarList.map(function (l, idx) {
+          var yQ = 34 + idx * 24;
+          return '<rect x="198" y="' + yQ + '" width="158" height="20" rx="4" fill="#FFFFFF" stroke="#B45309"/>' +
+            '<text x="204" y="' + (yQ + 13) + '" font-size="8.6" font-weight="700" fill="#7F1D1D">' + l.id + ' • ' + MCC.escapeHtml(l.tht) + '</text>';
+        }).join('')
+      : '<text x="200" y="54" font-size="9" fill="#526071">Leeg — afwijkende partijen hier</text>';
+
+    // Etiket-inspectie linksonder bijwerken
+    var cur = getLot(state.selectedLot);
+    if (cur) {
+      var w = state.placed[cur.id] || 'shelf';
+      var rQty = w === 'shelf' ? cur.qty : Math.max(0, cur.qty - 1);
+      document.getElementById('ex2-svg-lbl-code').textContent = 'LOT ' + cur.id;
+      document.getElementById('ex2-svg-lbl-name').textContent = cur.name;
+      document.getElementById('ex2-svg-lbl-spec').textContent = 'Spec: ' + cur.spec;
+      document.getElementById('ex2-svg-lbl-tht').textContent = 'Datum: ' + cur.tht;
+      document.getElementById('ex2-svg-lbl-qty').textContent = 'Op schap: ' + rQty + '× (was ' + cur.qty + '×)';
+      var stTxt = w === 'bench' ? '✓ Geplaatst op Werkbank' : (w === 'quarantine' ? '⛔ Verplaatst naar Quarantaine' : 'Staat nog op voorraadschap');
+      document.getElementById('ex2-svg-lbl-status').textContent = stTxt;
+      document.getElementById('ex2-svg-lbl-status-bg').setAttribute('fill', w === 'bench' ? '#ECFDF3' : (w === 'quarantine' ? '#FEF3F2' : '#F1F5F9'));
     }
+  }
+
+  function renderLotTabs() {
+    var v = curVar();
+    var wrap = document.getElementById('ex2-lot-tabs');
+    wrap.innerHTML = v.lots.map(function (l) {
+      var w = state.placed[l.id] || 'shelf';
+      var tag = w === 'bench' ? '✓ Werkbank' : (w === 'quarantine' ? '⛔ Quarant.' : 'Schap ' + l.qty + '×');
+      return '<button type="button" class="layer-btn' + (state.selectedLot === l.id ? ' is-picked' : '') + '" data-ex2-pick="' + l.id + '">' +
+        '<span>' + l.id + ' · ' + MCC.escapeHtml(l.name.split(' ')[0]) + '</span>' +
+        '<small>' + MCC.escapeHtml(tag) + '</small></button>';
+    }).join('');
+    var btns = wrap.querySelectorAll('[data-ex2-pick]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { selectLot(this.getAttribute('data-ex2-pick')); });
+    }
+  }
+
+  function selectLot(id) {
+    state.selectedLot = id;
+    var cur = getLot(id);
+    if (!cur) return;
+    var w = state.placed[id] || 'shelf';
+    var rQty = w === 'shelf' ? cur.qty : Math.max(0, cur.qty - 1);
+    document.getElementById('ex2-lot-detail').innerHTML =
+      '<strong>' + cur.id + ' — ' + MCC.escapeHtml(cur.name) + '</strong><br>' +
+      'Etiket: <strong>' + MCC.escapeHtml(cur.spec) + '</strong> • <strong>' + MCC.escapeHtml(cur.tht) + '</strong> • Voorraad op schap: <strong>' + rQty + '×</strong>';
+    document.getElementById('ex2-act-approve').disabled = false;
+    document.getElementById('ex2-act-quarantine').disabled = false;
+    document.getElementById('ex2-act-return').disabled = (w === 'shelf');
+    MCC.playSound('step');
+    renderLotTabs();
+    renderStockSvg();
+  }
+
+  function placeSelected(target) {
+    if (!state.selectedLot) return;
+    state.placed[state.selectedLot] = target;
+    MCC.playSound('step');
+    selectLot(state.selectedLot);
+  }
+
+  document.getElementById('ex2-act-approve').addEventListener('click', function () { placeSelected('bench'); });
+  document.getElementById('ex2-act-quarantine').addEventListener('click', function () { placeSelected('quarantine'); });
+  document.getElementById('ex2-act-return').addEventListener('click', function () { placeSelected('shelf'); });
+
+  document.getElementById('ex2-confirm-stock').addEventListener('click', function () {
+    var v = curVar();
+    var wrong = [];
+    for (var i = 0; i < v.lots.length; i++) {
+      var l = v.lots[i];
+      var actual = state.placed[l.id] || 'shelf';
+      if (actual !== l.expected) wrong.push(l);
+    }
+    if (wrong.length) {
+      state.errors++;
+      MCC.updateHud('ex2', 0, 3, state.errors);
+      selectLot(wrong[0].id);
+      MCC.showFeedback('ex2-feedback', {
+        type: 'err',
+        title: 'Partij ' + wrong[0].id + ' staat nog niet juist (' + wrong.length + ' aandachtspunt(en))',
+        consequence: wrong[0].whyWrong,
+        recovery: 'Vergelijk het etiket van ' + wrong[0].id + ' links met de leverbon en verplaats naar Werkbank, Quarantaine of terug op het schap.'
+      });
+      return;
+    }
+    MCC.showFeedback('ex2-feedback', {
+      type: 'ok',
+      title: 'Leverbon, etiketten en voorraadstelling akkoord!',
+      message: 'Afwijkende partijen staan in quarantaine en FIFO-partijen op de werkbank. Reken nu het recept om.'
+    });
+    setStep(2);
+  });
+
+  // Stap 2: Omrekenen
+  document.getElementById('ex2-confirm-calc').addEventListener('click', function () {
+    var t = curVar().targets;
+    var vals = {
+      butter: parseFloat(document.getElementById('ex2-in-butter').value),
+      choc: parseFloat(document.getElementById('ex2-in-choc').value),
+      cream: parseFloat(document.getElementById('ex2-in-cream').value),
+      gel: parseFloat(document.getElementById('ex2-in-gel').value)
+    };
+    if (isNaN(vals.butter) || isNaN(vals.choc) || isNaN(vals.cream) || isNaN(vals.gel)) {
+      MCC.showFeedback('ex2-feedback', {
+        type: 'warn', title: 'Vul alle vier de omgerekende gewichten in',
+        consequence: 'Een ontbrekend ingrediënt verstoort de bind- en vetverhouding.',
+        recovery: 'Vermenigvuldig elk basisgewicht (12 stuks) met factor ' + String(curVar().factor).replace('.', ',') + '.'
+      });
+      return;
+    }
+    var bad = [];
+    if (Math.abs(vals.butter - t.butter) > 0.5) bad.push('Roomboter');
+    if (Math.abs(vals.choc - t.choc) > 0.5) bad.push('Couverture');
+    if (Math.abs(vals.cream - t.cream) > 0.5) bad.push('Slagroom');
+    if (Math.abs(vals.gel - t.gel) > 0.2) bad.push('Gelatine');
+    if (bad.length) {
+      state.errors++;
+      MCC.updateHud('ex2', 1, 3, state.errors);
+      MCC.showFeedback('ex2-feedback', {
+        type: 'err', title: 'Rekenfout bij: ' + bad.join(', '),
+        consequence: 'Onjuiste verhoudingen zorgen voor een te stevige of inzakkende mousse.',
+        recovery: 'Deel het gewenste aantal (' + curVar().targetPortions + ') door 12 (= ' + String(curVar().factor).replace('.', ',') + ') en vermenigvuldig elk basisgewicht.'
+      });
+      return;
+    }
+    MCC.showFeedback('ex2-feedback', {
+      type: 'ok', title: 'Receptuur foutloos omgerekend voor ' + curVar().targetPortions + ' stuks!',
+      message: 'Weeg nu op de precisiewegschaal ' + t.choc + ' g couverture getarreerd af.'
+    });
+    setStep(3);
+  });
+
+  // Stap 3: Getarreerd afwegen
+  function renderScaleSvg() {
+    var v = curVar();
+    var shown = state.tared ? state.grams : (185 + state.grams);
+    document.getElementById('ex2-svg-lcd').textContent = shown.toFixed(1).replace('.', ',') + ' g';
+    var tag = document.getElementById('ex2-svg-tare-tag');
+    tag.textContent = state.tared ? '✓ NETTO (TARRA ACTIEF)' : 'BRUTO (niet getarreerd)';
+    tag.setAttribute('fill', state.tared ? '#15803D' : '#B45309');
+
+    var pct = Math.min(1, state.grams / Math.max(1, v.targets.choc * 1.25));
+    var h = Math.round(pct * 68);
+    var bf = document.getElementById('ex2-svg-bowl-fill');
+    bf.setAttribute('y', String(214 - h));
+    bf.setAttribute('height', String(h));
+
+    // Voorraadzak zakt live mee!
+    var rem = Math.max(0, 1000 - state.grams);
+    var bagH = Math.round((rem / 1000) * 136);
+    var bagFill = document.getElementById('ex2-svg-bag-fill');
+    bagFill.setAttribute('y', String(186 - bagH));
+    bagFill.setAttribute('height', String(bagH));
+    document.getElementById('ex2-svg-bag-rem').textContent = rem + ' g rest';
+    document.getElementById('ex2-svg-bag-lot').textContent = v.weighLot;
   }
 
   function doTare() {
-    if (state.addedGrams > 0) {
-      state.tareOffset = BOWL_WEIGHT + state.addedGrams;
-      state.tared = false;
+    if (state.grams > 0) {
+      state.errors++;
+      MCC.updateHud('ex2', 2, 3, state.errors);
       MCC.showFeedback('ex2-feedback', {
-        type: 'warn',
-        title: 'Getarreerd met grondstof al in de kom',
-        consequence: 'Je ziet nu niet meer hoeveel gram er werkelijk in de kom zit.',
-        recovery: 'Leeg eerst de kom en druk pas op TARRA bij een lege kom.',
-        actions: [{
-          label: 'Kom legen en op TARRA (0,0 g) zetten',
-          onClick: function () { state.addedGrams = 0; state.tareOffset = BOWL_WEIGHT; state.tared = true; MCC.showFeedback('ex2-feedback', null); renderScale(true, false); }
-        }]
+        type: 'warn', title: 'Kom eerst legen vóór tarra',
+        consequence: 'Tarreren met product erin wist het al gewogen gewicht.',
+        recovery: 'Klik op Kom legen en druk daarna op TARRA (0,0 g).'
       });
-    } else {
-      state.tareOffset = BOWL_WEIGHT;
-      state.tared = true;
-      MCC.playSound('step');
-      MCC.showFeedback('ex2-feedback', null);
-    }
-    renderScale(true, false);
-  }
-
-  function loadTask(idx) {
-    state.idx = idx;
-    state.tared = false;
-    state.tareOffset = 0;
-    state.addedGrams = 0;
-    for (var i = 0; i < 4; i++) {
-      var pill = document.getElementById('ex2-pill-' + i);
-      pill.className = 'step-pill' + (i === idx ? ' is-active' : (i < idx ? ' is-done' : ''));
-    }
-    MCC.updateHud('ex2', idx, 4, state.errors);
-    if (idx >= tasks.length) {
-      document.getElementById('ex2-active-panel').hidden = true;
-      document.getElementById('ex2-done-panel').hidden = false;
-      renderScale(false, false);
       return;
     }
-    document.getElementById('ex2-active-panel').hidden = false;
-    document.getElementById('ex2-done-panel').hidden = true;
-    var t = tasks[idx];
-    document.getElementById('ex2-task-title').textContent = t.title;
-    document.getElementById('ex2-step-cue').innerHTML = t.cue;
-    document.getElementById('ex2-ingredient-cards').innerHTML = t.options.map(function (o) {
-      return '<label class="choice-card"><input type="radio" name="ex2-ing" value="' + o.val + '"><span class="choice-card-title">' + MCC.escapeHtml(o.title) + '</span></label>';
-    }).join('');
-    document.getElementById('ex2-hygiene-wrap').hidden = !t.needHygiene;
-    MCC.clearRadios(root, ['ex2-hygiene']);
-    renderScale(false, false);
+    state.tared = true;
+    MCC.playSound('ok');
+    MCC.pulse(document.getElementById('ex2-svg-lcd'), 'anim-lcd-pulse');
+    renderScaleSvg();
   }
 
   document.getElementById('ex2-btn-tare').addEventListener('click', doTare);
   MCC.bindSvgButton(document.getElementById('ex2-svg-tare-btn'), doTare);
+
   document.getElementById('ex2-btn-empty').addEventListener('click', function () {
-    state.addedGrams = 0; state.tared = false; state.tareOffset = 0; MCC.playSound('step'); renderScale(true, false);
+    state.grams = 0;
+    MCC.playSound('step');
+    renderScaleSvg();
   });
 
-  var addBtns = root.querySelectorAll('[data-add]');
-  for (var i = 0; i < addBtns.length; i++) {
-    addBtns[i].addEventListener('click', function () {
-      var delta = parseFloat(this.getAttribute('data-add'));
-      state.addedGrams = Math.max(0, Math.round((state.addedGrams + delta) * 10) / 10);
+  var addBtns = root.querySelectorAll('[data-ex2-add]');
+  for (var a = 0; a < addBtns.length; a++) {
+    addBtns[a].addEventListener('click', function () {
+      var d = parseInt(this.getAttribute('data-ex2-add'), 10);
+      state.grams = Math.max(0, Math.min(700, state.grams + d));
       MCC.playSound('step');
-      renderScale(true, delta > 0);
+      if (d > 0) {
+        MCC.pulse(document.getElementById('ex2-svg-drop'), 'anim-drop');
+        MCC.pulse(document.getElementById('ex2-svg-bowl'), 'anim-bowl-bounce');
+      }
+      renderScaleSvg();
     });
   }
 
   document.getElementById('ex2-confirm-weigh').addEventListener('click', function () {
-    var t = tasks[state.idx];
-    var chosen = MCC.getRadio(root, 'ex2-ing');
-    if (!chosen) {
-      MCC.showFeedback('ex2-feedback', { type: 'warn', title: 'Kies eerst een pure grondstof', consequence: 'Selecteer eerst de grondstof uit het magazijn.', recovery: 'Klik bij stap 1 op een grondstofkaart.' });
-      return;
-    }
-    var optObj = null;
-    for (var k = 0; k < t.options.length; k++) if (t.options[k].val === chosen) optObj = t.options[k];
-    if (!optObj || !optObj.ok) {
-      state.errors++;
-      MCC.updateHud('ex2', state.idx, 4, state.errors);
-      MCC.showFeedback('ex2-feedback', { type: 'err', title: 'Ongeschikte grondstof- of voorraadkeuze', consequence: t.wrongReasons[chosen], recovery: 'Kies de functioneel juiste pure grondstof (let op eiwit, FIFO en Bloom).' });
-      return;
-    }
+    var v = curVar();
     if (!state.tared) {
       state.errors++;
-      MCC.updateHud('ex2', state.idx, 4, state.errors);
+      MCC.updateHud('ex2', 2, 3, state.errors);
       MCC.showFeedback('ex2-feedback', {
-        type: 'err',
-        title: 'Weegfout: RVS-kom (150,0 g) is niet getarreerd!',
-        consequence: 'Het display toont ' + fmtGrams(displayedWeight()) + ', maar in de kom zit pas ' + fmtGrams(state.addedGrams) + '.',
-        recovery: 'Leeg de kom, druk eerst op TARRA (op de weegschaal of rechts) tot 0,0 g en weeg daarna ' + fmtGrams(t.target) + ' af.',
-        actions: [{
-          label: 'Kom legen en direct op TARRA (0,0 g) zetten',
-          onClick: function () { state.addedGrams = 0; state.tareOffset = BOWL_WEIGHT; state.tared = true; MCC.showFeedback('ex2-feedback', null); renderScale(true, false); }
-        }]
+        type: 'err', title: 'Weegschaal niet getarreerd (185 g kom meegewogen)',
+        consequence: 'Je weegt 185 g te weinig couverture af — de mousse blijft te slap.',
+        recovery: 'Klik Kom legen, druk eerst op TARRA (0,0 g) en weeg daarna ' + v.targets.choc + ' g af.'
       });
       return;
     }
-    if (Math.abs(state.addedGrams - t.target) > t.tol) {
+    if (Math.abs(state.grams - v.targets.choc) > 2) {
       state.errors++;
-      MCC.updateHud('ex2', state.idx, 4, state.errors);
-      var base12 = t.target / 2.5;
-      var cons = Math.abs(state.addedGrams - base12) <= t.tol
-        ? 'Je woog het gewicht voor 12 stuks (' + fmtGrams(base12) + ') af i.p.v. om te rekenen naar 30 stuks (× 2,5).'
-        : 'Je gewicht (' + fmtGrams(state.addedGrams) + ') valt buiten de tolerantie rond ' + fmtGrams(t.target) + '.';
+      MCC.updateHud('ex2', 2, 3, state.errors);
       MCC.showFeedback('ex2-feedback', {
-        type: 'err', title: 'Afgewogen gewicht klopt niet voor 30 stuks', consequence: cons,
-        recovery: 'Reken ' + fmtGrams(base12) + ' × 2,5 = ' + fmtGrams(t.target) + ' uit en pas het gewicht aan.',
-        actions: [{
-          label: 'Kom terugzetten naar 0,0 g (getarreerd)',
-          onClick: function () { state.addedGrams = 0; state.tareOffset = BOWL_WEIGHT; state.tared = true; MCC.showFeedback('ex2-feedback', null); renderScale(true, false); }
-        }]
+        type: 'err', title: 'Afgewogen gewicht wijkt af (' + state.grams + ' g i.p.v. ' + v.targets.choc + ' g)',
+        consequence: 'Afwijkende couverture-dosering verandert stevigheid en smaakbalans.',
+        recovery: 'Doseer bij met de + / − knoppen tot exact ' + v.targets.choc + ' g (± 2 g).'
       });
       return;
     }
-    if (t.needHygiene && MCC.getRadio(root, 'ex2-hygiene') !== 'covered_sep') {
-      state.errors++;
-      MCC.updateHud('ex2', state.idx, 4, state.errors);
-      MCC.showFeedback('ex2-feedback', { type: 'err', title: 'Onveilige werkbankopstelling (pistache/kruiscontact)', consequence: 'Open noten naast bloem en suiker geven verstuiving en kruiscontact.', recovery: 'Zet pistachenoten afgedekt met eigen schep in een aparte zone.' });
-      return;
-    }
-
-    var tray = document.getElementById('ex2-tray-' + state.idx);
-    var trayTxt = document.getElementById('ex2-tray-txt-' + state.idx);
-    tray.setAttribute('fill', '#ECFDF3'); tray.setAttribute('stroke', '#15803D'); tray.removeAttribute('stroke-dasharray');
-    trayTxt.setAttribute('fill', '#14532D'); trayTxt.setAttribute('font-weight', '800'); trayTxt.textContent = '✓ ' + fmtGrams(state.addedGrams);
-
+    document.getElementById('ex2-done-box').innerHTML =
+      '<strong>✓ Oefening 2 afgerond — ' + MCC.escapeHtml(v.orderTitle) + '</strong>' +
+      'Je hebt leverbon, etiketten en voorraadstelling gecontroleerd, de voorraad bijgewerkt, het recept omgerekend en exact <strong>' + state.grams + ' g</strong> getarreerd afgewogen (<strong>' + state.errors + ' fout(en)</strong>).';
     MCC.showFeedback('ex2-feedback', {
-      type: 'ok',
-      title: 'Onderdeel ' + (state.idx + 1) + ' klaar (' + fmtGrams(state.addedGrams) + ')',
-      message: state.idx < 3 ? 'Door naar onderdeel ' + (state.idx + 2) + '.' : 'Volledige mise-en-place staat klaar!'
+      type: 'ok', title: 'Mise-en-place en voorraadbeheer volledig geslaagd!',
+      message: 'Oefen nu met de andere partijset (andere afwijkende partijen en portiefactor).'
     });
-    loadTask(state.idx + 1);
+    setStep(4);
+    MCC.updateHud('ex2', 3, 3, state.errors);
   });
 
-  function resetEx2() {
-    state.errors = 0;
-    for (var i = 0; i < 4; i++) {
-      var tray = document.getElementById('ex2-tray-' + i);
-      var trayTxt = document.getElementById('ex2-tray-txt-' + i);
-      tray.setAttribute('fill', '#FFFFFF'); tray.setAttribute('stroke', '#94A3B8'); tray.setAttribute('stroke-dasharray', '4,3');
-      trayTxt.setAttribute('fill', '#526071'); trayTxt.textContent = 'Nog leeg';
+  function setStep(n) {
+    state.step = n;
+    document.getElementById('ex2-panel-1').hidden = n !== 1;
+    document.getElementById('ex2-panel-2').hidden = n !== 2;
+    document.getElementById('ex2-panel-3').hidden = n !== 3;
+    document.getElementById('ex2-panel-done').hidden = n !== 4;
+    document.getElementById('ex2-svg-stock-wrap').hidden = (n === 3);
+    document.getElementById('ex2-svg-scale-wrap').hidden = (n !== 3);
+    for (var i = 1; i <= 3; i++) {
+      var pill = document.getElementById('ex2-pill-' + i);
+      pill.className = 'step-pill' + (i === n ? ' is-active' : (i < n ? ' is-done' : ''));
     }
-    MCC.showFeedback('ex2-feedback', null);
-    loadTask(0);
+    MCC.updateHud('ex2', n - 1, 3, state.errors);
+    if (n === 3) renderScaleSvg();
+    else renderStockSvg();
   }
 
-  document.getElementById('ex2-reset-btn').addEventListener('click', resetEx2);
-  resetEx2();
+  function loadVariant(idx) {
+    state.varIdx = ((idx % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var v = curVar();
+    state.errors = 0;
+    state.placed = {};
+    state.selectedLot = v.lots[0].id;
+    state.tared = false;
+    state.grams = 0;
+    document.getElementById('ex2-var-badge').textContent = (state.varIdx + 1) + ' / ' + VARIANTS.length;
+    document.getElementById('ex2-stock-cue').innerHTML = v.stockCue;
+    document.getElementById('ex2-scale-cue').innerHTML = v.calcCue;
+    document.getElementById('ex2-weigh-cue').innerHTML = v.weighCue;
+    document.getElementById('ex2-in-butter').value = '';
+    document.getElementById('ex2-in-choc').value = '';
+    document.getElementById('ex2-in-cream').value = '';
+    document.getElementById('ex2-in-gel').value = '';
+    MCC.showFeedback('ex2-feedback', null);
+    selectLot(v.lots[0].id);
+    setStep(1);
+  }
+
+  document.getElementById('ex2-reset-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex2-switch-var-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex2-done-switch').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex2-done-retry').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx);
+  });
+
+  loadVariant(0);
 })();
 </script>
 </body>

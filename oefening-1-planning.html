@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <style>
 /* MBO College Centrum Huisstijl & Toegankelijke Basisopmaak (werkt volledig zonder CDN) */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+/* Lokale systeem-lettertypestapel: nul externe netwerkverzoeken */
 
 :root {
   --mcc-text: #36404D;
@@ -57,7 +57,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--mcc-text);
   background-color: var(--mcc-bg);
   line-height: 1.48;
@@ -1216,6 +1216,185 @@ body.embed-mode .site-header {
     padding: 12px;
   }
 }
+
+/* H87 Interactieve werkbank-componenten (tijdlijn, voorraad, doorsnede, verpakking, afhaalbon) */
+.mini-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .mini-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-kpi {
+  background-color: #F8FAFC;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mini-kpi strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--mcc-text);
+}
+
+.mini-kpi.is-ok {
+  background-color: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok-text);
+}
+
+.mini-kpi.is-ok strong { color: var(--tech-ok-text); }
+
+.mini-kpi.is-err {
+  background-color: var(--tech-err-bg);
+  border-color: var(--tech-err-border);
+  color: var(--tech-err-text);
+}
+
+.mini-kpi.is-err strong { color: var(--tech-err-text); }
+
+.tl-ctrl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tl-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.tl-ctrl-row.is-rush {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.tl-ctrl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.84rem;
+  flex: 1 1 170px;
+}
+
+.tl-ctrl-meta strong {
+  font-size: 0.87rem;
+  color: var(--mcc-text);
+}
+
+.tl-ctrl-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.layer-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .layer-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px 9px;
+  border: 2px solid var(--mcc-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--mcc-text);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.layer-btn small {
+  font-weight: 500;
+  color: var(--mcc-text-muted);
+  font-size: 0.75rem;
+}
+
+.layer-btn:hover {
+  border-color: var(--mcc-text);
+  background: #F8FAFC;
+}
+
+.layer-btn.is-picked {
+  border-color: var(--tech-info-border);
+  background: var(--tech-info-bg);
+  color: var(--tech-info-text);
+  box-shadow: inset 0 0 0 1px var(--tech-info-border);
+}
+
+.layer-btn.is-picked small {
+  color: var(--tech-info-text);
+}
+
+.lot-inspect-card {
+  border: 1px solid var(--mcc-border-strong);
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+}
+
+.lot-inspect-card strong {
+  color: var(--mcc-text);
+}
+
+.work-sheet {
+  background: #FFFDF7;
+  border: 1px solid #D6C282;
+  border-left: 4px solid #B45309;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 9px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.svg-stage svg {
+  max-height: 405px;
+}
+
 </style>
 </head>
 <body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
@@ -1249,245 +1428,155 @@ body.embed-mode .site-header {
           <div id="ex1-progress-fill" class="progress-fill" style="width: 0%;"></div>
         </div>
       </div>
+      <div class="stat-badge" aria-live="polite">Dienst: <span id="ex1-var-badge">1 / 2</span></div>
       <div class="stat-badge" aria-live="polite">Fouten: <span id="ex1-error-count">0</span></div>
     </div>
     <div class="button-row">
+      <button type="button" id="ex1-switch-var-btn" class="btn btn-secondary">↻ Andere dienst</button>
       <button type="button" id="ex1-reset-btn" class="btn btn-secondary">↺ Opnieuw</button>
     </div>
   </div>
 
   <details class="case-drawer" id="ex1-case-drawer">
     <summary class="case-drawer-summary">
-      <span>📋 Product- &amp; Bedrijfskaart — Patisserie De Koperen Garde (Ochtenddienst 06:00–10:00)</span>
+      <span>📋 Productie- &amp; Bedrijfskaart — Rijskast, Dekoven &amp; Koelrek (Patisserie De Koperen Garde)</span>
       <span class="case-drawer-toggle-pill">Volledige kaart</span>
     </summary>
     <div class="case-drawer-body">
-      <span class="case-disclaimer">Fictieve casuswaarden — gelden uitsluitend binnen deze praktijkcasus</span>
+      <span class="case-disclaimer">Fictieve bedrijfswaarden binnen deze oefening — geen universele wettelijke of ROCvA-normen</span>
       <div class="case-grid">
         <div class="case-item">
-          <strong>Capaciteit &amp; Oplevereis</strong>
-          1 werkbank, 1 rijskast (28 °C / 75% RV) en 1 dekoven. Alle 4 bestellingen moeten uiterlijk <strong>10:00 uur</strong> gebakken én afgekoeld klaarstaan. Opstoken naar hogere temperatuur kost per stap +5 tot +20 min wachttijd en extra energie.
+          <strong>Capaciteit werkplaats</strong>
+          Rijskast (`28 °C / 78% RV`): <strong>1 batch</strong> tegelijk. Dekoven: <strong>1 vloer</strong> actief per tijdblok. Koelrek: <strong>1 vrije wagenplek</strong> (behalve bezette uithardingsblokken). Gistdeeg gaat direct van rijskast naar oven.
         </div>
         <div class="case-item">
-          <strong>Batch A: Croissants (getoerd rijsdeeg)</strong>
-          Opmaken 20m → Narijs <strong>75m</strong> → Bakken 20m op <strong>200 °C</strong> → Afkoelen 25m (totaal 140m).
+          <strong>Energiezuinige ovencurve</strong>
+          Plan altijd van <strong>hoog naar laag</strong> in temperatuur. Een hetere batch ná een koelere kost <strong>+4,2 kWh</strong> extra opstookenergie en vertraagt de planning.
         </div>
         <div class="case-item">
-          <strong>Batch B: Soezen (pâte à choux)</strong>
-          Spuiten 25m → Geen rijs → Bakken 30m op <strong>190 °C</strong> (dampschuif eerste 20m <em>dicht</em>, laatste 10m <em>open</em>) → Afkoelen 25m.
+          <strong>Dampschuif &amp; uitwasemen</strong>
+          Gist- en bladerdeeg eerst met dichte dampschuif (ovenrijs) en laatste fase open (krokante korst). Schuim/meringue met open schuif op lage restwarmte. Elke batch wasemt 30 min uit op het koelrek vóór uitgifte.
         </div>
-        <div class="case-item">
-          <strong>Batch C (Tartelettes) &amp; D (Meringues)</strong>
-          <strong>C:</strong> Fonceren 25m → 20m op <strong>175 °C</strong> (klep open) → Afkoelen 20m.<br>
-          <strong>D:</strong> Spuiten 20m → 45m op restwarmte <strong>100 °C</strong> (klep open) → Afkoelen 15m.
-        </div>
-      </div>
-      <div class="glossary-strip" aria-label="Vaktermen bij deze oefening">
-        <span class="glossary-chip"><strong>Getoerd rijsdeeg:</strong> gistdeeg met ingevouwen boterlagen.</span>
-        <span class="glossary-chip"><strong>Narijs (RV):</strong> laatste rijsfase bij gecontroleerde luchtvochtigheid.</span>
-        <span class="glossary-chip"><strong>Dampschuif:</strong> klep op de dekoven die stoom vasthoudt of afvoert.</span>
-        <span class="glossary-chip"><strong>Fonceren:</strong> bakringen strak bekleden met uitgerold deeg.</span>
       </div>
     </div>
   </details>
 
   <div class="card">
-    <h1 id="ex1-heading" class="card-title">Oefening 1: Productie- &amp; Ovenplanning op Rijs- en Baktijd</h1>
-    <p class="section-subtitle">Plan de ochtendbatches op rijs- en baktijd, schakel de dampschuif van de dekoven in en stuur bij na een rijsafwijking.</p>
+    <h1 id="ex1-heading" class="card-title">Oefening 1: Productie- &amp; Ovenplanning op Tijdlijn</h1>
+    <p id="ex1-subtitle" class="section-subtitle">Bedien rijskast, dekoven en koelrek samen op één tijdlijn, voorkom opstookverlies en pas de spoedorder in zonder capaciteits- of deadlineconflict.</p>
 
-    <div class="step-tabs" role="tablist" aria-label="Stappen in oefening 1">
-      <span id="ex1-pill-1" class="step-pill is-active">1. Ovenvolgorde</span>
-      <span id="ex1-pill-2" class="step-pill">2. Dekoven &amp; dampschuif</span>
-      <span id="ex1-pill-3" class="step-pill">3. Bijstellen bij afwijking</span>
+    <div class="step-tabs">
+      <span id="ex1-pill-1" class="step-pill is-active">1. Basistijdlijn &amp; dampschuif</span>
+      <span id="ex1-pill-2" class="step-pill">2. Spoedorder inpassen</span>
+      <span id="ex1-pill-3" class="step-pill">3. Bijsturen bij afwijking (W4)</span>
     </div>
 
     <div class="workbench-grid">
+      <!-- Interactieve SVG 3-station Tijdlijn (Rijskast, Dekoven + energiecurve, Koelrek) -->
       <div class="svg-stage">
-        <svg id="ex1-svg" viewBox="0 0 620 390" role="img" aria-labelledby="ex1-svg-title">
-          <title id="ex1-svg-title">Bakkerijplanbord 06:00–10:15 met rijskast, dekoven met gloeiend bakvenster, rijzende soezen, stoom en klikbare dampschuif</title>
+        <svg id="ex1-svg" viewBox="0 0 600 400" role="img" aria-labelledby="ex1-svg-title">
+          <title id="ex1-svg-title">Gezamenlijke productietijdlijn voor rijskast, dekoven met temperatuurcurve en koelrek</title>
           <defs>
-            <linearGradient id="ex1-steel" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#475569"/>
-              <stop offset="50%" stop-color="#334155"/>
-              <stop offset="100%" stop-color="#1E293B"/>
+            <linearGradient id="ex1-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#EEF2F6"/>
             </linearGradient>
-            <linearGradient id="ex1-oven-glow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7C2D12"/>
-              <stop offset="45%" stop-color="#451A03"/>
-              <stop offset="100%" stop-color="#291204"/>
-            </linearGradient>
-            <radialGradient id="ex1-choux-grad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#FDE68A"/>
-              <stop offset="65%" stop-color="#F59E0B"/>
-              <stop offset="100%" stop-color="#B45309"/>
-            </radialGradient>
           </defs>
+          <rect x="0" y="0" width="600" height="400" rx="12" fill="url(#ex1-bg)" stroke="#CBD5E1"/>
 
-          <rect x="0" y="0" width="620" height="390" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <!-- Bovenbalk werkplaatsstatus -->
+          <rect x="12" y="10" width="576" height="44" rx="8" fill="#1E293B"/>
+          <text id="ex1-svg-shift-title" x="24" y="29" fill="#F8FAFC" font-size="11" font-weight="800">OCHTENDDIENST — WERKPLAATSTIJDLijn (06:00 – 11:00)</text>
+          <text id="ex1-svg-shift-sub" x="24" y="45" fill="#CBD5E1" font-size="9.5">Klik een tijdblok of gebruik de knoppen rechts om batches te verschuiven</text>
+          <rect x="404" y="17" width="176" height="30" rx="6" fill="#0F172A" stroke="#334155"/>
+          <text id="ex1-svg-kwh" x="492" y="36" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38BDF8">11,6 kWh • 1 piek</text>
 
-          <!-- Tijdas header -->
-          <rect x="14" y="10" width="592" height="32" rx="7" fill="url(#ex1-steel)"/>
-          <text x="26" y="31" fill="#FFFFFF" font-size="12" font-weight="800">BAKPLANBORD (06:00 – 10:15)</text>
-          <text id="ex1-svg-clock" x="592" y="31" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="700">Laatste afgekoeld: —</text>
+          <!-- Tijd-as (10 blokken van 48px vanaf x=104..584) -->
+          <g id="ex1-svg-grid"></g>
 
-          <!-- Uurlijnen (start x=136 voor ruimer stationlabel links!) -->
-          <g stroke="#CBD5E1" stroke-dasharray="3,3" font-size="10.5" fill="#526071">
-            <line x1="136" y1="50" x2="136" y2="218"/>
-            <text x="136" y="233" text-anchor="middle" stroke="none">06:00</text>
-            <line x1="240" y1="50" x2="240" y2="218"/>
-            <text x="240" y="233" text-anchor="middle" stroke="none">07:00</text>
-            <line x1="344" y1="50" x2="344" y2="218"/>
-            <text x="344" y="233" text-anchor="middle" stroke="none">08:00</text>
-            <line x1="448" y1="50" x2="448" y2="218"/>
-            <text x="448" y="233" text-anchor="middle" stroke="none">09:00</text>
-            <line x1="552" y1="50" x2="552" y2="218" stroke="#991B1B" stroke-width="2" stroke-dasharray="none"/>
-            <text x="552" y="233" text-anchor="middle" stroke="none" fill="#991B1B" font-weight="800">10:00 EIS</text>
-          </g>
+          <!-- Station 1: Rijskast -->
+          <rect x="12" y="84" width="86" height="62" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="20" y="105" font-size="10.5" font-weight="800" fill="#36404D">Rijskast</text>
+          <text x="20" y="119" font-size="8.8" fill="#526071">28 °C • 78% RV</text>
+          <text x="20" y="133" font-size="8.5" font-weight="700" fill="#0369A1">Cap: 1 batch</text>
+          <rect x="104" y="84" width="480" height="62" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
 
-          <!-- Ruime Station labels (width=114 zodat 200→190→175→100° nooit tegen rand loopt) -->
-          <g font-size="11" font-weight="700" fill="#36404D">
-            <rect x="14" y="56" width="114" height="42" rx="6" fill="#E2E8F0" stroke="#CBD5E1"/>
-            <text x="21" y="81">1. Werkbank</text>
-            <rect x="14" y="106" width="114" height="46" rx="6" fill="#FEF3C7" stroke="#D97706"/>
-            <text x="21" y="126">2. Rijskast</text>
-            <text x="21" y="142" font-size="9.5" fill="#78350F">28 °C / 75% RV</text>
-            <rect x="14" y="160" width="114" height="54" rx="6" fill="#FFEDD5" stroke="#B45309"/>
-            <text x="21" y="180">3. Dekoven</text>
-            <text id="ex1-svg-oven-curve" x="21" y="198" font-size="9" font-weight="700" fill="#78350F">Curve: —</text>
-          </g>
+          <!-- Station 2: Dekoven -->
+          <rect x="12" y="156" width="86" height="72" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="20" y="178" font-size="10.5" font-weight="800" fill="#36404D">Dekoven</text>
+          <text x="20" y="192" font-size="8.8" fill="#526071">Aflopend °C</text>
+          <text id="ex1-svg-damper-badge" x="20" y="208" font-size="8.5" font-weight="700" fill="#B45309">Klep: kiezen</text>
+          <rect x="104" y="156" width="480" height="72" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
 
-          <g id="ex1-svg-bars"></g>
+          <!-- Station 3: Koelrek -->
+          <rect x="12" y="238" width="86" height="62" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="20" y="259" font-size="10.5" font-weight="800" fill="#36404D">Koelrek</text>
+          <text x="20" y="273" font-size="8.8" fill="#526071">Uitwasemen 30m</text>
+          <text x="20" y="287" font-size="8.5" font-weight="700" fill="#0369A1">Cap: 1 wagen</text>
+          <rect x="104" y="238" width="480" height="62" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
 
-          <!-- Ambachtelijke RVS Dekoven -->
-          <rect x="14" y="246" width="592" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-          <rect x="26" y="258" width="256" height="108" rx="8" fill="url(#ex1-steel)" stroke="#1E293B"/>
-          <rect x="38" y="270" width="154" height="70" rx="6" fill="url(#ex1-oven-glow)" stroke="#94A3B8" stroke-width="2"/>
-          <path d="M 48 278 Q 115 284 182 278" stroke="#FB923C" stroke-width="3" fill="none" opacity="0.78"/>
-          <rect x="46" y="326" width="138" height="6" rx="2" fill="#94A3B8"/>
+          <!-- Dynamische tijdlijnblokken -->
+          <g id="ex1-svg-blocks"></g>
 
-          <g id="ex1-svg-steam" opacity="0.75">
-            <path class="anim-steam" d="M 74 304 Q 68 292 76 284" stroke="#E2E8F0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path class="anim-steam-delay" d="M 115 302 Q 122 290 114 282" stroke="#E2E8F0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path class="anim-steam" d="M 156 304 Q 150 292 158 284" stroke="#E2E8F0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          </g>
-
-          <g id="ex1-svg-choux-group">
-            <ellipse class="anim-puff" cx="76" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/>
-            <ellipse class="anim-puff" cx="115" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/>
-            <ellipse class="anim-puff" cx="154" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/>
-          </g>
-          <rect x="66" y="348" width="98" height="7" rx="3.5" fill="#CBD5E1"/>
-
-          <rect x="202" y="270" width="70" height="30" rx="5" fill="#0F172A" stroke="#64748B"/>
-          <text id="ex1-svg-temp-readout" x="237" y="290" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#38BDF8">190 °C</text>
-
-          <g id="ex1-svg-damper-btn" class="svg-interactive" role="button" tabindex="0" aria-label="Schakel dampschuif-preview op de dekoven">
-            <rect id="ex1-svg-damper-chip" x="202" y="308" width="70" height="46" rx="6" fill="#0369A1" stroke="#BAE6FD"/>
-            <text x="237" y="324" text-anchor="middle" fill="#E0F2FE" font-size="8.5" font-weight="700">DAMPSCHUIF</text>
-            <text id="ex1-svg-damper-text" x="237" y="343" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">KLEP ?</text>
-          </g>
-
-          <g transform="translate(296, 258)">
-            <rect x="0" y="0" width="298" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-            <text x="14" y="22" font-size="11.5" font-weight="800" fill="#36404D">Live Oven- &amp; Afkoelmonitor</text>
-            <text id="ex1-svg-status-line1" x="14" y="45" font-size="11" fill="#36404D">Klik rechts de 4 batches in ovenvolgorde.</text>
-            <text id="ex1-svg-status-line2" x="14" y="66" font-size="11" fill="#526071">Croissants vragen 75 min narijs vóór bakken.</text>
-            <rect id="ex1-svg-energy-pill" x="14" y="77" width="270" height="22" rx="5" fill="#EBF1F6"/>
-            <text id="ex1-svg-energy-txt" x="149" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Energieprofiel: wacht op volledige volgorde</text>
+          <!-- Onderste strook: Live ovencurve & conflictmonitor -->
+          <rect x="12" y="310" width="576" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="24" y="328" font-size="10" font-weight="800" fill="#36404D">LIVE OVENCURVE (ENERGIE) &amp; CAPACITEITSCONTROLE</text>
+          <line x1="24" y1="376" x2="360" y2="376" stroke="#CBD5E1" stroke-width="1"/>
+          <polyline id="ex1-svg-curve" points="" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="ex1-svg-curve-dots"></g>
+          <g id="ex1-svg-status-box">
+            <rect x="374" y="320" width="204" height="60" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text id="ex1-svg-stat-1" x="384" y="338" font-size="9.5" font-weight="700" fill="#36404D">Conflicten: —</text>
+            <text id="ex1-svg-stat-2" x="384" y="354" font-size="9.5" font-weight="700" fill="#36404D">Ovencurve: —</text>
+            <text id="ex1-svg-stat-3" x="384" y="370" font-size="9.5" font-weight="700" fill="#36404D">Deadlines: —</text>
           </g>
         </svg>
       </div>
 
+      <!-- Rechter Bedieningspaneel -->
       <div>
         <div id="ex1-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
 
-        <!-- STAP 1 -->
-        <div id="ex1-panel-1" class="anim-panel">
-          <div class="step-case-cue">
-            <strong>Casuskaart:</strong> Klaar &amp; afgekoeld vóór <strong>10:00</strong> • A: 75m rijs + 200 °C • B: 190 °C • C: 175 °C • D: 100 °C.
+        <!-- Live 3-KPI afweegbalk (Tijd / Energie / Capaciteit) -->
+        <div class="mini-kpi-row" aria-live="polite">
+          <div id="ex1-kpi-cap" class="mini-kpi"><span>Capaciteit</span><strong>—</strong></div>
+          <div id="ex1-kpi-nrg" class="mini-kpi"><span>Energiecurve</span><strong>—</strong></div>
+          <div id="ex1-kpi-time" class="mini-kpi"><span>Deadlines</span><strong>—</strong></div>
+        </div>
+
+        <!-- STAP 1 & 2: Gedeelde Tijdlijnbediening -->
+        <div id="ex1-panel-tl" class="anim-panel">
+          <div id="ex1-tl-cue" class="step-case-cue"></div>
+          <div id="ex1-ctrl-list" class="tl-ctrl-list" role="group" aria-label="Batches op tijdlijn verplaatsen"></div>
+
+          <!-- Dampschuifkeuze (alleen zichtbaar in Stap 1) -->
+          <div id="ex1-damper-wrap" class="field-group" role="radiogroup" aria-label="Instelling dampschuif">
+            <span class="field-label">Dampschuif-instelling (korst &amp; drogen):</span>
+            <div id="ex1-damper-cards" class="choice-deck"></div>
           </div>
-          <h2 class="card-title" style="font-size:1rem;">Stap 1: Plaats de 4 batches in ovenvolgorde</h2>
-          <div class="button-row" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-secondary" id="ex1-pick-A" data-batch="A">+ A. Croissants (75m rijs, 200 °C)</button>
-            <button type="button" class="btn btn-secondary" id="ex1-pick-B" data-batch="B">+ B. Soezen (geen rijs, 190 °C)</button>
-            <button type="button" class="btn btn-secondary" id="ex1-pick-C" data-batch="C">+ C. Tartelettes (175 °C)</button>
-            <button type="button" class="btn btn-secondary" id="ex1-pick-D" data-batch="D">+ D. Meringues (100 °C restwarmte)</button>
+
+          <div class="button-row">
+            <button type="button" id="ex1-confirm-tl" class="btn btn-primary">Controleer tijdlijn &amp; door</button>
           </div>
-          <div class="case-item" style="margin-bottom:10px;">
-            <strong>Gekozen ovenvolgorde:</strong>
-            <div id="ex1-order-list" style="margin-top:3px; font-weight:700;">Nog geen batches geplaatst.</div>
+        </div>
+
+        <!-- STAP 3: Bijsturen bij rijsafwijking (W4) -->
+        <div id="ex1-panel-3" class="anim-panel" hidden>
+          <div id="ex1-dev-cue" class="case-item" style="margin-bottom:8px; border-color:#B45309; background:#FFFBEB;"></div>
+          <div class="field-group" role="radiogroup" aria-label="Bijstuuractie bij afwijking">
+            <span class="field-label">Welke bijsturing past bij tijd, productkwaliteit en werkoverleg (B1-K1-W4)?</span>
+            <div id="ex1-dev-cards" class="choice-deck"></div>
           </div>
           <div class="button-row">
-            <button type="button" id="ex1-clear-order" class="btn btn-subtle">Volgorde wissen</button>
-            <button type="button" id="ex1-check-step1" class="btn btn-primary">Controleer basisplanning</button>
+            <button type="button" id="ex1-confirm-dev" class="btn btn-primary">Bijsturing doorvoeren &amp; afronden</button>
           </div>
         </div>
 
-        <!-- STAP 2 (compacte, neutrale 1-regelige keuzekaarten zonder weggeef-subtekst) -->
-        <div id="ex1-panel-2" class="anim-panel" hidden>
-          <div class="step-case-cue">
-            <strong>Casuskaart:</strong> Soezen (30 min op 190 °C) en Meringues (45 min op 100 °C). Test links gerust de dampschuif-knop op de oven.
-          </div>
-          <div class="field-group" role="radiogroup" aria-label="Dampschuif bij Batch B Soezen">
-            <span class="field-label">1. Dampschuif bij Batch B — Soezen (30 min op 190 °C):</span>
-            <div class="choice-deck">
-              <label class="choice-card">
-                <input type="radio" name="ex1-choux-damper" value="open_all">
-                <span class="choice-card-title">Volledig open vanaf minuut 1 tot einde baktijd</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="ex1-choux-damper" value="closed_then_open">
-                <span class="choice-card-title">Eerste 20 min dicht, laatste 10 min open</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="ex1-choux-damper" value="closed_all">
-                <span class="choice-card-title">Volledige 30 min dicht en tussendoor deur openen</span>
-              </label>
-            </div>
-          </div>
-          <div class="field-group" role="radiogroup" aria-label="Dampschuif bij Batch D Meringues">
-            <span class="field-label">2. Dampschuif bij Batch D — Meringues (45 min op 100 °C):</span>
-            <div class="choice-deck-2col">
-              <label class="choice-card">
-                <input type="radio" name="ex1-meringue-damper" value="open">
-                <span class="choice-card-title">Dampschuif open</span>
-              </label>
-              <label class="choice-card">
-                <input type="radio" name="ex1-meringue-damper" value="closed">
-                <span class="choice-card-title">Dampschuif potdicht</span>
-              </label>
-            </div>
-          </div>
-          <button type="button" id="ex1-check-step2" class="btn btn-primary">Bevestig oveninstellingen</button>
-        </div>
-
-        <!-- STAP 3 (compacte, neutrale keuzekaarten zonder weggeef-subtekst) -->
-        <div id="ex1-panel-3" class="anim-panel" hidden>
-          <div class="case-item" style="margin-bottom:10px; border-color:#B45309; background:#FFFBEB;">
-            <strong>🔔 Melding 07:20 uur:</strong> Croissantdeeg vraagt <strong>20 min extra narijs</strong> (bakklaar om 07:55 i.p.v. 07:35). Wachten met lege oven schuift de laatste batch voorbij 10:00 uur.
-          </div>
-          <span class="field-label">Stap 3: Welke bijstelling en afstemming kies je?</span>
-          <div class="choice-deck" role="radiogroup" aria-label="Keuze bijstelling planning">
-            <label class="choice-card">
-              <input type="radio" name="ex1-adjust" value="raw_bake">
-              <span class="choice-card-title">Croissants om 07:35 onvoldoende gerezen afbakken volgens het oude schema</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="ex1-adjust" value="swap_b_a">
-              <span class="choice-card-title">Soezen naar 07:25 (190 °C), croissants om 07:55 (200 °C) en direct afstemmen met chef</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="ex1-adjust" value="wait_idle">
-              <span class="choice-card-title">Dekoven 20 min leeg laten draaien zonder overleg en later uitleveren</span>
-            </label>
-          </div>
-          <button type="button" id="ex1-check-step3" class="btn btn-primary">Planning bijstellen &amp; afronden</button>
-        </div>
-
+        <!-- VOLTOOID -->
         <div id="ex1-panel-done" class="anim-panel" hidden>
-          <div class="case-item" style="border-color:#15803D; background:#ECFDF3;">
-            <strong>✓ Oefening 1 succesvol afgerond!</strong>
-            Productie op rijs- en baktijd gepland, dampschuif correct ingesteld en na de rijsafwijking tijdig bijgesteld en afgestemd.
+          <div id="ex1-done-box" class="case-item" style="border-color:#15803D; background:#ECFDF3; margin-bottom:10px;"></div>
+          <div class="button-row">
+            <button type="button" id="ex1-done-switch" class="btn btn-primary">↻ Oefen andere dienst (nieuwe spoedorder)</button>
+            <button type="button" id="ex1-done-retry" class="btn btn-secondary">↺ Zelfde dienst opnieuw</button>
           </div>
         </div>
       </div>
@@ -1732,330 +1821,478 @@ body.embed-mode .site-header {
   var root = document.getElementById('exercise-1');
   if (!root) return;
 
-  var batches = {
-    A: { code: 'A', name: 'Croissants', prep: 20, proof: 75, bake: 20, cool: 25, temp: 200, color: '#D97706' },
-    B: { code: 'B', name: 'Soezen', prep: 25, proof: 0, bake: 30, cool: 25, temp: 190, color: '#0284C7' },
-    C: { code: 'C', name: 'Tartelettes', prep: 25, proof: 0, bake: 20, cool: 20, temp: 175, color: '#15803D' },
-    D: { code: 'D', name: 'Meringues', prep: 20, proof: 0, bake: 45, cool: 15, temp: 100, color: '#6D28D9' }
+  var TIMES = ['06:00', '06:30', '07:00', '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00'];
+
+  var VARIANTS = [
+    {
+      id: 'ochtend',
+      label: 'OCHTENDDIENST — SPOEDORDER HOTEL AMSTEL',
+      coolBlocked: [7],
+      coolBlockedLabel: 'VOL: Chocolade',
+      step1Cue: '<strong>Stap 1 (Basistijdlijn):</strong> Schuif de 3 basisbatches zo dat de oven strikt van <strong>hoog naar laag</strong> bakt zonder botsingen op rijskast, oven of koelrek.',
+      step2Cue: '<strong>⚡ Spoedorder binnen!</strong> <em>16× Brioche-feuilletée (185 °C, 60m rijs)</em> moet uiterlijk <strong>09:30</strong> gekoeld klaarstaan. Pas de hele tijdlijn aan (tijd, energie én vrije capaciteit)!',
+      damperCorrect: 'crust_then_dry',
+      damperOptions: [
+        { val: 'always_closed', label: 'Dampschuif hele dienst dicht houden om warmteverlies te vermijden' },
+        { val: 'crust_then_dry', label: 'Croissants eerst dicht en laatste fase open; meringue schuif open' },
+        { val: 'always_open', label: 'Dampschuif direct bij start van elke bakbeurt volledig openzetten' }
+      ],
+      batches: [
+        { id: 'croissant', name: 'Croissants', short: 'Croiss.', temp: 210, proofDur: 2, ovenDur: 1, coolDur: 1, deadline: 5, color: '#D97706', initStart: 1, isRush: false },
+        { id: 'dacquoise', name: 'Hazelnoot-dacquoise', short: 'Dacq.', temp: 170, proofDur: 0, ovenDur: 1, coolDur: 1, deadline: 8, color: '#0369A1', initStart: 1, isRush: false },
+        { id: 'meringue', name: 'Meringue-tuiles', short: 'Mering.', temp: 105, proofDur: 0, ovenDur: 2, coolDur: 1, deadline: 10, color: '#7C3AED', initStart: 5, isRush: false },
+        { id: 'rush_brioche', name: '⚡ Spoed: Brioche-feuilletée', short: '⚡Brioche', temp: 185, proofDur: 2, ovenDur: 1, coolDur: 1, deadline: 7, color: '#B45309', initStart: 0, isRush: true }
+      ],
+      devSituation: '<strong>Afwijking in de rijskast (07:15):</strong> Door een defecte sensor liep de rijskast op naar 32 °C. De spoedorder Brioche-feuilletée rijst 15 minuten sneller dan gepland en dreigt te overrijzen.',
+      devCorrect: 'cool_and_align',
+      devOptions: [
+        { val: 'leave_in', label: 'Brioche laten staan tot 08:00 zodat het oorspronkelijke schema klopt' },
+        { val: 'cool_and_align', label: 'Rijskast direct ventileren/verlagen, eerder inschieten en afstemmen met chef' },
+        { val: 'bake_low', label: 'Oven verlagen naar 150 °C en de brioche direct samen met meringue bakken' }
+      ],
+      devWrong: {
+        leave_in: 'Overrezen gistdeeg zakt in de oven in en krijgt een grove, zure kruim.',
+        bake_low: 'Op 150 °C krijgt brioche geen ovenrijs en stoomt het deeg terwijl meringue vochtig wordt.'
+      }
+    },
+    {
+      id: 'middag',
+      label: 'MIDDAGDIENST — SPOEDORDER THEATERKANTINE',
+      coolBlocked: [2, 7],
+      coolBlockedLabel: 'VOL: Taartopbouw',
+      step1Cue: '<strong>Stap 1 (Basistijdlijn):</strong> Plan Chaussons (205 °C), Roomboter-brioche (175 °C) en Pavlova (100 °C) aflopend zonder de bezette koelrekblokken (07:00 en 09:30) te raken.',
+      step2Cue: '<strong>⚡ Spoedorder binnen!</strong> <em>20× Kardemom-knoop (190 °C, 60m rijs)</em> moet uiterlijk <strong>08:30</strong> gekoeld klaarstaan. Geef voorrang in rijskast &amp; oven zonder opstookverlies!',
+      damperCorrect: 'pastry_dry_split',
+      damperOptions: [
+        { val: 'pastry_dry_split', label: 'Blader- en gistdeeg korstfase open; pavlova-schuim drogen met open schuif' },
+        { val: 'steam_all', label: 'Extra stoom geven tijdens het drogen van pavlova voor meer volume' },
+        { val: 'close_all', label: 'Dampschuif bij zowel bladerdeeg als pavlova geheel gesloten laten' }
+      ],
+      batches: [
+        { id: 'chausson', name: 'Bladerdeeg-chaussons', short: 'Chauss.', temp: 205, proofDur: 0, ovenDur: 1, coolDur: 1, deadline: 3, color: '#D97706', initStart: 1, isRush: false },
+        { id: 'brioche', name: 'Roomboter-brioche', short: 'Brioche', temp: 175, proofDur: 2, ovenDur: 1, coolDur: 1, deadline: 8, color: '#0369A1', initStart: 0, isRush: false },
+        { id: 'pavlova', name: 'Pavlova-schuim', short: 'Pavlova', temp: 100, proofDur: 0, ovenDur: 2, coolDur: 1, deadline: 10, color: '#7C3AED', initStart: 0, isRush: false },
+        { id: 'rush_knoop', name: '⚡ Spoed: Kardemom-knoop', short: '⚡Knoop', temp: 190, proofDur: 2, ovenDur: 1, coolDur: 1, deadline: 5, color: '#B45309', initStart: 1, isRush: true }
+      ],
+      devSituation: '<strong>Afwijking tijdens bakken (08:25):</strong> De vulling voor de pavlova-afwerking komt 20 min later binnen, terwijl het schuim straks op het koelrek direct droog verpakt moet worden.',
+      devCorrect: 'seal_dry_adjust',
+      devOptions: [
+        { val: 'fridge_wet', label: 'Pavlova-schuim direct in de vochtige koeling (+4 °C) zetten tot de vulling er is' },
+        { val: 'reheat_high', label: 'Dekoven opnieuw opstoken naar 190 °C om het schuim warm te houden' },
+        { val: 'seal_dry_adjust', label: 'Uitgewasemd schuim droog luchtdicht bewaren, planning bijstellen en collega informeren' }
+      ],
+      devWrong: {
+        fridge_wet: 'In een vochtige koeling trekt schuim direct vocht aan en wordt het taai en plakkerig.',
+        reheat_high: 'Op 190 °C verbrandt pavlova-schuim direct bruin en bitter.'
+      }
+    }
+  ];
+
+  var state = {
+    varIdx: 0,
+    step: 1, // 1=basis, 2=spoedorder, 3=afwijking, 4=done
+    starts: {},
+    errors: 0,
+    damper: ''
   };
 
-  var state = { order: [], step: 1, errors: 0, damperPreviewOpen: false };
+  function curVar() { return VARIANTS[state.varIdx]; }
 
-  function fmtTime(minsFrom6) {
-    var total = 360 + minsFrom6;
-    var h = Math.floor(total / 60);
-    var m = total % 60;
-    return (h < 10 ? '0' + h : '' + h) + ':' + (m < 10 ? '0' + m : '' + m);
+  function activeBatches() {
+    var v = curVar();
+    return v.batches.filter(function (b) { return !b.isRush || state.step >= 2; });
   }
 
-  function simulateSchedule(orderCodes) {
-    var benchFree = 0, proofFree = 0, ovenFree = 0, prevTemp = null, reheatPenalty = 0, items = [], maxReady = 0;
-    for (var i = 0; i < orderCodes.length; i++) {
-      var b = batches[orderCodes[i]];
-      var prepStart = benchFree, prepEnd = prepStart + b.prep;
-      benchFree = prepEnd;
-      var proofStart = prepEnd, proofEnd = prepEnd;
-      if (b.proof > 0) {
-        proofStart = Math.max(prepEnd, proofFree);
-        proofEnd = proofStart + b.proof;
-        proofFree = proofEnd;
-      }
-      var heatWait = 0;
-      if (prevTemp !== null && b.temp > prevTemp) {
-        heatWait = (b.temp - prevTemp >= 50) ? 20 : 5;
-        reheatPenalty += heatWait;
-      }
-      var bakeStart = Math.max(proofEnd, ovenFree + heatWait);
-      var bakeEnd = bakeStart + b.bake;
-      ovenFree = bakeEnd;
-      prevTemp = b.temp;
-      var readyAt = bakeEnd + b.cool;
-      if (readyAt > maxReady) maxReady = readyAt;
-      items.push({ batch: b, prepStart: prepStart, prepEnd: prepEnd, proofStart: proofStart, proofEnd: proofEnd, bakeStart: bakeStart, bakeEnd: bakeEnd, readyAt: readyAt });
+  function evaluateTimeline() {
+    var v = curVar();
+    var list = activeBatches();
+    var proofSlots = {};
+    var ovenSlots = {};
+    var coolSlots = {};
+    var conflicts = [];
+    var missed = [];
+
+    for (var cb = 0; cb < v.coolBlocked.length; cb++) {
+      coolSlots[v.coolBlocked[cb]] = ['BEZET'];
     }
-    return { items: items, maxReady: maxReady, reheatPenalty: reheatPenalty };
-  }
 
-  function xPos(minsFrom6) {
-    return 136 + Math.min(265, minsFrom6) * 1.73;
-  }
+    var ovenList = [];
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      var s = state.starts[b.id];
+      var oStart = s + b.proofDur;
+      var cStart = oStart + b.ovenDur;
+      var endSlot = cStart + b.coolDur;
 
-  function renderTimeline() {
-    var barsG = document.getElementById('ex1-svg-bars');
-    var listEl = document.getElementById('ex1-order-list');
-    var clockEl = document.getElementById('ex1-svg-clock');
-    var curveEl = document.getElementById('ex1-svg-oven-curve');
-    var s1 = document.getElementById('ex1-svg-status-line1');
-    var s2 = document.getElementById('ex1-svg-status-line2');
-    var ePill = document.getElementById('ex1-svg-energy-pill');
-    var eTxt = document.getElementById('ex1-svg-energy-txt');
+      for (var p = s; p < oStart; p++) {
+        proofSlots[p] = proofSlots[p] || [];
+        proofSlots[p].push(b.name);
+      }
+      for (var o = oStart; o < cStart; o++) {
+        ovenSlots[o] = ovenSlots[o] || [];
+        ovenSlots[o].push(b.name);
+      }
+      for (var c = cStart; c < endSlot; c++) {
+        coolSlots[c] = coolSlots[c] || [];
+        coolSlots[c].push(b.name);
+      }
+      if (endSlot > b.deadline) {
+        missed.push(b.name + ' (klaar ' + (TIMES[endSlot] || 'na 11:00') + ', eis ' + TIMES[b.deadline] + ')');
+      }
+      ovenList.push({ b: b, oStart: oStart });
+    }
 
-    ['A', 'B', 'C', 'D'].forEach(function (c) {
-      var btn = document.getElementById('ex1-pick-' + c);
-      if (btn) btn.disabled = state.order.indexOf(c) !== -1 || state.step > 1;
+    Object.keys(proofSlots).forEach(function (k) {
+      if (proofSlots[k].length > 1) conflicts.push('Rijskast dubbel bezet om ' + TIMES[k]);
+    });
+    Object.keys(ovenSlots).forEach(function (k) {
+      if (ovenSlots[k].length > 1) conflicts.push('Dekoven dubbel bezet om ' + TIMES[k]);
+    });
+    Object.keys(coolSlots).forEach(function (k) {
+      if (coolSlots[k].length > 1) conflicts.push('Koelrek vol/bezet om ' + TIMES[k]);
     });
 
-    if (state.order.length === 0) {
-      barsG.innerHTML = '';
-      listEl.textContent = 'Nog geen batches geplaatst.';
-      clockEl.textContent = 'Laatste afgekoeld: —';
-      curveEl.textContent = 'Curve: —';
-      s1.textContent = 'Klik rechts de 4 batches in ovenvolgorde.';
-      s2.textContent = 'Croissants vragen 75 min narijs vóór bakken.';
-      ePill.setAttribute('fill', '#EBF1F6');
-      eTxt.setAttribute('fill', '#36404D');
-      eTxt.textContent = 'Energieprofiel: wacht op volledige volgorde';
-      return;
+    ovenList.sort(function (a, b) { return a.oStart - b.oStart; });
+    var reheatPeaks = 0;
+    for (var r = 1; r < ovenList.length; r++) {
+      if (ovenList[r].b.temp > ovenList[r - 1].b.temp) reheatPeaks++;
     }
+    var kwh = (5.4 + list.length * 0.8 + reheatPeaks * 4.2);
 
-    var sim = simulateSchedule(state.order);
-    listEl.textContent = state.order.map(function (c, idx) {
-      return 'Run ' + (idx + 1) + ': ' + batches[c].name + ' (' + batches[c].temp + ' °C)';
-    }).join('  →  ');
+    return {
+      conflicts: conflicts,
+      missed: missed,
+      reheatPeaks: reheatPeaks,
+      kwh: kwh,
+      ovenList: ovenList
+    };
+  }
 
-    var svgParts = [];
-    sim.items.forEach(function (it, idx) {
-      var yOff = idx * 9.5;
-      var wx = xPos(it.prepStart), ww = Math.max(8, xPos(it.prepEnd) - wx);
-      svgParts.push('<rect x="' + wx + '" y="' + (59 + yOff) + '" width="' + ww + '" height="8.5" rx="2" fill="' + it.batch.color + '"/>');
-      if (it.batch.proof > 0) {
-        var px = xPos(it.proofStart), pw = Math.max(10, xPos(it.proofEnd) - px);
-        svgParts.push('<rect x="' + px + '" y="115" width="' + pw + '" height="26" rx="4" fill="#F59E0B"/>');
-        svgParts.push('<text x="' + (px + 6) + '" y="132" fill="#FFFFFF" font-size="10" font-weight="800">A: Narijs 75m</text>');
+  function renderTimelineSvg() {
+    var v = curVar();
+    var ev = evaluateTimeline();
+    var list = activeBatches();
+    var X0 = 104, W = 48;
+
+    document.getElementById('ex1-svg-shift-title').textContent = v.label;
+    var kwhEl = document.getElementById('ex1-svg-kwh');
+    kwhEl.textContent = ev.kwh.toFixed(1).replace('.', ',') + ' kWh • ' + (ev.reheatPeaks ? ev.reheatPeaks + ' piek' : 'zuinig');
+    kwhEl.setAttribute('fill', ev.reheatPeaks ? '#FBBF24' : '#4ADE80');
+
+    // Tijdgrid
+    var gridHtml = '';
+    for (var t = 0; t <= 10; t++) {
+      var x = X0 + t * W;
+      gridHtml += '<line x1="' + x + '" y1="74" x2="' + x + '" y2="302" stroke="#E2E8F0" stroke-width="1"/>';
+      if (t < 10) {
+        gridHtml += '<text x="' + (x + 2) + '" y="73" font-size="8.6" font-weight="700" fill="#526071">' + TIMES[t] + '</text>';
       }
-      var ox = xPos(it.bakeStart), ow = Math.max(14, xPos(it.bakeEnd) - ox);
-      var overDeadline = it.readyAt > 240;
-      svgParts.push('<rect x="' + ox + '" y="' + (163 + yOff) + '" width="' + ow + '" height="11.5" rx="3" fill="' + (overDeadline ? '#991B1B' : it.batch.color) + '"/>');
-      svgParts.push('<text x="' + (ox + 3) + '" y="' + (172 + yOff) + '" fill="#FFFFFF" font-size="8.8" font-weight="700">' + it.batch.code + ' ' + it.batch.temp + '°</text>');
-    });
-
-    barsG.innerHTML = svgParts.join('');
-    var endStr = fmtTime(sim.maxReady);
-    clockEl.textContent = 'Laatste afgekoeld: ' + endStr;
-    curveEl.textContent = state.order.map(function (c) { return batches[c].temp; }).join('→') + '°C';
-    s1.textContent = 'Laatste afgekoeld om ' + endStr + (sim.maxReady <= 240 ? ' (vóór 10:00 ✓)' : ' (TE LAAT ⛔)');
-    s2.textContent = sim.reheatPenalty > 0
-      ? 'Opstookverlies in dekoven: +' + sim.reheatPenalty + ' min wachttijd!'
-      : 'Aflopende oventemperatuur: 0 min opstookverlies.';
-    if (state.order.length === 4) {
-      var good = sim.maxReady <= 240 && sim.reheatPenalty === 0;
-      ePill.setAttribute('fill', good ? '#DCFCE7' : '#FEF3F2');
-      eTxt.setAttribute('fill', good ? '#14532D' : '#7F1D1D');
-      eTxt.textContent = good ? '✓ Aflopende curve & ruim vóór 10:00 uur' : '⛔ Planning overschrijdt tijd of energie-eis';
     }
+    document.getElementById('ex1-svg-grid').innerHTML = gridHtml;
+
+    // Blokken renderen
+    var blocksHtml = '';
+    // Bezette koelrek-blokken
+    for (var cb = 0; cb < v.coolBlocked.length; cb++) {
+      var bx = X0 + v.coolBlocked[cb] * W + 2;
+      blocksHtml += '<rect x="' + bx + '" y="244" width="' + (W - 4) + '" height="50" rx="5" fill="#E2E8F0" stroke="#64748B" stroke-dasharray="4,2"/>';
+      blocksHtml += '<text x="' + (bx + (W - 4) / 2) + '" y="266" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">BEZET</text>';
+      blocksHtml += '<text x="' + (bx + (W - 4) / 2) + '" y="279" text-anchor="middle" font-size="6.8" fill="#475569">Koelrek</text>';
+    }
+
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      var s = state.starts[b.id];
+      var oStart = s + b.proofDur;
+      var cStart = oStart + b.ovenDur;
+      var endSlot = cStart + b.coolDur;
+      var isLate = endSlot > b.deadline;
+
+      // Deadline-lijn
+      var dlX = X0 + b.deadline * W;
+      blocksHtml += '<line x1="' + dlX + '" y1="84" x2="' + dlX + '" y2="300" stroke="' + (isLate ? '#991B1B' : '#94A3B8') + '" stroke-width="1.4" stroke-dasharray="3,3" opacity="0.7"/>';
+
+      // Rijskast-blok
+      if (b.proofDur > 0) {
+        var px = X0 + s * W + 2;
+        var pw = b.proofDur * W - 4;
+        blocksHtml += '<g class="svg-interactive" data-svg-shift="' + b.id + '" role="button" tabindex="0" aria-label="Verschuif ' + MCC.escapeHtml(b.name) + ' op de tijdlijn">';
+        blocksHtml += '<rect x="' + px + '" y="90" width="' + pw + '" height="50" rx="6" fill="#FEF3C7" stroke="' + b.color + '" stroke-width="2"/>';
+        blocksHtml += '<ellipse class="anim-puff" cx="' + (px + 18) + '" cy="126" rx="10" ry="6" fill="#D97706" opacity="0.75"/>';
+        blocksHtml += '<text x="' + (px + pw / 2 + 6) + '" y="111" text-anchor="middle" font-size="8.6" font-weight="800" fill="#78350F">' + MCC.escapeHtml(b.short) + '</text>';
+        blocksHtml += '<text x="' + (px + pw / 2 + 6) + '" y="126" text-anchor="middle" font-size="7.8" fill="#78350F">Rijs 60m</text>';
+        blocksHtml += '</g>';
+      }
+
+      // Oven-blok
+      var ox = X0 + oStart * W + 2;
+      var ow = b.ovenDur * W - 4;
+      blocksHtml += '<g class="svg-interactive" data-svg-shift="' + b.id + '" role="button" tabindex="0" aria-label="Ovenblok ' + MCC.escapeHtml(b.name) + ' verschuiven">';
+      blocksHtml += '<rect x="' + ox + '" y="162" width="' + ow + '" height="58" rx="6" fill="' + b.color + '" stroke="#1E293B" stroke-width="1.5"/>';
+      blocksHtml += '<text x="' + (ox + ow / 2) + '" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">' + MCC.escapeHtml(b.short) + '</text>';
+      blocksHtml += '<text x="' + (ox + ow / 2) + '" y="201" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#FEF9C3">' + b.temp + '°C</text>';
+      blocksHtml += '</g>';
+
+      // Koelrek-blok
+      var cx = X0 + cStart * W + 2;
+      var cw = b.coolDur * W - 4;
+      blocksHtml += '<rect x="' + cx + '" y="244" width="' + cw + '" height="50" rx="6" fill="' + (isLate ? '#FEE2E2' : '#E0F2FE') + '" stroke="' + (isLate ? '#991B1B' : '#0369A1') + '" stroke-width="1.8"/>';
+      blocksHtml += '<path class="anim-steam" d="M ' + (cx + 12) + ' 255 Q ' + (cx + 16) + ' 248 ' + (cx + 12) + ' 243" stroke="#64748B" stroke-width="1.4" fill="none"/>';
+      blocksHtml += '<text x="' + (cx + cw / 2) + '" y="268" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (isLate ? '#991B1B' : '#0C4A6E') + '">' + MCC.escapeHtml(b.short) + '</text>';
+      blocksHtml += '<text x="' + (cx + cw / 2) + '" y="282" text-anchor="middle" font-size="7.2" fill="' + (isLate ? '#991B1B' : '#0C4A6E') + '">' + (isLate ? 'TE LAAT' : 'Koel') + '</text>';
+    }
+    document.getElementById('ex1-svg-blocks').innerHTML = blocksHtml;
+
+    // Bind SVG klik op blokken (schuift +30m rond)
+    var svgBtns = root.querySelectorAll('[data-svg-shift]');
+    for (var sb = 0; sb < svgBtns.length; sb++) {
+      (function (el) {
+        MCC.bindSvgButton(el, function () {
+          if (state.step > 2) return;
+          shiftBatch(el.getAttribute('data-svg-shift'), 1, true);
+        });
+      })(svgBtns[sb]);
+    }
+
+    // Ovencurve polyline
+    var pts = [];
+    var dotsHtml = '';
+    for (var k = 0; k < ev.ovenList.length; k++) {
+      var item = ev.ovenList[k];
+      var pxC = 44 + k * (ev.ovenList.length > 1 ? 280 / (ev.ovenList.length - 1) : 0);
+      var pyC = 374 - ((item.b.temp - 80) / 145) * 38;
+      pts.push(pxC.toFixed(1) + ',' + pyC.toFixed(1));
+      dotsHtml += '<circle cx="' + pxC.toFixed(1) + '" cy="' + pyC.toFixed(1) + '" r="4.5" fill="' + item.b.color + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+      dotsHtml += '<text x="' + pxC.toFixed(1) + '" y="' + (pyC - 8).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#36404D">' + item.b.temp + '°</text>';
+    }
+    var poly = document.getElementById('ex1-svg-curve');
+    poly.setAttribute('points', pts.join(' '));
+    poly.setAttribute('stroke', ev.reheatPeaks ? '#D97706' : '#15803D');
+    document.getElementById('ex1-svg-curve-dots').innerHTML = dotsHtml;
+
+    // Status monitor in SVG + KPI-balk rechts
+    var s1 = document.getElementById('ex1-svg-stat-1');
+    var s2 = document.getElementById('ex1-svg-stat-2');
+    var s3 = document.getElementById('ex1-svg-stat-3');
+    s1.textContent = ev.conflicts.length ? '⛔ ' + ev.conflicts.length + ' capaciteitsconflict(en)' : '✓ 0 capaciteitsconflicten';
+    s1.setAttribute('fill', ev.conflicts.length ? '#991B1B' : '#15803D');
+    s2.textContent = ev.reheatPeaks ? '⚠ Opstoken nodig (+' + (ev.reheatPeaks * 4.2).toFixed(1).replace('.', ',') + ' kWh)' : '✓ Aflopend (' + ev.kwh.toFixed(1).replace('.', ',') + ' kWh)';
+    s2.setAttribute('fill', ev.reheatPeaks ? '#B45309' : '#15803D');
+    s3.textContent = ev.missed.length ? '⛔ ' + ev.missed.length + ' deadline(s) gemist' : '✓ Alle deadlines gehaald';
+    s3.setAttribute('fill', ev.missed.length ? '#991B1B' : '#15803D');
+
+    var kCap = document.getElementById('ex1-kpi-cap');
+    kCap.className = 'mini-kpi ' + (ev.conflicts.length ? 'is-err' : 'is-ok');
+    kCap.innerHTML = '<span>Capaciteit</span><strong>' + (ev.conflicts.length ? ev.conflicts.length + ' conflict(en)' : 'Vrij (0)') + '</strong>';
+
+    var kNrg = document.getElementById('ex1-kpi-nrg');
+    kNrg.className = 'mini-kpi ' + (ev.reheatPeaks ? 'is-err' : 'is-ok');
+    kNrg.innerHTML = '<span>Energiecurve</span><strong>' + (ev.reheatPeaks ? ev.kwh.toFixed(1).replace('.', ',') + ' kWh (piek)' : ev.kwh.toFixed(1).replace('.', ',') + ' kWh ✓') + '</strong>';
+
+    var kTime = document.getElementById('ex1-kpi-time');
+    kTime.className = 'mini-kpi ' + (ev.missed.length ? 'is-err' : 'is-ok');
+    kTime.innerHTML = '<span>Deadlines</span><strong>' + (ev.missed.length ? ev.missed.length + ' te laat' : 'Op tijd ✓') + '</strong>';
+  }
+
+  function renderControls() {
+    var list = activeBatches();
+    var wrap = document.getElementById('ex1-ctrl-list');
+    wrap.innerHTML = list.map(function (b) {
+      var s = state.starts[b.id];
+      var oStart = s + b.proofDur;
+      var endSlot = oStart + b.ovenDur + b.coolDur;
+      var maxStart = 10 - (b.proofDur + b.ovenDur + b.coolDur);
+      var rangeTxt = (b.proofDur ? 'Rijs ' + TIMES[s] + ' • ' : '') + 'Oven ' + TIMES[oStart] + ' (' + b.temp + ' °C) • Klaar ' + TIMES[endSlot] + ' (eis ' + TIMES[b.deadline] + ')';
+      return '<div class="tl-ctrl-row' + (b.isRush ? ' is-rush' : '') + '">' +
+        '<div class="tl-ctrl-meta"><strong>' + MCC.escapeHtml(b.name) + '</strong><span>' + MCC.escapeHtml(rangeTxt) + '</span></div>' +
+        '<div class="tl-ctrl-btns">' +
+          '<button type="button" class="btn btn-subtle btn-compact" data-tl-move="' + b.id + '" data-tl-dir="-1"' + (s <= 0 ? ' disabled' : '') + ' aria-label="' + MCC.escapeHtml(b.name) + ' 30 minuten eerder">◀ −30m</button>' +
+          '<button type="button" class="btn btn-subtle btn-compact" data-tl-move="' + b.id + '" data-tl-dir="1"' + (s >= maxStart ? ' disabled' : '') + ' aria-label="' + MCC.escapeHtml(b.name) + ' 30 minuten later">+30m ▶</button>' +
+        '</div></div>';
+    }).join('');
+
+    var mBtns = wrap.querySelectorAll('[data-tl-move]');
+    for (var i = 0; i < mBtns.length; i++) {
+      mBtns[i].addEventListener('click', function () {
+        shiftBatch(this.getAttribute('data-tl-move'), parseInt(this.getAttribute('data-tl-dir'), 10), false);
+      });
+    }
+  }
+
+  function shiftBatch(batchId, delta, wrapAround) {
+    var v = curVar();
+    var b = null;
+    for (var i = 0; i < v.batches.length; i++) if (v.batches[i].id === batchId) b = v.batches[i];
+    if (!b) return;
+    var maxStart = 10 - (b.proofDur + b.ovenDur + b.coolDur);
+    var next = state.starts[batchId] + delta;
+    if (wrapAround && next > maxStart) next = 0;
+    state.starts[batchId] = Math.max(0, Math.min(maxStart, next));
+    MCC.playSound('step');
+    renderControls();
+    renderTimelineSvg();
   }
 
   function setStep(n) {
     state.step = n;
-    document.getElementById('ex1-panel-1').hidden = n !== 1;
-    document.getElementById('ex1-panel-2').hidden = n !== 2;
+    document.getElementById('ex1-panel-tl').hidden = !(n === 1 || n === 2);
+    document.getElementById('ex1-damper-wrap').hidden = n !== 1;
     document.getElementById('ex1-panel-3').hidden = n !== 3;
     document.getElementById('ex1-panel-done').hidden = n !== 4;
+
+    var v = curVar();
+    if (n === 1) {
+      document.getElementById('ex1-tl-cue').innerHTML = v.step1Cue;
+      document.getElementById('ex1-confirm-tl').textContent = 'Basistijdlijn & dampschuif bevestigen';
+    } else if (n === 2) {
+      document.getElementById('ex1-tl-cue').innerHTML = v.step2Cue;
+      document.getElementById('ex1-confirm-tl').textContent = 'Spoedorder-planning bevestigen';
+    }
+
     for (var i = 1; i <= 3; i++) {
       var pill = document.getElementById('ex1-pill-' + i);
       pill.className = 'step-pill' + (i === n ? ' is-active' : (i < n ? ' is-done' : ''));
     }
     MCC.updateHud('ex1', n - 1, 3, state.errors);
-    renderTimeline();
+    renderControls();
+    renderTimelineSvg();
   }
 
-  MCC.bindSvgButton(document.getElementById('ex1-svg-damper-btn'), function () {
-    state.damperPreviewOpen = !state.damperPreviewOpen;
-    document.getElementById('ex1-svg-damper-chip').setAttribute('fill', state.damperPreviewOpen ? '#0284C7' : '#334155');
-    document.getElementById('ex1-svg-damper-text').textContent = state.damperPreviewOpen ? 'OPEN' : 'DICHT';
-    document.getElementById('ex1-svg-steam').setAttribute('opacity', state.damperPreviewOpen ? '0.95' : '0.25');
-    MCC.playSound('step');
-  });
+  document.getElementById('ex1-confirm-tl').addEventListener('click', function () {
+    var v = curVar();
+    var ev = evaluateTimeline();
 
-  ['A', 'B', 'C', 'D'].forEach(function (code) {
-    var btn = document.getElementById('ex1-pick-' + code);
-    if (btn) {
-      btn.addEventListener('click', function () {
-        if (state.order.indexOf(code) === -1 && state.step === 1) {
-          state.order.push(code);
-          document.getElementById('ex1-svg-temp-readout').textContent = batches[code].temp + ' °C';
-          MCC.playSound('step');
-          MCC.showFeedback('ex1-feedback', null);
-          renderTimeline();
-        }
-      });
+    if (state.step === 1) {
+      var dVal = MCC.getRadio(root, 'ex1-damper');
+      if (!dVal) {
+        MCC.showFeedback('ex1-feedback', {
+          type: 'warn', title: 'Kies ook de dampschuif-instelling',
+          consequence: 'Zonder juiste klepstand krijg je een taaie korst of vochtig schuim.',
+          recovery: 'Selecteer één van de drie dampschuifopties onder de tijdlijn.'
+        });
+        return;
+      }
+      if (dVal !== v.damperCorrect) {
+        state.errors++;
+        MCC.updateHud('ex1', 0, 3, state.errors);
+        document.getElementById('ex1-svg-damper-badge').textContent = 'Klep: fout!';
+        MCC.showFeedback('ex1-feedback', {
+          type: 'err', title: 'Dampschuif-instelling past niet bij deze bakbeurten',
+          consequence: 'Gist- en bladerdeeg hebben korstvorming (open in eindfase) nodig en schuim moet vocht kwijt met open schuif.',
+          recovery: 'Pas je keuze bij de dampschuif aan en controleer opnieuw.'
+        });
+        return;
+      }
+      document.getElementById('ex1-svg-damper-badge').textContent = 'Klep: ✓ ingesteld';
+      document.getElementById('ex1-svg-damper-badge').setAttribute('fill', '#15803D');
     }
-  });
 
-  document.getElementById('ex1-clear-order').addEventListener('click', function () {
-    state.order = [];
-    MCC.showFeedback('ex1-feedback', null);
-    renderTimeline();
-  });
-
-  document.getElementById('ex1-check-step1').addEventListener('click', function () {
-    if (state.order.length < 4) {
-      MCC.showFeedback('ex1-feedback', {
-        type: 'warn',
-        title: 'Planning is nog niet compleet',
-        consequence: 'Niet alle vier de bestellingen staan op het planbord.',
-        recovery: 'Klik alle vier de batches (A, B, C en D) aan in ovenvolgorde.'
-      });
-      return;
-    }
-    var sim = simulateSchedule(state.order);
-    if (sim.maxReady > 240) {
+    if (ev.conflicts.length || ev.reheatPeaks || ev.missed.length) {
       state.errors++;
-      MCC.updateHud('ex1', 0, 3, state.errors);
+      MCC.updateHud('ex1', state.step - 1, 3, state.errors);
+      var reasons = [];
+      if (ev.conflicts.length) reasons.push('Capaciteit: ' + ev.conflicts[0] + '.');
+      if (ev.reheatPeaks) reasons.push('Energie: je stookt de oven tussendoor weer omhoog (+' + (ev.reheatPeaks * 4.2).toFixed(1).replace('.', ',') + ' kWh verlies).');
+      if (ev.missed.length) reasons.push('Tijd: ' + ev.missed[0] + '.');
       MCC.showFeedback('ex1-feedback', {
         type: 'err',
-        title: 'Eindtijd overschrijdt 10:00 uur (' + fmtTime(sim.maxReady) + ')',
-        consequence: 'Door laat starten met het getoerde rijsdeeg (75 min narijs) of opstookverlies komt de laatste batch te laat van het rek.',
-        recovery: 'Start direct met A (Croissants, 200 °C) en laat de oventemperatuur aflopen (200 → 190 → 175 → 100 °C).',
-        actions: [{
-          label: 'Volgorde wissen en opnieuw indelen',
-          onClick: function () { state.order = []; MCC.showFeedback('ex1-feedback', null); renderTimeline(); }
-        }]
+        title: 'Planning nog niet haalbaar op de tijdlijn',
+        consequence: reasons.join(' '),
+        recovery: 'Verschuif de batches met ◀ −30m / +30m ▶ (of klik direct op de blokken) tot capaciteit, energiecurve én deadlines groen staan.'
       });
       return;
     }
-    if (sim.reheatPenalty > 0) {
-      state.errors++;
-      MCC.updateHud('ex1', 0, 3, state.errors);
+
+    if (state.step === 1) {
       MCC.showFeedback('ex1-feedback', {
-        type: 'err',
-        title: 'Onnodig energie- en opstookverlies in de dekoven',
-        consequence: 'Je liet de dekoven eerst afkoelen en stookte daarna weer omhoog (+' + sim.reheatPenalty + ' min opstooktijd).',
-        recovery: 'Plan van hoog naar laag: A (200 °C) → B (190 °C) → C (175 °C) → D (100 °C).',
-        actions: [{
-          label: 'Herstel ovenvolgorde',
-          onClick: function () { state.order = []; MCC.showFeedback('ex1-feedback', null); renderTimeline(); }
-        }]
+        type: 'ok', title: 'Basistijdlijn klopt (' + ev.kwh.toFixed(1).replace('.', ',') + ' kWh)',
+        message: 'Let op: er komt nu een spoedorder binnen op de tijdlijn!'
       });
-      return;
+      setStep(2);
+    } else {
+      MCC.showFeedback('ex1-feedback', {
+        type: 'ok', title: 'Spoedorder knap ingepast (' + ev.kwh.toFixed(1).replace('.', ',') + ' kWh, 0 conflicten)',
+        message: 'Door naar Stap 3: bijsturen bij een afwijking tijdens productie.'
+      });
+      setStep(3);
     }
-    MCC.showFeedback('ex1-feedback', {
-      type: 'ok',
-      title: 'Basisplanning klopt (' + fmtTime(sim.maxReady) + ')',
-      message: 'Aflopende ovencurve zonder opstookverlies.'
-    });
-    setStep(2);
   });
 
-  document.getElementById('ex1-check-step2').addEventListener('click', function () {
-    var chouxVal = MCC.getRadio(root, 'ex1-choux-damper');
-    var merVal = MCC.getRadio(root, 'ex1-meringue-damper');
-    var chouxSvg = document.getElementById('ex1-svg-choux-group');
-    var dampChip = document.getElementById('ex1-svg-damper-chip');
-    var dampTxt = document.getElementById('ex1-svg-damper-text');
-
-    if (!chouxVal || !merVal) {
-      MCC.showFeedback('ex1-feedback', {
-        type: 'warn',
-        title: 'Kies beide dampschuif-standen',
-        consequence: 'De dekoven mist nog een dampschuif-instelling.',
-        recovery: 'Selecteer een kaart bij vraag 1 én vraag 2.'
-      });
-      return;
-    }
-    if (chouxVal !== 'closed_then_open') {
-      state.errors++;
-      MCC.updateHud('ex1', 1, 3, state.errors);
-      chouxSvg.innerHTML = '<ellipse cx="76" cy="323" rx="19" ry="5" fill="#CA8A04"/><ellipse cx="115" cy="323" rx="19" ry="5" fill="#CA8A04"/><ellipse cx="154" cy="323" rx="19" ry="5" fill="#CA8A04"/>';
-      dampChip.setAttribute('fill', '#991B1B');
-      dampTxt.textContent = 'FOUT';
-      var msg = chouxVal === 'open_all'
-        ? 'Met een direct geopende dampschuif ontsnapt de stoom te vroeg: de soezen blijven plat.'
-        : 'Door 30 min dicht te houden én tussentijds de deur te openen, blijft de korst week en zakken de soezen in.';
-      MCC.showFeedback('ex1-feedback', {
-        type: 'err',
-        title: 'Soezen zakken in op de bakplaat',
-        consequence: msg,
-        recovery: 'Kies: eerste 20 min dicht (stoomopbouw), laatste 10 min open (krokant drogen).'
-      });
-      return;
-    }
-    if (merVal !== 'open') {
-      state.errors++;
-      MCC.updateHud('ex1', 1, 3, state.errors);
-      dampChip.setAttribute('fill', '#991B1B');
-      dampTxt.textContent = 'VOCHTIG';
-      MCC.showFeedback('ex1-feedback', {
-        type: 'err',
-        title: 'Meringues blijven taai en kleverig',
-        consequence: 'Bij gesloten klep blijft waterdamp in de oven hangen en droogt het schuim niet bros op.',
-        recovery: 'Zet de dampschuif voor meringues op 100 °C open.'
-      });
-      return;
-    }
-
-    chouxSvg.innerHTML = '<ellipse class="anim-puff" cx="76" cy="314" rx="17" ry="15" fill="url(#ex1-choux-grad)" stroke="#92400E"/><ellipse class="anim-puff" cx="115" cy="314" rx="17" ry="15" fill="url(#ex1-choux-grad)" stroke="#92400E"/><ellipse class="anim-puff" cx="154" cy="314" rx="17" ry="15" fill="url(#ex1-choux-grad)" stroke="#92400E"/>';
-    dampChip.setAttribute('fill', '#15803D');
-    dampTxt.textContent = 'KLEP OK';
-    document.getElementById('ex1-svg-steam').setAttribute('opacity', '0.92');
-
-    MCC.showFeedback('ex1-feedback', {
-      type: 'ok',
-      title: 'Dampschuif goed ingesteld',
-      message: 'Soezen rijzen bol en meringues drogen bros.'
-    });
-    setStep(3);
-  });
-
-  document.getElementById('ex1-check-step3').addEventListener('click', function () {
-    var chosen = MCC.getRadio(root, 'ex1-adjust');
+  document.getElementById('ex1-confirm-dev').addEventListener('click', function () {
+    var v = curVar();
+    var chosen = MCC.getRadio(root, 'ex1-dev');
     if (!chosen) {
       MCC.showFeedback('ex1-feedback', {
-        type: 'warn',
-        title: 'Selecteer een herstelactie',
-        consequence: 'Zonder beslissing loopt de ochtendproductie vast.',
-        recovery: 'Kies een van de drie opties.'
+        type: 'warn', title: 'Kies eerst een bijstuuractie',
+        consequence: 'Zonder actie gaat de productkwaliteit of planning verloren.',
+        recovery: 'Selecteer één van de drie opties.'
       });
       return;
     }
-    if (chosen === 'raw_bake') {
+    if (chosen !== v.devCorrect) {
       state.errors++;
       MCC.updateHud('ex1', 2, 3, state.errors);
       MCC.showFeedback('ex1-feedback', {
-        type: 'err',
-        title: 'Kwaliteitsverlies door te korte narijs',
-        consequence: 'Onder-gerezen croissants scheuren open en lekken gesmolten boter.',
-        recovery: 'Geef de croissants 20 min extra narijs en schuif de reeds gespoten soezen naar voren.'
+        type: 'err', title: 'Deze bijsturing veroorzaakt kwaliteitsverlies',
+        consequence: v.devWrong[chosen] || 'Deze maatregel past niet bij de afwijking.',
+        recovery: 'Kies de vaktechnische ingreep met overleg op de werkvloer.'
       });
       return;
     }
-    if (chosen === 'wait_idle') {
-      state.errors++;
-      MCC.updateHud('ex1', 2, 3, state.errors);
-      MCC.showFeedback('ex1-feedback', {
-        type: 'err',
-        title: 'Te late oplevering (10:10) én geen afstemming',
-        consequence: 'De oven draait 20 min leeg, de deadline wordt gemist en de chef is niet geïnformeerd.',
-        recovery: 'Haal soezen naar 07:25 (190 °C), bak croissants om 07:55 (200 °C) en stem direct af met de chef.'
-      });
-      return;
-    }
-    state.order = ['B', 'A', 'C', 'D'];
+    var ev = evaluateTimeline();
+    document.getElementById('ex1-done-box').innerHTML =
+      '<strong>✓ Oefening 1 afgerond — ' + MCC.escapeHtml(v.label) + '</strong>' +
+      'Je hebt rijskast, dekoven en koelrek conflict- en piekvrij gepland (' + ev.kwh.toFixed(1).replace('.', ',') + ' kWh), de spoedorder op tijd ingepast en de productie-afwijking hersteld (<strong>' + state.errors + ' fout(en)</strong>).';
     MCC.showFeedback('ex1-feedback', {
-      type: 'ok',
-      title: 'Planning bijgesteld en afgestemd (klaar 09:53)',
-      message: 'Alle 4 bestellingen staan vóór 10:00 uur afgekoeld klaar.'
+      type: 'ok', title: 'Productie- en spoedorderplanning geslaagd!',
+      message: 'Test nu de andere dienst met een andere spoedorder en koelrekbezetting.'
     });
     setStep(4);
     MCC.updateHud('ex1', 3, 3, state.errors);
   });
 
-  function resetEx1() {
-    state.order = [];
-    state.step = 1;
+  function loadVariant(idx) {
+    state.varIdx = ((idx % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var v = curVar();
     state.errors = 0;
-    state.damperPreviewOpen = false;
-    MCC.clearRadios(root, ['ex1-choux-damper', 'ex1-meringue-damper', 'ex1-adjust']);
-    document.getElementById('ex1-svg-damper-chip').setAttribute('fill', '#0369A1');
-    document.getElementById('ex1-svg-damper-text').textContent = 'KLEP ?';
-    document.getElementById('ex1-svg-temp-readout').textContent = '190 °C';
-    document.getElementById('ex1-svg-choux-group').innerHTML = '<ellipse class="anim-puff" cx="76" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/><ellipse class="anim-puff" cx="115" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/><ellipse class="anim-puff" cx="154" cy="318" rx="16" ry="12" fill="url(#ex1-choux-grad)" stroke="#92400E"/>';
+    state.starts = {};
+    for (var i = 0; i < v.batches.length; i++) {
+      state.starts[v.batches[i].id] = v.batches[i].initStart;
+    }
+    document.getElementById('ex1-var-badge').textContent = (state.varIdx + 1) + ' / ' + VARIANTS.length;
+    document.getElementById('ex1-svg-damper-badge').textContent = 'Klep: kiezen';
+    document.getElementById('ex1-svg-damper-badge').setAttribute('fill', '#B45309');
+
+    document.getElementById('ex1-damper-cards').innerHTML = v.damperOptions.map(function (o) {
+      return '<label class="choice-card"><input type="radio" name="ex1-damper" value="' + o.val + '"><span class="choice-card-title">' + MCC.escapeHtml(o.label) + '</span></label>';
+    }).join('');
+    document.getElementById('ex1-dev-cue').innerHTML = v.devSituation;
+    document.getElementById('ex1-dev-cards').innerHTML = v.devOptions.map(function (o) {
+      return '<label class="choice-card"><input type="radio" name="ex1-dev" value="' + o.val + '"><span class="choice-card-title">' + MCC.escapeHtml(o.label) + '</span></label>';
+    }).join('');
+
     MCC.showFeedback('ex1-feedback', null);
     setStep(1);
   }
 
-  document.getElementById('ex1-reset-btn').addEventListener('click', resetEx1);
-  resetEx1();
+  document.getElementById('ex1-reset-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex1-switch-var-btn').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex1-done-switch').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx + 1);
+  });
+  document.getElementById('ex1-done-retry').addEventListener('click', function () {
+    MCC.playSound('step');
+    loadVariant(state.varIdx);
+  });
+
+  loadVariant(0);
 })();
 </script>
 </body>
